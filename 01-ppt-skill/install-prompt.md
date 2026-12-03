@@ -1,6 +1,8 @@
-# Antigravity 安装 Prompt（V0.2，2026-12-02 修订，待 Antigravity 复测）
+# Antigravity 安装 Prompt（V0.3，2026-12-03，减少重复确认；新版待复测）
 
 复制以下内容交给 Antigravity：
+
+读取已有 workshop-context/environment.md 的授权记录；本次正常 Skill 安装与依赖准备已由本指令授权，无需另行确认安装计划。本步骤为本地任务，不要求先登录 GCP 或选择云项目。系统级变更、覆盖自定义内容等超出授权操作才集中请示；平台强制审批正常处理。阶段推进给简短进度，等待人工操作时立即说明，同一错误无新条件不反复重试。
 
 请安装或更新 aidea-ppt-me，来源 https://github.com/stephenzzf/skill_aidea-ppt-mebrand。目标固定为已审查 commit ef7ba76c015b3e40b5b92102a394f0790ee250ad（v0.3.0），不自动跟随 main 更新。
 

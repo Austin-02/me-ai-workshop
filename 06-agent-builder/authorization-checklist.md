@@ -1,51 +1,51 @@
 # WP05 会前权限准备与验收
 
-供 ME / Google 技术负责人参考；不是学员 Prompt。以下为建议权限框架，未做真实环境验证，需以实际 Agents CLI、ADK、Agent Runtime、GE 版本与组织策略校验。无需在现场让学员自行研究 IAM。
+供 ME / Google 技术负责人参考，不让学员现场逐项研究 IAM。按当前工具版本和组织策略核验，不把建议角色当作唯一方案或已完成授权。
+
+## 客户环境与一次性授权
+
+- [ ] 读取 workshop-context/environment.md；无配置时一次确认客户目标及本次安装、数据创建、只读分析和部署授权。
+- [ ] 分别核验 BQ 数据/查询 Job、Runtime 项目与区域、运行身份、日常 GE 门户项目/Engine/位置与共享范围；不写死维护者环境。
+- [ ] 已确认且未变化的部署范围不重复审批，不单独要求费用确认；超范围、系统级变更或组织强制审批正常处理。
+- [ ] BQ、分析交接与当前环境修订一致。旧环境成功不代表已迁移。
+- [ ] 认证失效由用户浏览器手动登录；登录成功不等于 IAM 或许可证已满足。
 
 ## 身份及权限
 
-| 身份 | 建议权限 / 条件 | 范围 |
+| 身份 | 核验内容 | 范围 |
 |---|---|---|
-| 学员部署身份 | 已授权 Google Cloud 身份；roles/aiplatform.user 或部署所需最小角色 | 获批教学项目及 Agent 部署资源 |
-| GE 注册身份 | 按官方发布流程确认所需最小权限；roles/discoveryengine.agentspaceAdmin 为候选管理角色，不默认授予每位学员 | 仅目标 GE 应用；必要时由管理员预授权或批准发布 |
-| Agent 运行身份 | roles/bigquery.dataViewer | 仅对应企业的教学 Dataset |
-| Agent 运行身份 | roles/bigquery.jobUser | 获批执行查询的项目 |
-| GE 使用者 | roles/discoveryengine.agentspaceUser（按实际配置核对）及应用/Agent 访问授权 | 对应企业可使用范围 |
+| 部署者 | Runtime 部署、必要 API、服务账号 actAs；候选角色 roles/aiplatform.user 需按实际权限核验 | 客户已批准项目及运行身份 |
+| 运行服务账号 | 模型调用、会话创建/读取/事件等运行所需权限；本地功能通过不能代替云端实测 | 按实际资源授权，不默认项目级宽泛角色 |
+| 运行服务账号 | BQ dataViewer 或等效读取；jobUser 或等效作业权限 | 教学 Dataset 与指定查询作业项目 |
+| GE 注册者 | 实际发布权限、当前账号在目标门户的有效许可证 | 确认的 GE 项目/位置/Engine |
+| GE 跨项目调用身份 | GE 对目标 Runtime 的访问权限 | 按官方跨项目流程核验 |
+| 测试使用者 | GE 应用及 Agent 访问、有效许可证和共享范围 | 指定用户/群组；全员仅明确批准时使用 |
 
-服务账号使用（actAs）、API 启用、运行环境身份及计费、组织限制等按实际部署机制确认；不得自行扩大权限或泄露凭证。不要把部署者凭证交给 Agent。若仅管理员可注册，提前设计受控注册流程并实测；不能把管理员成功当作学员成功。
+运行身份可能属于不同项目，按实际绑定和授权核验，不能由邮箱归属推断权限。缺失项集中交管理员处理，不自动扩权、切换身份或申请全项目管理员。云端不使用用户本地 ADC/refresh_token。
 
-## 会话交接与交互登录
+## 连续执行与复用
 
-- [ ] 同一企业逐任务新建会话时，先读取工作空间 workshop-context/bigquery-import-result.md 与 business-analysis-result.md；失败或不完整记录不能作为部署前置通过。
-- [ ] 认证失效时发起浏览器登录，由用户手动完成；按实际工具分别检查 CLI 与 ADC，不搜索终端历史或其他凭证，不关闭组织重认证策略。
-- [ ] 登录成功不代表有项目权限；发现权限不足时停止并说明，不自动换项目或扩权。
-- [ ] 云端使用独立获授权运行身份，不复制本地 ADC 或用户 refresh_token。部署结果保存至 workshop-context/agent-deployment-result.md。
+- [ ] 复用当前已安装 CLI/ADK、Skill 和 references；同用途资源确认归属后更新，避免重复创建和消耗注册配额。
+- [ ] 不覆盖他人资源、不删除旧部署、不扫描无关企业项目。
+- [ ] 正常长任务报告任务 ID/状态；阶段推进简短说明，运行中约每分钟更新；等待人工操作立即提示。
+- [ ] 同一错误无新条件不重复重试，不承诺固定秒数或提速比例。
 
-## 环境发现及审批
+## 分层真实验收
 
-- [ ] Anti 可识别当前有效身份、项目、区域及已安装 WP04 Skill me-ecommerce-analysis；Skill 路径、来源和版本可核验。
-- [ ] WP03 五表完整、实际入仓校验通过；同名数据集有多个时明确选择，禁止默认选择他人数据集。
-- [ ] ADK/Agents CLI 版本及官方命令可用；所需 API、运行环境、配额及计费已预备。
-- [ ] 能列出可访问 GE 应用；一个则提出建议供确认，多个则让学员选择，无可用应用则阻塞。不得擅自新建 GE 应用或变更 IAM。
-- [ ] 部署前确认目标项目、应用、区域、Agent 名称/标识、运行身份、数据范围及可能费用。重复名称或已有资源不得擅自覆盖。
-- [ ] 企业之间的数据集和 Agent 使用范围隔离，至少使用一个真实外部学员身份完成验证。
+- [ ] 本地测试：四项数据源路由及指标/映射正确。
+- [ ] MCP：云端客户端完成连接、工具发现和授权只读调用，记录底层工具及包装映射；API 适配不冒充 MCP，配置文字不当调用成功。
+- [ ] Runtime：实际资源、绑定身份、云端会话及工具调用成功。
+- [ ] GE 注册：注册到客户日常门户，核验实际 Engine/Agent ID。
+- [ ] 共享：按指定测试用户/群组配置，不能默认全员共享；PRIVATE 不代表创建者不可用。
+- [ ] 网页可见：目标账号在日常 GE 的 Agent 列表找到并打开；不将列表可见与侧边栏固定混为一谈。
+- [ ] 网页可用：从 GE 实际完成 BQ-only、Shopify-only、联合与明确仅 BQ 四项测试；未执行单列。
+- [ ] 商品/变体唯一映射、来源期间、币种与口径正确；折扣不当退款，库存静态估算不作确定性保证。
+- [ ] 外部学员账号访问及企业隔离另行验收；管理员成功不能当学员通过。
+- [ ] 返回实际打开验证的 GE 直达链接；只能做 API 核验时，网页验收标待人工确认。
+- [ ] 保存 workshop-context/agent-deployment-result.md，不含密钥，逐层记录结果、证据及实际耗时。
+- [ ] GE 分析结果回 Anti，PPT 方案确认后生成与 QA，未验证项目不冒充通过。
 
-## 实际验收（全部待测试）
-
-- [ ] 仅 BQ、仅 Shopify、双源以及用户明确限制数据源的任务分别验证；报告匹配/未匹配/歧义与证据，不将本地成功当 GE 通过。
-- [ ] 云端可访问 Shopify 服务并正确认证；凭证与 Skill/提示词分离，不复制本机 ADC 或整个 MCP 配置。
-- [ ] 已授权只读任务无逐步审批；需重新认证时保留浏览器人工登录，完成后自动继续。
-- [ ] 按阶段实测 BQ/MCP/关联/报告耗时，不承诺 40 秒或固定提速比例。
-
-- [ ] 将 Skill 及 references 作为 Agent 运行时可用规则/知识封装，显式绑定授权教学 Dataset，不依赖本机路径或用户凭证。
-- [ ] Agent 本地功能测试实际调用 BQ；结果与数据字典及 README 校验基准一致。
-- [ ] Runtime 实际部署成功，记录资源 ID、版本、部署状态及实际执行证据。
-- [ ] GE 注册成功，核验实际应用与 Agent 状态；返回入口。
-- [ ] 企业学员身份登录 GE 找到并调用自己创建的 Agent，实际查询 BQ 并核对结果；不可用项单独记录。
-- [ ] 其他企业账号不能修改或访问未获授权的 Agent/数据集。
-- [ ] GE 返回的分析结果可复制回 Anti，由已验证的 PPT Skill 生成可编辑 PPTX。
-- [ ] 准备经批准的备用 Agent/数据访问路径与清理策略，记录费用责任和失败处理。
-
-参考官方教程：https://codelabs.developers.google.com/enterprise-cloud-scale-deploying-the-expense-agent-to-agent-runtime-on-google-cloud
-
-本清单只描述前置条件与验收，不代表已配置账号、已授权或已部署。
+参考：
+- https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent
+- https://docs.cloud.google.com/gemini/enterprise/docs/configure-cross-project-adk-agents
+- https://docs.cloud.google.com/gemini/enterprise/docs/share-custom-agents

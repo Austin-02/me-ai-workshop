@@ -1,13 +1,9 @@
 # WP05｜经营分析 Agent 发布与体验
 
-- [创建并发布 Agent Prompt](create-agent-prompt.md)
-- [权限与验收](authorization-checklist.md)
-- [统一手册](../prompts/ANTIGRAVITY-PROMPTS.md)
+[创建并发布 Prompt](create-agent-prompt.md) · [会前权限与验收](authorization-checklist.md) · [完整手册](../prompts/ANTIGRAVITY-PROMPTS.md)
 
-读取 v0.2.0 Skill 与完整 references、导入/分析交接文件，配置 BQ 与云端可访问的 Shopify 工具，确认一次部署计划后连续部署、注册并验收 GE。运行时按问题选择数据源，不强制所有问题调用两边。
+客户环境不固定。先读 workshop-context/environment.md，分别对齐数据、Runtime 与客户日常 GE 门户，允许经确认的跨项目架构。首次一次确认授权，之后在同范围连续测试、部署和注册，不重复审批部署计划或费用。登录由用户浏览器手动完成，缺少权限/许可证时集中报告。
 
-GCP 部署者需要认证时打开浏览器由用户手动登录；云端执行使用获授权运行身份，不上传用户 ADC。缺少运行身份、远程服务权限或 GE 应用时明确报告。分别验证 BQ-only、Shopify-only、联合问题及仅 BQ 限制。Anti、服务端与 GE 的结果不可互相替代。
+复用 me-ecommerce-analysis v0.2.0 及 references，云端使用授权运行身份和受控 Shopify 凭证。分别验收本地、Runtime、GE 注册、共享、网页可见与四项真实对话；API 成功不代表网页验收。共享按指定使用者/群组，全员仅明确批准时配置。交付实际验证的 GE 链接与本地交接报告。
 
-目标项目/区域/运行身份/费用与资源冲突需要确认，已授权只读查询不逐次请示。BQ 数据 US 位置不直接当 Runtime 区域。GE 返回实际数据后再回 Anti 按 PPT Skill 逐页计划确认和 QA。
-
-状态：指令与 v0.2.0 规则已同步；实际部署、GE 注册、云端双源读取及外部用户访问仍待测试。
+用户已反馈部署成功且后续网页可见；首次不可见及耗时问题见[本轮日志](../08-testing/2026-12-03-customer-workflow-retest.md)。四项 GE 完整证据与新版客户流程复测尚待补齐，不标全链路通过。

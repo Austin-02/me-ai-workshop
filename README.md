@@ -4,12 +4,14 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 
 出海企业 AI 转型实战工作坊 · A1 初始化骨架
 
-状态：**结构草案，未部署、未安装、未联调。** 研发验收截止 2026-12-18，活动 2026-12-24（深圳）；当天具体议程待定。
+状态：**研发与分项客户测试进行中，非全链路验收通过。** 研发验收截止 2026-12-18，活动 2026-12-24（深圳）；当天具体议程待定。
 
 ## 实战路径
 
 - Build an Agent：安装 Antigravity → 安装 PPT Skill → Shopify MCP 只读查询体验 → 模拟历史数据导入 BigQuery → 安装经营分析 Skill → 在 Anti 创建并部署 BQ＋Shopify 经营分析 Agent、注册至 GE → 学员在 GE 体验 → 将分析结果带回 Anti 生成 PPT。
 - Use an Enterprise Agent：访问 ME 预置 GE Agent → 输入企业背景及痛点 → Top 3 场景 → 选择一个 → 专项方案 → 脱敏分享与专家初步建议。
+
+客户首次云端任务前 [一次确认环境与授权](00-environment/setup-prompt.md)，保存本地 workshop-context/environment.md；数据、Runtime、日常 GE 门户分别核验，通用指令不写死维护者项目。授权内连续执行，PPT 方案保留一次确认，登录和真实权限阻断由客户/管理员处理。
 
 分析按问题选择 BQ 历史数据、Shopify 当前数据或双源联合；BQ-only 不依赖 MCP。各 WP 内连续执行，同一工作空间的新会话读取交接文件。GCP 认证失效时由用户浏览器手动登录，成功后继续。交互 Demo 即 GE Agent。
 
@@ -43,4 +45,4 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 - [x] 创建 GitHub 空仓库并授权
 - [x] 提交骨架并回读确认目录（2026-11-25）
 
-A2 之后补充真实资源与测试记录。
+分项真实结果、历史阻断及本轮待复测项见 [测试日志](08-testing/2026-12-03-customer-workflow-retest.md)。
