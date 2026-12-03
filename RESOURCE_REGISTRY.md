@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | Antigravity 环境 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
 | PPT Skill | [aidea-ppt-me](https://github.com/stephenzzf/skill_aidea-ppt-mebrand) · main / v0.3.0 / ef7ba76 | 无开源许可；外部使用授权待确认 | [安装 Prompt](01-ppt-skill/install-prompt.md) | 待分配 | 来源确认，真实平台未验证 |
-| Shopify MCP | [ME 远程服务](https://shopify-mcp-gy3i.onrender.com/mcp) · 服务自报 1.30.0 | 内部教学访问；源码许可待核实 | [WP02 连接 Prompt](02-shopify-mcp/install-prompt.md) | 待分配 | 2026-12-03 协议/认证/商品读取通过；Anti/库存/GE 待实测 |
+| Shopify MCP | [ME 远程服务](https://shopify-mcp-gy3i.onrender.com/mcp) · 服务自报 1.30.0 | 内部教学访问；源码许可待核实 | [WP02 连接 Prompt](02-shopify-mcp/install-prompt.md) | 待分配 | 2026-12-03 协议/认证/商品读取通过；用户确认 Anti 连接成功；客户端逐项查询/库存/GE 待实测 |
 | 模拟历史数据 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
 | BigQuery 入仓与查询 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
 | 电商经营分析 Skill | [me-ecommerce-analysis](05-data-analysis/me-ecommerce-analysis/SKILL.md) · v0.1.0 | 内部教学；对外授权待确认 | [WP04-01 安装](05-data-analysis/install-prompt.md) | 待分配 | 源码与指令已归档，Anti/BQ/GE 待实测 |
