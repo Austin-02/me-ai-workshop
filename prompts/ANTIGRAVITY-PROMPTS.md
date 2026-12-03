@@ -29,46 +29,31 @@
 
 ## WP02｜连接 ME Shopify 远程 MCP 并查询商品
 
-状态：2026-12-03 已验证远程 /mcp 端点、Bearer 认证、MCP 握手、工具列表及真实店铺/商品/变体查询；用户已确认在 Antigravity 中通过此地址及密钥连接成功；其他学员首次配置、客户端逐项商品查询、库存、并发及 GE 云端接入仍待实测。使用管理员分发的服务访问密钥，不需要 Shopify 后台账号或 Client Secret。公开仓库不包含有效密钥；讲师应会前将下方两处 <服务访问密钥> 替换为本次教学密钥，在现有受控学员资料页提供完整可复制版本；学员无需填空或手动编辑配置。该分发入口尚未部署，当前公开模板不能单独满足全新学员零补充接入。
+状态：2026-12-03 远程协议、Bearer 认证、服务端商品/变体读取已验证；用户确认 Anti 连接成功。密钥填写入口统一为下方 WP02-01 的单个字段，不在模块文档重复维护。填入后才是信息齐全的连接指令；新版完整指令的干净环境首次体验、客户端逐项查询、库存、并发及 GE 仍待验收。
 
 ### WP02-01 远程连接与首次查询
 
-请为当前 Antigravity 配置并连接 ME Shopify 远程 MCP，随后完成商品查询测试。
+**维护者填写位置：下方“服务访问密钥”一行。整份指令只需填写这一处，不修改认证方式或其他内容。填写后，将本节从“请自动”开始至末尾的完整指令提供给客户复制到 Anti。填入真实值之前，本节仍为模板。平台强制权限确认或刷新可能需要点击。**
+
+请自动为当前 Antigravity 配置 ME Shopify 远程 MCP，并完成只读商品查询。
 
 连接信息：
 - 服务名：me-shopify
 - MCP 端点：https://shopify-mcp-gy3i.onrender.com/mcp
 - 协议：Streamable HTTP
-- 认证：Authorization: Bearer <服务访问密钥>
+- 服务访问密钥：__FILL_ME_SHOPIFY_MCP_KEY_HERE__
+- 认证方式：将上一行密钥加上 Bearer 前缀，作为 Authorization 请求头
 - 目标店铺：meet-wear-me.myshopify.com
-优先复用本机此端点已有有效认证，或使用本次完整指令中提供的真实密钥。若两者都没有，说明缺少会前分发的完整指令，不把占位符写入生效配置。
 
-本指令授权你备份并修改当前 Anti 实际加载的 MCP 配置，仅新增或更新 me-shopify，保留其他 MCP；无需重复确认安装计划。不需要创建 Shopify App、索取 Shopify Client Secret、克隆源码或安装本地 MCP 服务。
+本指令授权你备份并修改当前 Anti 实际加载的 MCP 配置，仅新增或更新 me-shopify，保留其他服务器。无需重复确认安装计划，不需要创建 Shopify App、索取 Shopify Client Secret、克隆源码或安装本地 MCP 服务。
 
 请自动完成：
-1. 定位当前版本实际加载的 mcp_config.json，备份后按以下结构合并；文件为空则初始化为合法 JSON，配置损坏或同名条目指向不同服务时先报告冲突，不覆盖其他内容。将 Authorization 中的占位符替换为本次提供的实际密钥，配置不得提交 Git。
-2. 使用当前 Anti 支持的方式重新加载该服务器；必须由我点击刷新或新建对话时，只给出准确的必要操作，保留已完成配置，不要求我编辑 JSON。工具尚未加载到当前会话时，不以终端 HTTP 测试冒充 Anti 连接成功。
-3. 实际调用 shopify_list_stores 核对店铺，再调用 shopify_graphql_query 只读查询 5 件状态为 ACTIVE 的商品，输出名称、真实变体价格、币种。选择其中一件分页读取全部变体，展示原始变体 ID、颜色和尺码（未配置的选项注明缺失）。
-4. 报告实际配置路径、加载状态、工具调用结果和耗时。若失败，区分服务密钥 401、Shopify 上游授权错误与客户端加载问题，报告脱敏错误，不重复安装或无限重试。不得修改商品、订单、客户或库存，不调用批量导出、取消任务或 Mutation，不回显密钥。
+1. 定位当前版本实际加载的 mcp_config.json，备份后合并 me-shopify 条目：serverUrl 为上述 MCP 端点，headers.Authorization 为 Bearer 加空格再加上述密钥；enabledTools 仅包含 shopify_list_stores、shopify_graphql_query、shopify_graphql_introspect。文件为空时初始化合法 JSON；已有配置损坏或同名条目指向其他服务时报告冲突，不覆盖其他内容。密钥仍是待填标记时停止，不把标记写进生效配置。
+2. 自动重新加载服务器。如果必须由我点击刷新或新建对话，只提示该必要操作；保留已完成配置，不要求我编辑 JSON。终端请求成功不能代替 Anti 原生工具调用成功。
+3. 调用 shopify_list_stores 核对店铺，再用 shopify_graphql_query 查询 5 件 ACTIVE 商品的名称、实际变体价格和币种；选其中一件分页读取全部变体 ID、颜色和尺码，未配置的选项注明缺失。
+4. 报告配置路径、Anti 加载状态、实际查询结果及耗时。错误按服务认证、Shopify 上游授权或客户端加载分别报告，不反复安装或无限重试。
 
-配置结构（只合并此服务器条目，不能覆盖整个配置）：
-```json
-{
-  "mcpServers": {
-    "me-shopify": {
-      "serverUrl": "https://shopify-mcp-gy3i.onrender.com/mcp",
-      "headers": {
-        "Authorization": "Bearer <服务访问密钥>"
-      },
-      "enabledTools": [
-        "shopify_list_stores",
-        "shopify_graphql_query",
-        "shopify_graphql_introspect"
-      ]
-    }
-  }
-}
-```
+仅执行普通只读查询，不修改商品、订单、客户或库存，不运行批量导出、取消任务或 Mutation，不回显密钥，不提交本机配置到 Git。
 
 ### WP02-02 后续查询体验
 
