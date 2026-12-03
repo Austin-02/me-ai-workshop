@@ -61,54 +61,58 @@
 
 ## WP03｜将虚拟经营数据导入 BigQuery
 
-状态：2026-12-03 根据原数据导入会话的实际执行记录更正：未执行建表、加载或 BQ 校验作业；此前仅完成本地 CSV 预检查，在 Google Cloud 认证预检阶段停止。没有已确认的数据集、实际加载行数或 Job ID。撤回此前依据口头反馈记录的“导入通过”；WP03 待恢复认证并实际导入、校验后验收，WP04/05 依赖的数据尚未就绪。
+状态：2026-12-03 用户提供实际导入与 BQ SQL 校验报告，包含 DDL、五次加载及五组校验 Job ID，结果与基准一致。此前认证预检中止记录仍保留为历史；本次实际执行已通过。原始证据位于用户工作空间交接文件，未独立登录其 GCP 复核。以下指令新增浏览器手动登录及新会话交接，修订版首次完整体验待复测。
 
 ### WP03-01 数据导入指令
 
-请将以下 GitHub 目录中的 Shopify 模拟经营数据导入 BigQuery：
-
+请将以下目录的五张 Shopify 模拟经营数据表导入 BigQuery：
 https://github.com/Austin-02/me-ai-workshop/tree/main/03-demo-data
 
-请自动读取 README.md、data_dictionary.md 和五张 CSV，按照数据字典设计表结构、处理空值，并使用 variant_id 关联商品变体。
+读取 README.md、data_dictionary.md 和五张 CSV，按数据字典建表、处理空值并使用 variant_id 关联变体，金额使用规定的 NUMERIC 类型。
 
-先检查 BigQuery 连接、目标 Project、Dataset、区域及权限，给出导入计划，经我确认后再建表并导入。权限不足或目标表已存在时停止，不覆盖或追加已有数据。
+如 Google Cloud 未登录、会话失效，或出现 invalid_grant、invalid_rapt、Reauthentication required，立即停止依赖认证的操作，发起浏览器登录，让我手动选账号并完成授权后再继续。按实际工具区分 CLI 与 ADC；两者都需要时可用 gcloud auth login --update-adc --force。若无法自动打开浏览器，给出登录链接；不索取密码、验证码或 Token，不在后台等待密码，不搜索其他凭证或终端历史。登录后验证账号和目标项目权限；权限不足则停止并说明缺项，不自动切换项目或扩权。
 
-导入完成后，使用实际 SQL 按 README 中的入仓基准核对记录数、销量、销售额、折扣、主键及关联完整性、订单金额和库存平衡。输出五张表的完整名称、实际校验结果、SQL、Job ID 和异常情况。
+每家公司使用会前分配的独立项目。先让我确认目标 Project、Dataset、区域及导入计划，再建表加载；不要根据默认配置或名称猜测项目，不扫描其他公司项目。目标表已存在或权限不足时停止，不覆盖、不追加，不自动重导；如本工作空间已有成功导入记录，先核验并报告，避免重复导入。
 
-仅处理教学数据，不修改 Shopify 或泄露凭证。校验不通过时明确说明原因，不进入下一环节，不得编造执行结果。
+加载完成后，使用实际 BQ SQL 按 README 核对五表行数、销量、金额、主外键、订单与明细金额、库存平衡及月度销量。报告实际结果、SQL 和 Load/Query Job ID；本地 CSV 预检查不能冒充入仓通过。
 
+无论成功或失败，将本轮真实结果保存至当前工作空间 workshop-context/bigquery-import-result.md（不是 GitHub），包括状态、账号与连接方式（不含凭证）、Project ID、Dataset ID、区域、五张完整表名、实际行数、加载及校验 Job ID、校验摘要、异常及完成时间。已有文件先保留旧记录，明确当前状态；失败时未执行项注明“未执行”，不能沿用旧的成功状态。最后输出文件的绝对路径，供同一工作空间的新会话读取。仅实际加载与校验全部通过时标记 PASS。
 
 ## WP04｜安装电商经营分析 Skill
 
-状态：V0.1.0 轻量 Skill 与安装指令已归档，依赖 WP03 已验证的教学数据集；Anti 识别及真实 BQ 查询待实测。
+状态：用户报告 v0.1.0 Skill 文件已安装；BQ 实际分析尚待完成。本次先验证仅 BQ 模式。登录与交接指令已修订，Shopify 联合分析规则仍待单独实现和验收。
 
 ### WP04-01 安装并测试经营分析 Skill
 
-请在当前 Antigravity 工作空间安装 ME 电商经营分析 Skill（`me-ecommerce-analysis`）。
-
+请在当前 Antigravity 工作空间安装并测试 ME 电商经营分析 Skill（me-ecommerce-analysis）：
 https://github.com/Austin-02/me-ai-workshop/tree/main/05-data-analysis/me-ecommerce-analysis
 
-读取并检查 SKILL.md 及 references，按当前 Anti 实际支持的 Skills 目录安装完整技能，保留已有自定义内容。确认 Skill 可被识别，自动发现上一环节已导入且获授权的 BigQuery 教学数据集，并使用实际只读查询测试经营概览。输出 Skill 安装路径、版本、数据集、实际查询结果和异常；若存在多个匹配数据集请让我确认，不得编造数据或扩大权限。
+先读取当前工作空间 workshop-context/bigquery-import-result.md，取得上一环节实际导入的 Project、Dataset、区域、表名和执行状态。仅当记录为实际导入及校验通过时继续；文件缺失、仍为失败/未确认或无实际表名时，报告需要先完成数据导入，不猜测项目，不跨项目扫描，也不重新导入。账号或数据目标与本轮分配不符时先确认。
+
+如 Google Cloud 未登录、会话失效，或出现 invalid_grant、invalid_rapt、Reauthentication required，立即停止依赖认证的操作，发起浏览器登录，让我手动选账号并完成授权后再继续。按实际工具区分 CLI 与 ADC；两者都需要时可用 gcloud auth login --update-adc --force。若无法自动打开浏览器，给出登录链接；不索取密码、验证码或 Token，不在后台等待密码，不搜索其他凭证或终端历史。登录后验证账号和目标项目权限；权限不足则停止并说明缺项，不自动切换项目或扩权。
+
+检查 Skill 源码及 references，按当前 Anti 支持的目录安装完整技能，保留自定义内容；已经安装同一版本且文件完整时跳过重复安装。将交接文件内已确认的数据范围用于本次调用，核验五表结构、期间和币种后，实际仅查询 BQ 经营概览：净销售额、订单数、销量、客单价、购买人数；暂不调用 Shopify。
+
+报告安装路径和版本、识别/调用状态、实际 SQL、结果、Job ID（可取得时）及异常。将结果保存到 workshop-context/business-analysis-result.md，包含数据来源、期间、币种和测试状态，供新会话复用；不保存凭证。Skill 文件安装成功不等于查询通过。
 
 ## WP05｜在 Anti 创建 Agent，发布至 GE 并输出 PPT
 
-状态：WP05-01 指令已确认并归档，尚未实测。依赖 WP03 入仓验收、WP04 分析 Skill、获授权的 Agent 部署环境与 GE 应用。WP04 Skill ID 为 me-ecommerce-analysis（V0.1.0），实际安装及部署仍待验证。所有研发/部署 Prompt 输入 Anti；发布后学员在 GE 中实际体验自己创建的经营分析 Agent。会前权限准备见 [技术清单](../06-agent-builder/authorization-checklist.md)。
+状态：未部署、未实测。依赖真实入仓及 WP04 BQ 分析通过；以下修订浏览器手动登录和跨会话交接。当前 Skill v0.1.0 仅覆盖 BQ，双数据源分析与云端 Shopify 接入待补充，不能以 BQ Agent 通过替代最终联合分析验收。技术权限见 [清单](../06-agent-builder/authorization-checklist.md)。
 
-### WP05-01 创建并发布企业经营分析 Agent（已确认，待实测）
+### WP05-01 创建并发布企业经营分析 Agent
 
-请读取我在 Antigravity 中已安装的 ME 电商经营分析 Skill（me-ecommerce-analysis），参考其 GitHub 源码及分析规则：
-
+请读取当前工作空间已安装的 ME 电商经营分析 Skill（me-ecommerce-analysis）及 references，源码：
 https://github.com/Austin-02/me-ai-workshop/tree/main/05-data-analysis/me-ecommerce-analysis
 
-自动识别 BigQuery 中已导入的 Shopify 模拟经营数据，包括 products、customers、orders、order_items、inventory 五张表。
+先读取 workshop-context/bigquery-import-result.md 和 workshop-context/business-analysis-result.md，核验实际导入、BQ 分析测试均已通过，取得确认的项目、数据集、区域及五张完整表名。缺失或失败时停止并说明前置条件，不依赖旧会话记忆、猜测默认项目或重新扫描其他公司项目。
 
-使用 Google Agents CLI 和 ADK，将该 Skill 的经营分析能力封装为一个名为「ME 电商经营分析助手」的 Agent，并配置 BigQuery 只读查询能力，完成实际数据分析测试。
+如 Google Cloud 未登录、会话失效，或出现 invalid_grant、invalid_rapt、Reauthentication required，立即停止依赖认证的操作，发起浏览器登录，让我手动选账号并完成授权后再继续。按实际工具区分 CLI 与 ADC；两者都需要时可用 gcloud auth login --update-adc --force。若无法自动打开浏览器，给出登录链接；不索取密码、验证码或 Token，不在后台等待密码，不搜索其他凭证或终端历史。登录后验证账号和目标项目权限；权限不足则停止并说明缺项，不自动切换项目或扩权。
 
-请自动识别当前 Google Cloud Project 及可用的 Gemini Enterprise 应用，向我确认部署目标及计划后，将 Agent 部署至 Agent Runtime 并注册到 Gemini Enterprise。
+使用当前可用的 Google Agents CLI 和 ADK，将 Skill 能力封装为「ME 电商经营分析助手」，绑定已确认的 BQ 数据范围及只读查询工具，并完成实际分析测试。当前 Skill v0.1.0 仅覆盖 BQ；此指令的通过不代表 Shopify 联合分析完成，不能虚构双数据源接入。
 
-完成后验证 Agent 的数据查询能力、GE 注册状态及用户访问权限，并提供 GE 访问入口。
+仅在本企业获批项目内发现部署资源及可访问 GE 应用；向我确认部署项目、区域、GE 应用、运行身份、数据范围及计划后，部署到 Agent Runtime 并注册 GE。BQ 数据集 US 是数据位置，不直接作为 Runtime 部署区域；按实际服务可用区域和组织要求确认。缺少权限、工具或应用时报告，不擅自新建 GE 应用、扩权或覆盖现有资源。
 
-如存在权限不足、环境缺失、数据集或应用无法识别等问题，请提示我处理，不得虚构执行结果。
+云端使用获授权的运行身份，不上传用户本地 ADC、refresh_token 或其他登录凭证。验证部署后的 BQ 查询、GE 注册状态及实际用户访问，返回 GE 入口；无法执行的检查单独标明。将实际资源 ID、版本、应用、入口、运行身份及验证状态保存至 workshop-context/agent-deployment-result.md，不含凭证。
 
 ### WP05-02 经营分析报告 PPT 指令（已归档，待联调）
 

@@ -14,6 +14,13 @@
 
 服务账号使用（actAs）、API 启用、运行环境身份及计费、组织限制等按实际部署机制确认；不得自行扩大权限或泄露凭证。不要把部署者凭证交给 Agent。若仅管理员可注册，提前设计受控注册流程并实测；不能把管理员成功当作学员成功。
 
+## 会话交接与交互登录
+
+- [ ] 同一企业逐任务新建会话时，先读取工作空间 workshop-context/bigquery-import-result.md 与 business-analysis-result.md；失败或不完整记录不能作为部署前置通过。
+- [ ] 认证失效时发起浏览器登录，由用户手动完成；按实际工具分别检查 CLI 与 ADC，不搜索终端历史或其他凭证，不关闭组织重认证策略。
+- [ ] 登录成功不代表有项目权限；发现权限不足时停止并说明，不自动换项目或扩权。
+- [ ] 云端使用独立获授权运行身份，不复制本地 ADC 或用户 refresh_token。部署结果保存至 workshop-context/agent-deployment-result.md。
+
 ## 环境发现及审批
 
 - [ ] Anti 可识别当前有效身份、项目、区域及已安装 WP04 Skill me-ecommerce-analysis；Skill 路径、来源和版本可核验。
