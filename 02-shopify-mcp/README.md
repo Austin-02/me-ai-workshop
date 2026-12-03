@@ -20,11 +20,13 @@
 
 完整指令：[install-prompt.md](install-prompt.md)。统一学员入口：[WP02](../prompts/ANTIGRAVITY-PROMPTS.md#wp02连接-me-shopify-远程-mcp-并查询商品)。
 
-## 学员操作与密钥分发
+## 学员操作与密钥填写位置
 
-讲师在会前取得本次教学服务密钥，将模板中两处占位符替换为密钥后，在现有受控学员资料页分发完整 Prompt。学员只复制完整版本到 Anti，无需填空或手动编辑配置；已有该端点认证则复用。公开 GitHub 不存放有效凭证。受控资料页/自动生成机制尚未实施，当前公开模板不是全新学员可独立直接执行的完整版本。必要的客户端权限确认或刷新仍可能需要用户操作。无需学员创建 Shopify App、取得 Shopify Client Secret、安装 Node MCP 包或手动编辑配置。
+完整连接 Prompt 和唯一密钥字段位于 [统一手册 WP02-01](../prompts/ANTIGRAVITY-PROMPTS.md#wp02-01-远程连接与首次查询)。维护者仅填写该节“服务访问密钥”一行，其他模块引用此处，不再重复维护。当前提交只提供标记，未写入有效密钥。
 
-配置使用 serverUrl 和 headers，并通过 enabledTools 将此次练习限制为三个工具。不能仅写一个未经证实会被读取的环境变量就宣称认证配置完成。服务密钥仅用于本服务，Shopify 上游凭证由服务端管理。
+填写后，客户复制本节完整指令到 Anti，由 Anti 自动配置连接并查询；无需创建 Shopify App、安装本地服务、填空或编辑 JSON。平台权限确认或刷新仍可能需要操作。未填写前仍为模板，不能宣称客户首次接入所需信息完整。
+
+Shopify 上游凭证由服务端管理。配置采用 serverUrl、headers、enabledTools，不依赖未经验证的环境变量展开机制。
 
 ## 实际发现的工具
 
