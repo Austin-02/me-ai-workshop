@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "me-shopify": {
+      "serverUrl": "https://shopify-mcp-gy3i.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <服务访问密钥>"
+      },
+      "enabledTools": [
+        "shopify_list_stores",
+        "shopify_graphql_query",
+        "shopify_graphql_introspect"
+      ]
+    }
+  }
+}
