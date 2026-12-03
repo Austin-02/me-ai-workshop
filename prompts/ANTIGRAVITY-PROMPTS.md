@@ -41,7 +41,7 @@
 - 服务名：me-shopify
 - MCP 端点：https://shopify-mcp-gy3i.onrender.com/mcp
 - 协议：Streamable HTTP
-- 服务访问密钥：__FILL_ME_SHOPIFY_MCP_KEY_HERE__
+- 服务访问密钥：NdfTQh_PSY02r4uRFBYuNa4bAqFKc5rvHF4f9FS2Mgw
 - 认证方式：将上一行密钥加上 Bearer 前缀，作为 Authorization 请求头
 - 目标店铺：meet-wear-me.myshopify.com
 
