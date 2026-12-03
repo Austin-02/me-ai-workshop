@@ -1,4 +1,4 @@
-# 日常经营分析指南（V0.1）
+# 日常经营分析指南（V0.2.0）
 
 此文档为 me-ecommerce-analysis 的轻量方法与示例。所有表名占位须替换成已确认的授权教学表，字段以 data_dictionary.md 为准。以下 SQL 为 BigQuery Standard SQL 查询模板，未实际执行；不可硬编码预期结果。对用户选择的范围使用参数或经过验证的日期。
 
@@ -96,3 +96,49 @@ ORDER BY inv.month_end,inv.variant_id
 问题：最近一个完整月经营怎么样？先实际查询最新日期、最近完整月和上一月，输出销售、订单、AOV、销量、购买人数、折扣率；如有异常再钻取商品/客户/库存；给出 2–3 条行动建议。不得在示例里预设结论或金额。
 
 建议跟练问题：全期经营概况；近月环比；Top 5 商品及贡献；新老订单贡献与复购；折扣期间表现；库存无供货异常；综合经营简报。真实 SQL 校验及 GE 体验均待测试。
+
+
+## 合并查询 Top N 款式及其全部目录变体
+
+按数据最大日期确定最近完整月。max_date 为 NULL 或上月无数据时先报告无可比窗口。@top_n 为验证过的正整数参数。以下为未在真实 BQ 执行的模板；以实际 Job 结果为准。
+
+```sql
+WITH latest AS (
+  SELECT MAX(order_date) AS max_date FROM `PROJECT.DATASET.orders`
+), window AS (
+  SELECT CASE WHEN max_date = LAST_DAY(max_date, MONTH)
+    THEN DATE_TRUNC(max_date, MONTH)
+    ELSE DATE_SUB(DATE_TRUNC(max_date, MONTH), INTERVAL 1 MONTH)
+    END AS start_date FROM latest
+), variant_sales AS (
+  SELECT i.variant_id, SUM(i.quantity) AS units, SUM(i.line_net) AS net_sales
+  FROM `PROJECT.DATASET.order_items` i
+  JOIN `PROJECT.DATASET.orders` o USING(order_id)
+  CROSS JOIN window w
+  WHERE o.order_date >= w.start_date
+    AND o.order_date < DATE_ADD(w.start_date, INTERVAL 1 MONTH)
+  GROUP BY i.variant_id
+), top_products AS (
+  SELECT p.product_id, SUM(v.units) AS product_units,
+    SUM(v.net_sales) AS product_net_sales
+  FROM variant_sales v
+  JOIN `PROJECT.DATASET.products` p USING(variant_id)
+  GROUP BY p.product_id
+  ORDER BY product_net_sales DESC, p.product_id
+  LIMIT @top_n
+)
+SELECT t.product_id, p.variant_id AS teaching_variant_id,
+  p.handle, p.product_title,
+  p.option1_name, p.option1_value, p.option2_name, p.option2_value,
+  p.option3_name, p.option3_value,
+  COALESCE(v.units, 0) AS variant_units,
+  COALESCE(v.net_sales, 0) AS variant_net_sales,
+  t.product_units, t.product_net_sales, w.start_date
+FROM top_products t
+JOIN `PROJECT.DATASET.products` p USING(product_id)
+LEFT JOIN variant_sales v USING(variant_id)
+CROSS JOIN window w
+ORDER BY t.product_net_sales DESC, t.product_id, p.variant_id
+```
+
+该结果每行一个变体，包含 Top N 款式的无销量目录变体，销量/净额补零；不能把目录未售变体直接判作滞销。product_units/product_net_sales 为款式总计，会在每个变体行重复，后续不可再次逐行累加。Shopify 当前值另行查询，关联规则见 SKILL.md 引用的联合分析规则。

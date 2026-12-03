@@ -8,10 +8,10 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 
 ## 实战路径
 
-- Build an Agent：安装 Antigravity → 安装 PPT Skill → Shopify MCP 只读查询体验 → 模拟历史数据导入 BigQuery → 安装经营分析 Skill → 在 Anti 创建并部署 BQ 经营分析 Agent、注册至 GE → 学员在 GE 体验 → 将分析结果带回 Anti 生成 PPT。
+- Build an Agent：安装 Antigravity → 安装 PPT Skill → Shopify MCP 只读查询体验 → 模拟历史数据导入 BigQuery → 安装经营分析 Skill → 在 Anti 创建并部署 BQ＋Shopify 经营分析 Agent、注册至 GE → 学员在 GE 体验 → 将分析结果带回 Anti 生成 PPT。
 - Use an Enterprise Agent：访问 ME 预置 GE Agent → 输入企业背景及痛点 → Top 3 场景 → 选择一个 → 专项方案 → 脱敏分享与专家初步建议。
 
-MCP 查询体验独立，不强制分析 Agent 调用 Shopify MCP。交互 Demo 即 GE Agent。
+分析按问题选择 BQ 历史数据、Shopify 当前数据或双源联合；BQ-only 不依赖 MCP。各 WP 内连续执行，同一工作空间的新会话读取交接文件。GCP 认证失效时由用户浏览器手动登录，成功后继续。交互 Demo 即 GE Agent。
 
 ## Antigravity 统一实战 Prompt 入口
 
@@ -23,11 +23,11 @@ MCP 查询体验独立，不强制分析 Agent 调用 Shopify MCP。交互 Demo 
 
 - [Antigravity 环境](00-environment/README.md) — 安装入口、系统兼容性、账号授权和环境检查。
 - [PPT Skill](01-ppt-skill/README.md) — 已审核的 GitHub 来源、固定版本、安装 Prompt 和 PPTX 验收。
-- [Shopify MCP](02-shopify-mcp/README.md) — 只读查询连接、配置模板、模拟订单状态查询；不要求接入分析 Agent。
+- [Shopify MCP](02-shopify-mcp/README.md) — 远程只读连接与商品查询，后续供分析 Skill 和云端 Agent 按需使用。
 - [模拟历史数据](03-demo-data/README.md) — 脱敏或合成历史数据、数据字典、预设经营问题与数据来源说明。
 - [BigQuery 入仓与查询](04-bigquery/README.md) — 数据导入 Prompt/脚本、表结构、记录数校验及 BQ 查询连接。
-- [ME 电商经营分析 Skill](05-data-analysis/README.md) — V0.1.0 轻量教学 Skill、安装指令、BQ 只读分析规则及指标口径。
-- [数据分析 Agent](06-agent-builder/README.md) — 基于 BQ 创建、部署及注册 GE 分析 Agent 的 Prompt、会前权限准备与实际体验验收。
+- [ME 电商经营分析 Skill](05-data-analysis/README.md) — V0.2.0 教学 Skill、安装指令、按需双源分析规则及指标口径。
+- [数据分析 Agent](06-agent-builder/README.md) — 基于 BQ＋Shopify 创建、部署及注册 GE 分析 Agent 的 Prompt、会前权限准备与实际体验验收。
 - [GE Agent 体验](07-enterprise-agent/README.md) — 仅放学员访问指引、对话任务、Top 3 场景及专项方案输出说明；交互 Demo 即 GE Agent。
 - [测试与验收](08-testing/README.md) — 测试用例、预期结果、环境/版本、结果记录、备用方案。标准答案发布前审查。
 - [学员与讲师指引](09-workshop-guide/README.md) — 按任务顺序组织操作；具体时刻和时长待确认；分享脱敏、专家初步反馈。

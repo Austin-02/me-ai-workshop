@@ -1,14 +1,15 @@
 # WP04｜ME 电商经营分析 Skill
 
-Skill ID：`me-ecommerce-analysis` · V0.1.0 · 内部跟练 MVP，未实测。
+Skill ID：me-ecommerce-analysis · v0.2.0 · 已修订，运行及性能待实测。
 
 - [SKILL.md](me-ecommerce-analysis/SKILL.md)
-- [安装 Prompt](install-prompt.md)
-- [查询与分析指南](me-ecommerce-analysis/references/analysis-guide.md)
-- [数据字典](me-ecommerce-analysis/references/data_dictionary.md)（与 03-demo-data/data_dictionary.md 当前版本一致；数据变更时同步）
+- [安装并测试 Prompt](install-prompt.md)
+- [分析指南及合并 SQL](me-ecommerce-analysis/references/analysis-guide.md)
+- [双源关联规则](me-ecommerce-analysis/references/combined-analysis.md)
+- [数据字典](me-ecommerce-analysis/references/data_dictionary.md)
 
-覆盖日常经营概览、销售趋势、商品、客户、折扣、库存。以授权 BigQuery 数据进行只读查询、事实/假设区分及行动建议；不另建应用、不配置账号，不额外安装运行依赖。本 Skill 为标准目录式知识资产，实际查询依赖 WP03 已准备的 BQ 连接。WP05 将规则和引用文件封装进 GE Agent 并绑定运行身份、指定数据集与查询工具。
+按问题选择 BQ 历史、Shopify 当前数据或联合查询。明确“仅 BQ”时不检查 Shopify。安装 Skill 不等于配置连接，已有可用连接不重新安装；仅授权只读分析直接推进，异常时集中报告。认证失效由用户在浏览器手动登录，完成后继续。
 
-参考 Anti 官方 Skill 规范：https://antigravity.google/docs/skills 。工作空间优先使用 .agents/skills/me-ecommerce-analysis（以实际环境发现机制为准）。
+新会话先读取同一工作空间的 workshop-context/bigquery-import-result.md。BQ-only、Shopify-only、双源分别验收；教学变体 ID 与 Shopify 原始 ID 不直接等同。联合报告按唯一映射或精确 handle＋完整选项核验，缺失或歧义不猜测。
 
-状态：源码、指标口径、SQL 模板及安装 Prompt 已准备；安装识别、真实 SQL、GE 部署均待测试。内部教学授权/对外分发范围待确认。
+此版本优化执行规则、输出和查询组织，不新增运行依赖，不宣称 40 秒完成。源码已更新不会自动更新用户 Anti 中安装的旧版；使用安装 Prompt 更新到 v0.2.0 后再做客户视角测试。双源规则与合并 SQL 通过静态/本地转换检查，未替代实际 BQ、Shopify 或 GE 测试。
