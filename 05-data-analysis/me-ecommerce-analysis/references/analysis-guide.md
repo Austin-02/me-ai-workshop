@@ -1,4 +1,4 @@
-# 日常经营分析指南（V0.2.0）
+# 日常经营分析指南（V0.2.1）
 
 此文档为 me-ecommerce-analysis 的轻量方法与示例。所有表名占位须替换成已确认的授权教学表，字段以 data_dictionary.md 为准。以下 SQL 为 BigQuery Standard SQL 查询模板，未实际执行；不可硬编码预期结果。对用户选择的范围使用参数或经过验证的日期。
 
@@ -21,14 +21,17 @@ GROUP BY month ORDER BY month
 
 ```sql
 SELECT p.product_id, ANY_VALUE(p.product_title) AS title,
+ @start_date AS period_start, @end_date AS period_end_exclusive,
+ COUNT(DISTINCT i.order_id) AS orders,
  SUM(i.quantity) AS units, SUM(i.line_net) AS net_sales
 FROM `PROJECT.DATASET.order_items` i
 JOIN `PROJECT.DATASET.products` p USING(variant_id)
 JOIN `PROJECT.DATASET.orders` o USING(order_id)
+WHERE o.order_date >= @start_date AND o.order_date < @end_date
 GROUP BY p.product_id ORDER BY net_sales DESC
 ```
 
-增加日期过滤可比较期间。品类可使用 shopify_category，空分类单列；按变体分析用 variant_id。销售贡献分母为同窗口总明细净额；头部商品占比不能混用不同时间范围。目录未纳入演示货盘的商品不纳入滞销判断。
+@start_date 与 @end_date 为 DATE 参数，后一边界不含。商品、变体及库存覆盖估算复用同一窗口；全历史需显式给出实际范围，不省略过滤再把结果标成单月。按变体输出时添加 variant_id 分组，商品去重订单数不能由变体订单数相加得到。优先复用同一过滤 CTE/结果并在本地核对销量、金额小计，不为此重跑整套校验。品类可使用 shopify_category，空分类单列；按变体分析用 variant_id。销售贡献分母为同窗口总明细净额；头部商品占比不能混用不同时间范围。目录未纳入演示货盘的商品不纳入滞销判断。
 
 ### 全期复购与月度回购
 
@@ -95,7 +98,7 @@ ORDER BY inv.month_end,inv.variant_id
 
 问题：最近一个完整月经营怎么样？先实际查询最新日期、最近完整月和上一月，输出销售、订单、AOV、销量、购买人数、折扣率；如有异常再钻取商品/客户/库存；给出 2–3 条行动建议。不得在示例里预设结论或金额。
 
-建议跟练问题：全期经营概况；近月环比；Top 5 商品及贡献；新老订单贡献与复购；折扣期间表现；库存无供货异常；综合经营简报。真实 SQL 校验及 GE 体验均待测试。
+建议跟练问题：全期经营概况；近月环比；Top 5 商品及贡献；新老订单贡献与复购；折扣期间表现；库存无供货异常；综合经营简报。以上问题供按需使用，不是每位客户现场必须全部执行的测试清单。
 
 
 ## 合并查询 Top N 款式及其全部目录变体

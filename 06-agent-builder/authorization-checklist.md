@@ -30,7 +30,7 @@
 - [ ] 正常长任务报告任务 ID/状态；阶段推进简短说明，运行中约每分钟更新；等待人工操作立即提示。
 - [ ] 同一错误无新条件不重复重试，不承诺固定秒数或提速比例。
 
-## 分层真实验收
+## 会前完整研发验收（维护者负责，不在客户现场重复）
 
 - [ ] 本地测试：四项数据源路由及指标/映射正确。
 - [ ] MCP：云端客户端完成连接、工具发现和授权只读调用，记录底层工具及包装映射；API 适配不冒充 MCP，配置文字不当调用成功。
@@ -49,3 +49,15 @@
 - https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent
 - https://docs.cloud.google.com/gemini/enterprise/docs/configure-cross-project-adk-agents
 - https://docs.cloud.google.com/gemini/enterprise/docs/share-custom-agents
+
+## 客户现场最小通路检查
+
+使用[维护者已验证模板](template-handoff.md)，不临场编写协议适配或升级 SDK。复用同环境有效预检，保留必要权限/许可证/身份核验；客户授权一次，登录手动完成。
+
+1. 当前 Runtime 一句无工具简单对话，验证有文本响应而非只看 HTTP 200。
+2. GE 一条指定商品与期间的联合问题，验证 BQ、Shopify MCP、映射及网页可读回答；不在 Runtime 再重复同一问题。
+3. 输出直达链接和简短结论；无法操作网页时由客户完成最少人工验证，真实反馈前不标网页通过。
+
+不额外跑四项路由或写入拒绝回归，不扫描全库，不为审计追加查询。仅自动保存已产生的版本、资源、时间、Job ID/工具与状态。数据口径/期间/合计检查使用本题返回数据，出现矛盾才定向复查。失败查最早失败点，修改后仅重测受影响步骤，最终确认 GE 可用。
+
+现场最小检查通过仅代表本次检查通过，不代表所有研发用例或外部客户隔离均通过；未测模式如实注明。
