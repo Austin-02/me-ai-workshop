@@ -28,7 +28,7 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 - [Shopify MCP](02-shopify-mcp/README.md) — 远程只读连接与商品查询，后续供分析 Skill 和云端 Agent 按需使用。
 - [模拟历史数据](03-demo-data/README.md) — 脱敏或合成历史数据、数据字典、预设经营问题与数据来源说明。
 - [BigQuery 入仓与查询](04-bigquery/README.md) — 数据导入 Prompt/脚本、表结构、记录数校验及 BQ 查询连接。
-- [ME 电商经营分析 Skill](05-data-analysis/README.md) — V0.2.1 教学 Skill、安装指令、按需双源分析规则及指标口径。
+- [ME 电商经营分析 Skill](05-data-analysis/README.md) — V0.2.2 教学 Skill、安装指令、按需双源分析规则及指标口径。
 - [数据分析 Agent](06-agent-builder/README.md) — 基于 BQ＋Shopify 创建、部署及注册 GE 分析 Agent 的 Prompt、会前权限准备与实际体验验收。
 - [GE Agent 体验](07-enterprise-agent/README.md) — 仅放学员访问指引、对话任务、Top 3 场景及专项方案输出说明；交互 Demo 即 GE Agent。
 - [测试与验收](08-testing/README.md) — 测试用例、预期结果、环境/版本、结果记录、备用方案。标准答案发布前审查。
@@ -49,4 +49,6 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 
 ## 客户现场轻量执行
 
-工程模板由维护者提供和会前验证，Prompt 与经营分析 Skill 负责客户环境、按需数据路由及结果口径。WP05 现场仅做 Runtime 简单对话和 GE 联合问题的最小通路检查，不重复完整研发验收，不为审计新增查询。必要登录由客户手动完成，权限/模板阻断集中报告。新版未完成实际客户联调，详见[12月4日修订日志](08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+Anti 自动创建或复用工程、安装项目依赖、配置工具并修复兼容性；无需维护者工程模板或交接文档。Prompt 与 Skill 保留客户环境、按需数据路由及结果口径。WP05 现场仅做 Runtime 简单对话和 GE 联合问题的最小通路检查，不重复完整研发验收，不为审计新增查询。必要登录由客户手动完成，真实权限/许可证/凭证阻断集中报告；代码与项目依赖问题由 Anti 在授权内自动解决。新版未完成实际客户联调，详见[12月4日修订日志](08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+
+最新[同事测试反馈与自主部署修订](08-testing/2026-12-04-autonomous-agent-deployment.md)已撤销模板前置限制；旧版文档中的模板要求以此次更正为准。

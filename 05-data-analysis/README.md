@@ -1,6 +1,6 @@
 # WP04｜ME 电商经营分析 Skill
 
-Skill ID：me-ecommerce-analysis · v0.2.1 · 规则修订完成，Anti/GE 新版客户体验待实测。
+Skill ID：me-ecommerce-analysis · v0.2.2 · 规则修订完成，Anti/GE 新版客户体验待实测。
 
 - [Skill 源码](me-ecommerce-analysis/SKILL.md)
 - [安装并使用 Prompt](install-prompt.md)
@@ -14,4 +14,6 @@ Skill ID：me-ecommerce-analysis · v0.2.1 · 规则修订完成，Anti/GE 新�
 
 首次环境确认后正常安装与授权只读查询连续执行；认证失效用户浏览器手动登录，成功继续。输出直接结论和必要来源，已有 Job ID/工具信息自动保存，避免长篇过程报告。
 
-GitHub 源码更新不会自动修改用户本机安装或现有云端部署。工程模板由维护者提供，完整研发回归在会前执行；客户现场遵循轻量部署 Prompt。见[本次修订日志](../08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+GitHub 源码更新不会自动修改用户本机安装或现有云端部署。Anti 在 WP05 自主创建/复用工程、配置依赖并修复兼容性，不要求维护者模板；客户现场遵循轻量部署 Prompt。见[本次修订日志](../08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+
+2026-12-04 后续修订已撤销模板前置限制，见[部署自主执行日志](../08-testing/2026-12-04-autonomous-agent-deployment.md)。

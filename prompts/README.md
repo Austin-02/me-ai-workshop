@@ -8,12 +8,12 @@
 
 | 工作包 | 学员动作 | 当前状态 | 技术资源 |
 |---|---|---|---|
-| WP00 | 首次云端任务前一次确认客户环境及授权 | V0.4 已归档，完整客户体验待复测 | [客户环境](../00-environment/README.md) |
+| WP00 | 首次云端任务前一次确认客户环境及授权 | V0.5 已归档，完整客户体验待复测 | [客户环境](../00-environment/README.md) |
 | WP01 | 安装 PPT Skill、生成测试 PPT | 用户确认安装6–8分钟、PPT创建7–10分钟通过；新交互规则待复测 | [PPT Skill](../01-ppt-skill/README.md) |
 | WP02 | 配置 Shopify MCP、只读查询商品 | 远程服务读取已验证，用户确认 Anti 连接成功；完整首次体验待复测 | [Shopify MCP](../02-shopify-mcp/README.md) |
 | WP03 | 从 GitHub 读取模拟数据，导入 BQ | 历史实际入仓及 SQL 校验通过，但目标项目曾混用；客户当前目标与新版交接待复测 | [数据包](../03-demo-data/README.md) · [BQ](../04-bigquery/README.md) |
-| WP04 | 安装经营分析 Skill | v0.2.1 按需 MCP/BQ、同窗口合计与轻量输出已更新；新版待实测 | [分析 Skill](../05-data-analysis/README.md) |
-| WP05 | Anti 创建并部署 Agent、注册至 GE；GE 体验；回 Anti 生成 PPT | 已有部署及 GE 报错/修复报告；改为已验证模板＋最小通路检查，新版待实测 | [Agent](../06-agent-builder/README.md) |
+| WP04 | 安装经营分析 Skill | v0.2.2 按需 MCP/BQ、同窗口合计与轻量输出已更新；新版待实测 | [分析 Skill](../05-data-analysis/README.md) |
+| WP05 | Anti 创建并部署 Agent、注册至 GE；GE 体验；回 Anti 生成 PPT | 已有部署及 GE 报错/修复报告；改为自主创建工程＋最小通路检查，新版待实测 | [Agent](../06-agent-builder/README.md) |
 
 ## 维护规则
 
@@ -32,4 +32,6 @@ GCP 登录由用户在浏览器手动完成，成功后自动继续。运行中�
 
 ## 现场与会前分工（2026-12-04）
 
-工程模板、锁定依赖、协议适配和完整研发回归由维护者会前完成。客户现场仅按题分析；WP05 做必要权限预检、Runtime 简单对话与 GE 一条联合问题，不额外跑整套四项用例、不为报告增加查询。保留四种来源选择规则及必要正确性核对，未测模式不写通过。见[本次日志](../08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+Anti 自主创建工程、安装/调整兼容依赖并解决协议适配；不要求维护者预先提供模板或锁文件。扩展研发回归另行进行，不作为客户侧前置。客户现场仅按题分析；WP05 做必要权限预检、Runtime 简单对话与 GE 一条联合问题，不额外跑整套四项用例、不为报告增加查询。保留四种来源选择规则及必要正确性核对，未测模式不写通过。见[本次日志](../08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+
+本次同事测试在 WP05 被模板前置限制阻断，现已撤销；旧环境记录中的模板待交接不要求补齐。见[最新修订日志](../08-testing/2026-12-04-autonomous-agent-deployment.md)。

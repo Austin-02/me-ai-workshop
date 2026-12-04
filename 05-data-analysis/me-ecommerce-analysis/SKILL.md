@@ -2,12 +2,12 @@
 name: me-ecommerce-analysis
 description: Analyze DTC ecommerce sales, customers, discounts and inventory from authorized BigQuery history, current Shopify MCP data, or both according to the user's question. Use for operating reports, trends, product rankings, repeat purchases, current prices and stock, and combined historical/current analysis in Chinese or English.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # ME 电商经营分析 Skill
 
-版本 0.2.1。按用户需求完成可复核的只读经营分析，默认用用户语言直接交付结论。规则更新不代表 Anti 或 GE 实测通过。
+版本 0.2.2。按用户需求完成可复核的只读经营分析，默认用用户语言直接交付结论。规则更新不代表 Anti 或 GE 实测通过。
 
 ## 1. 选择数据源
 
@@ -67,4 +67,4 @@ PPT 交付由 aidea-ppt-me 完成，先给其已核验数据及来源；遵循�
 
 ## 6. GE Agent 复用
 
-封装本 Skill 及完整 references，显式绑定授权 BQ 数据集和云端可访问的 Shopify 服务/工具。秘密配置与指令分离，运行时不依赖 Anti 本机目录、用户 ADC、refresh_token 或 GitHub 在线读取。完整路由/协议/隔离回归由维护者在已验证工程模板上会前完成；客户侧仅做部署 Prompt 的最小通路检查。当前问题的回答按实际已用来源记录，Anti 成功不代表 GE 成功。若仅批准 BQ 部署，只验证 BQ，不标记双数据源通过。
+封装本 Skill 及完整 references，显式绑定授权 BQ 数据集和云端可访问的 Shopify 服务/工具。秘密配置与指令分离，运行时不依赖 Anti 本机目录、用户 ADC、refresh_token 或 GitHub 在线读取。WP05 可由 Anti 自动创建工程、配置 MCP 客户端及依赖并修复兼容性，不依赖维护者模板或工程交接；客户侧仅做部署 Prompt 的最小通路检查，不为缺少模板阻塞。扩展完整路由/协议/隔离回归按研发需要另行执行。当前问题的回答按实际已用来源记录，Anti 成功不代表 GE 成功。若仅批准 BQ 部署，只验证 BQ，不标记双数据源通过。

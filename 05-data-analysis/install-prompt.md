@@ -1,6 +1,6 @@
 # WP04-01 安装并使用经营分析 Skill
 
-请在当前 Antigravity 工作空间安装或更新完整 me-ecommerce-analysis v0.2.1 及 references：
+请在当前 Antigravity 工作空间安装或更新完整 me-ecommerce-analysis v0.2.2 及 references：
 https://github.com/Austin-02/me-ai-workshop/tree/main/05-data-analysis/me-ecommerce-analysis
 
 正常 Skill 安装与只读使用由本指令授权，不再确认安装计划；保留自定义内容，同版本且完整时跳过重装。
