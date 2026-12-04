@@ -14,3 +14,9 @@
 | GE Agent 体验 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
 | 测试与验收 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
 | 学员与讲师指引 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
+
+## 可选本地增强
+
+| 资源 | 来源/核对版本 | 许可 | 指令 | 状态 |
+|---|---|---|---|---|
+| Antigravity Context Viewer | https://github.com/elviscjn-cjn/antigravity-context-viewer · package v0.9.9 · 核对 commit e8e167a06e4481fa9a899061c685c500db05bde3 | MIT（上游声明） | [WP00-02](00-environment/context-viewer-prompt.md) | README/AGENTS/CLI 命令已核对；未实际安装，Windows/macOS客户端待测 |
