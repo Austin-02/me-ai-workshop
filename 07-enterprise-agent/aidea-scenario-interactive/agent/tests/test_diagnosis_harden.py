@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import asyncio
 import os
+import socket
 from unittest.mock import AsyncMock
 
+import httpx
 import pytest
 
 os.environ.setdefault("AIDEA_LLM_MODE", "mock")
@@ -191,3 +193,114 @@ def test_merge_fetch_supports_only_when_missing_same_site():
     merged = diagnosis.merge_fetch_supports(raw, site, google, fetch_urls)
     assert any(guards.same_site(u, site) for u in merged[1])
     assert any("shipping" in u or "collections" in u for u in merged[2])
+
+
+def test_public_destination_rejects_non_public_addresses(monkeypatch):
+    assert guards.public_ips("127.0.0.1") is None
+    assert guards.public_ips("10.0.0.1") is None
+    assert guards.public_ips("192.168.1.8") is None
+    assert guards.public_ips("169.254.169.254") is None
+    assert guards.public_ips("::1") is None
+    assert guards.public_ips("::ffff:127.0.0.1") is None
+    assert guards.public_ips("localhost") is None
+    assert guards.public_ips("metadata.google.internal") is None
+    assert guards.public_http_destination("http://10.0.0.1/") is False
+    assert guards.public_http_destination("https://user:pw@shop.example/") is False
+    assert guards.public_http_destination("https://shop.example:8443/") is False
+    assert guards.public_http_destination("file:///etc/passwd") is False
+
+    def fake_getaddrinfo(host, port, *args, **kwargs):
+        table = {
+            "public.example": [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 0))],
+            "private.example": [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.1.2.3", 0))],
+            "meta.example": [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", 0))],
+            "loop.example": [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 0))],
+            "mixed.example": [
+                (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 0)),
+                (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("192.168.0.5", 0)),
+            ],
+        }
+        if host not in table:
+            raise socket.gaierror("nx")
+        return table[host]
+
+    monkeypatch.setattr(guards.socket, "getaddrinfo", fake_getaddrinfo)
+    assert guards.public_ips("public.example") == ["93.184.216.34"]
+    assert guards.public_ips("private.example") is None
+    assert guards.public_ips("meta.example") is None
+    assert guards.public_ips("loop.example") is None
+    assert guards.public_ips("mixed.example") is None
+    assert guards.public_ips("missing.example") is None
+    assert guards.public_http_destination("https://public.example/path") is True
+    assert guards.public_http_destination("https://private.example/") is False
+
+
+def _public_for(*hosts: str):
+    allowed = set(hosts)
+
+    def fake(host: str):
+        return ["93.184.216.34"] if host in allowed else None
+
+    return fake
+
+
+def test_fetch_one_does_not_request_private_or_offsite_redirects(monkeypatch):
+    monkeypatch.setattr(guards, "public_ips", _public_for("shop.example", "www.shop.example"))
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        if request.url.path == "/go-private":
+            return httpx.Response(302, headers={"location": "http://169.254.169.254/latest/meta-data"})
+        if request.url.path == "/go-offsite":
+            return httpx.Response(302, headers={"location": "https://evil.example/steal"})
+        if request.url.path == "/go-next":
+            return httpx.Response(302, headers={"location": "https://www.shop.example/pages/about"})
+        body = "about page with enough public storefront text for the fetch floor"
+        return httpx.Response(200, text=body)
+
+    async def run():
+        transport = httpx.MockTransport(handler)
+        async with httpx.AsyncClient(transport=transport, follow_redirects=False) as client:
+            private = await diagnosis._fetch_one(client, "https://shop.example/go-private", "https://shop.example/")
+            offsite = await diagnosis._fetch_one(client, "https://shop.example/go-offsite", "https://shop.example/")
+            followed = await diagnosis._fetch_one(client, "https://shop.example/go-next", "https://shop.example/")
+        return private, offsite, followed
+
+    private, offsite, followed = asyncio.run(run())
+    assert private is None and offsite is None
+    assert followed is not None and followed[0] == "https://www.shop.example/pages/about"
+    assert "http://169.254.169.254/latest/meta-data" not in seen
+    assert "https://evil.example/steal" not in seen
+    assert seen.count("https://www.shop.example/pages/about") == 1
+
+
+def test_pin_transport_connects_to_resolved_public_ip(monkeypatch):
+    monkeypatch.setattr(guards, "public_ips", lambda host: ["93.184.216.34"] if host == "shop.example" else None)
+    captured: list[httpx.Request] = []
+
+    class Capture(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+            captured.append(request)
+            return httpx.Response(200, text="ok")
+
+        async def aclose(self) -> None:
+            return None
+
+    async def run():
+        transport = diagnosis._PublicPinTransport(Capture())
+        async with httpx.AsyncClient(transport=transport, follow_redirects=False) as client:
+            ok = await client.get("https://shop.example/page")
+            blocked = None
+            try:
+                await client.get("https://secret.example/")
+            except httpx.ConnectError as exc:
+                blocked = exc
+        return ok, blocked
+
+    ok, blocked = asyncio.run(run())
+    assert ok.status_code == 200 and blocked is not None
+    assert len(captured) == 1
+    assert captured[0].url.host == "93.184.216.34"
+    assert captured[0].headers["host"] == "shop.example"
+    assert captured[0].extensions["sni_hostname"] == "shop.example"

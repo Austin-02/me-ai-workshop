@@ -87,7 +87,7 @@ gcloud run deploy $AGENT_SVC --source . --project "$PROJECT_ID" --region "$REGIO
   --memory 1Gi --cpu 1 --timeout 300 --max-instances 1 --concurrency 20 \
   --set-env-vars=GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=$REGION,GOOGLE_GENAI_USE_VERTEXAI=TRUE,MODEL=$MODEL,AIDEA_LLM_MODE=vertex,PPT_RENDER_MODE=http,PPT_SERVICE_URL=$PPT_URL,AIDEA_FILE_DELIVERY=inline
 
-AGENT_URL=$(gcloud run services describe $AGENT_SVC --project "$PROJECT_ID" --region "$REGION" --format='value(status.url)')
+export AGENT_URL=$(gcloud run services describe $AGENT_SVC --project "$PROJECT_ID" --region "$REGION" --format='value(status.url)')
 gcloud run services update $AGENT_SVC --project "$PROJECT_ID" --region "$REGION" --update-env-vars=AGENT_URL=$AGENT_URL
 
 gcloud run services add-iam-policy-binding $AGENT_SVC --project "$PROJECT_ID" --region "$REGION" \
@@ -110,7 +110,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-identity-token)" "$AGENT_URL/
 
 ```bash
 python3 deploy/make_agent_card.py "$AGENT_URL" > /tmp/aidea-agent-card.json
-python3 -c 'import json,os,sys; card=json.load(open("/tmp/aidea-agent-card.json")); url=os.environ["AGENT_URL"]; assert card["url"]==url, card["url"]'
+python3 -c 'import json,sys; card=json.load(open("/tmp/aidea-agent-card.json")); url=sys.argv[1]; assert card["url"]==url, (card["url"], url)' "$AGENT_URL"
 CARD=$(python3 -c 'import json; print(json.dumps(json.dumps(json.load(open("/tmp/aidea-agent-card.json")), ensure_ascii=False)))')
 
 curl -X POST \

@@ -1,12 +1,13 @@
 """Deterministic guards replacing the prompt-level self-checks of the no-code version.
 
-- URL validation (we never fetch the URL ourselves; it is only used as a search target → no SSRF surface)
+- URL validation for search targets, plus a public-address check before any direct fetch
 - sensitive-info stripping (rule 6), number scan (rules 4–5), specific-finding scan (rule 3), CTA scan (rule 12)
 """
 from __future__ import annotations
 
 import ipaddress
 import re
+import socket
 from urllib.parse import urlparse
 
 URL_RE = re.compile(r"(https?://[^\s，。；、）)\]]+|(?<![@\w])(?:www\.)?[a-z0-9][a-z0-9\-]*(?:\.[a-z0-9\-]+)+(?:/[^\s，。；、）)\]]*)?)", re.I)
@@ -45,6 +46,66 @@ def extract_url(text: str) -> str | None:
         if u:
             return u
     return None
+
+
+def _is_global_ip(ip: str) -> bool:
+    try:
+        addr = ipaddress.ip_address(ip.split("%", 1)[0])
+    except ValueError:
+        return False
+    mapped = getattr(addr, "ipv4_mapped", None)
+    if mapped is not None:
+        addr = mapped
+    return bool(addr.is_global)
+
+
+def public_ips(host: str) -> list[str] | None:
+    """Resolved addresses for host, or None when any address is missing or not a public IP.
+
+    Callers must connect only to these addresses. A later lookup can change.
+    """
+    host = (host or "").lower().rstrip(".")
+    if not host or host in ("localhost",) or host.endswith((".local", ".internal", ".localhost")):
+        return None
+    try:
+        literal = ipaddress.ip_address(host)
+    except ValueError:
+        literal = None
+    if literal is not None:
+        return [host] if _is_global_ip(host) else None
+    if "." not in host:
+        return None
+    try:
+        infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+    except socket.gaierror:
+        return None
+    ips: list[str] = []
+    for info in infos:
+        ip = info[4][0]
+        if not _is_global_ip(ip):
+            return None
+        if ip not in ips:
+            ips.append(ip)
+    return ips or None
+
+
+def public_http_destination(url: str) -> bool:
+    """True for http(s) on the default port whose hostname resolves only to public IPs."""
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return False
+    if parsed.scheme not in ("http", "https") or parsed.username or parsed.password:
+        return False
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if not host:
+        return False
+    port = parsed.port
+    if parsed.scheme == "http" and port not in (None, 80):
+        return False
+    if parsed.scheme == "https" and port not in (None, 443):
+        return False
+    return public_ips(host) is not None
 
 
 def site_host(url: str) -> str:

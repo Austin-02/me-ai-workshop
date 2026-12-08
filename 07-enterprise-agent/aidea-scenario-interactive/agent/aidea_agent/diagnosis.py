@@ -7,7 +7,7 @@ import logging
 import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 from google.adk.agents import LlmAgent
@@ -270,6 +270,8 @@ FETCH_PATH_HINT = re.compile(
 MAX_FETCH_PAGES = 8
 MAX_FETCH_TEXT_CHARS = 2500
 MAX_FETCH_BLOB_CHARS = 12000
+MAX_FETCH_REDIRECTS = 5
+_REDIRECT_STATUS = {301, 302, 303, 307, 308}
 
 
 def _strip_html_to_text(html: str) -> str:
@@ -281,9 +283,58 @@ def _strip_html_to_text(html: str) -> str:
     return html.strip()
 
 
-def _extract_same_site_links(html: str, base_url: str, site_url: str) -> list[str]:
-    from urllib.parse import urljoin
+class _PublicPinTransport(httpx.AsyncBaseTransport):
+    """Connect only to a public address resolved at send time. Redirects stay disabled."""
 
+    def __init__(self, inner: httpx.AsyncBaseTransport | None = None) -> None:
+        self._inner = inner or httpx.AsyncHTTPTransport()
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        ips = await asyncio.to_thread(guards.public_ips, host)
+        if not ips:
+            raise httpx.ConnectError(f"blocked non-public destination: {host}")
+        headers = request.headers.copy()
+        headers["host"] = host
+        pinned = httpx.Request(
+            request.method,
+            request.url.copy_with(host=ips[0]),
+            headers=headers,
+            content=request.content,
+            extensions={**dict(request.extensions), "sni_hostname": host},
+        )
+        return await self._inner.handle_async_request(pinned)
+
+    async def aclose(self) -> None:
+        await self._inner.aclose()
+
+
+async def _fetch_allowed(url: str, site_url: str) -> bool:
+    if not guards.same_site(url, site_url):
+        return False
+    return await asyncio.to_thread(guards.public_http_destination, url)
+
+
+async def _get_checked(client: httpx.AsyncClient, url: str, site_url: str) -> tuple[str, httpx.Response] | None:
+    """GET url, following redirects only after each next hop is same-site and public."""
+    current = url
+    try:
+        for _ in range(MAX_FETCH_REDIRECTS + 1):
+            if not await _fetch_allowed(current, site_url):
+                return None
+            response = await client.get(current)
+            if response.status_code not in _REDIRECT_STATUS:
+                return current, response
+            location = response.headers.get("location", "")
+            if not location:
+                return None
+            current = urljoin(current, location)
+        return None
+    except (httpx.HTTPError, ValueError, OSError):
+        return None
+
+
+def _extract_same_site_links(html: str, base_url: str, site_url: str) -> list[str]:
     seen: set[str] = set()
     out: list[str] = []
     for m in HREF_RE.finditer(html or ""):
@@ -309,35 +360,35 @@ def _extract_same_site_links(html: str, base_url: str, site_url: str) -> list[st
 
 
 async def _fetch_one(client: httpx.AsyncClient, url: str, site_url: str) -> tuple[str, str] | None:
-    try:
-        r = await client.get(url)
-        if r.status_code >= 400:
-            return None
-        final = str(r.url)
-        if not guards.same_site(final, site_url):
-            return None
-        text = _strip_html_to_text(r.text)
-        if len(text) < 40:
-            return None
-        return final, text[:MAX_FETCH_TEXT_CHARS]
-    except (httpx.HTTPError, ValueError, OSError):
+    got = await _get_checked(client, url, site_url)
+    if not got:
         return None
+    final, response = got
+    if response.status_code >= 400:
+        return None
+    text = _strip_html_to_text(response.text)
+    if len(text) < 40:
+        return None
+    return final, text[:MAX_FETCH_TEXT_CHARS]
 
 
 async def fetch_official_pages(site_url: str) -> list[tuple[str, str]]:
-    """Direct-fetch homepage + a few same-site links. SSRF-safe: only same_site after redirects."""
+    """Direct-fetch homepage + a few same-site links.
+
+    Each request, including every redirect hop and each call from `_fetch_one`, is sent only when the
+    destination is same-site and resolves solely to public addresses.
+    """
     timeout = httpx.Timeout(12.0, connect=6.0)
     headers = {"User-Agent": FETCH_UA, "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"}
     pages: list[tuple[str, str]] = []
     seen: set[str] = set()
-    async with httpx.AsyncClient(timeout=timeout, follow_redirects=True, headers=headers) as client:
-        try:
-            raw_home = await client.get(site_url)
-        except (httpx.HTTPError, ValueError, OSError):
+    async with httpx.AsyncClient(
+        timeout=timeout, follow_redirects=False, headers=headers, trust_env=False, transport=_PublicPinTransport(),
+    ) as client:
+        home = await _get_checked(client, site_url, site_url)
+        if not home or home[1].status_code >= 400:
             return []
-        if raw_home.status_code >= 400 or not guards.same_site(str(raw_home.url), site_url):
-            return []
-        home_url = str(raw_home.url)
+        home_url, raw_home = home
         home_text = _strip_html_to_text(raw_home.text)
         if len(home_text) < 40:
             return []
