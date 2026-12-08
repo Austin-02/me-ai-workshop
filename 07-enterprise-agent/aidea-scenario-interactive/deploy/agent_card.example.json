@@ -1,0 +1,49 @@
+{
+  "capabilities": {
+    "extensions": [
+      {
+        "description": "Provides agent driven UI using the A2UI JSON format.",
+        "params": {
+          "supportedCatalogIds": [
+            "https://www.gstatic.com/vertexaisearch/a2ui/v0.9/gemini_enterprise_composite_catalog.json"
+          ]
+        },
+        "uri": "https://a2ui.org/a2a-extension/a2ui/v0.9"
+      }
+    ],
+    "streaming": true
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "text/markdown",
+    "text/html",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  ],
+  "description": "基于官网公开信息做方向性网站诊断，结合业务痛点计算 Top 3 AI 化营销场景，支持选定单场景深入咨询、生成版本化详细落地规划（MD/HTML），并按已确认规划生成可编辑 PPT。",
+  "name": "AI化营销场景识别",
+  "preferredTransport": "JSONRPC",
+  "protocolVersion": "0.3.0",
+  "skills": [
+    {
+      "description": "官网方向性诊断 → Top 3 场景 → 选定单场景咨询 → 详细落地规划（MD/HTML） → 按确认版本生成 PPT",
+      "examples": [
+        "https://petlibro.com/",
+        "帮我看看我们官网适合做哪些 AI 营销场景"
+      ],
+      "id": "aidea_scenario_scan",
+      "name": "AI 化营销场景识别与落地规划",
+      "tags": [
+        "aidea",
+        "workshop",
+        "marketing",
+        "a2ui",
+        "planning"
+      ]
+    }
+  ],
+  "url": "https://CUSTOMER_CLOUD_RUN_URL",
+  "version": "0.2.0"
+}

@@ -11,7 +11,7 @@
 | BigQuery 入仓与查询 | [五表教学数据](03-demo-data/README.md) | 教学用途 | [WP03-01 数据导入指令](prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-数据导入指令) | 待分配 | 2026-12-03 实际导入与 BQ SQL 校验通过（用户作业报告）；修订版登录/交接流程待复测 |
 | 电商经营分析 Skill | [me-ecommerce-analysis](05-data-analysis/me-ecommerce-analysis/SKILL.md) · v0.2.2 | 内部教学；对外授权待确认 | [WP04-01 安装](05-data-analysis/install-prompt.md) | 待分配 | 按需双源、同窗口/合计检查及轻量现场规则已修订；v0.2.2 Anti/GE 待实测 |
 | 数据分析 Agent | Google Agents CLI / ADK，实际版本待确认 | 按官方工具及组织权限确认 | [WP05-01 Prompt](06-agent-builder/create-agent-prompt.md) · [授权清单](06-agent-builder/authorization-checklist.md) | 待分配 | 已有部署/注册报告和 GE 报错反馈，报告数据及用例存在冲突；改为 Anti 自主创建工程＋现场最小检查，无需模板交接，新版待实测 |
-| GE Agent 体验 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
+| GE 互动场景 Agent | [aidea-scenario-interactive](07-enterprise-agent/aidea-scenario-interactive/README.md) · 源快照 2026-12-08 · 行为对照教学 revision `aidea-scenario-agent-00019-qdx`（版本参照；客户各自部署 Cloud Run） | 内部教学；PPT 素材授权待确认（见 [VENDOR_NOTICE](07-enterprise-agent/aidea-scenario-interactive/ppt_service/VENDOR_NOTICE.md)） | [WP06-01](07-enterprise-agent/install-prompt.md) · 客户自有项目部署 Cloud Run 后注册 GE，`sharingConfig.scope=ALL_USERS` | 待分配 | 客户端到端未验证；教学环境仅作版本参照 |
 | 测试与验收 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
 | 学员与讲师指引 | 待确认 | 待确认 | 待补充 | 待分配 | 未验证 |
 

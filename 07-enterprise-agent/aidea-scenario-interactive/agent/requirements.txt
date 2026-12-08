@@ -1,0 +1,11 @@
+# Pinned to the versions verified locally on 2026-11-13 (box, Python 3.13).
+google-adk[a2a]==2.14.1
+a2a-sdk[http-server]==0.3.26
+a2ui-agent-sdk==0.11.0
+a2ui-a2a==0.3.0
+uvicorn==0.54.0
+python-dotenv==1.2.4
+jsonschema==4.26.0
+httpx==0.28.1
+google-auth==2.62.2
+google-cloud-storage==3.17.1
