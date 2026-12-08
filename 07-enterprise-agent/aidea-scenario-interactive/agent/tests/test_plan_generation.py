@@ -353,3 +353,55 @@ def test_plan_writer_failure_marks_degraded_draft_and_blocks_confirmation_and_pp
         with pytest.raises(ppt_client.PptRenderError) as exc_info:
             asyncio.run(ex._deliver_plan_ppt(st, rec, _Up(), _Task(cid=cid)))
         assert exc_info.value.code == "degraded_plan"
+
+
+def test_restart_drops_ppt_cache_so_reused_plan_id_cannot_return_the_previous_brand(monkeypatch):
+    cid = "ctx-ppt-cache-restart"
+    executor._drop_ppt_cache(cid)
+    renders: list[bytes] = []
+
+    def fake_deck(plan_rec, st=None):
+        return {"meta": {"template": "aidea-plan-v1", "plan_id": plan_rec["plan_id"], "brand": plan_rec["brand"]}}
+
+    async def fake_render(deck):
+        blob = f"pptx-{deck['meta']['brand']}".encode()
+        renders.append(blob)
+        return blob, {"mode": "test"}
+
+    monkeypatch.setattr(plan, "build_plan_deck", fake_deck)
+    monkeypatch.setattr(ppt_client, "render", fake_render)
+    ex = executor.AideaExecutor(None)
+    task = _Task(cid=cid)
+
+    def rec(brand: str, site: str) -> dict:
+        return {
+            "plan_id": "S09-1-v1",
+            "version": "v1",
+            "scenario_id": "S09-1",
+            "scenario_name": "评论挖掘",
+            "brand": brand,
+            "site_host": site,
+            "confirmed": True,
+            "generation_status": "ok",
+        }
+
+    st = state.new_state()
+    first = asyncio.run(ex._deliver_plan_ppt(st, rec("Petlibro", "petlibro.com"), _Up(), task))
+    asyncio.run(ex._deliver_plan_ppt(st, rec("Petlibro", "petlibro.com"), _Up(), task))
+    assert renders == [b"pptx-Petlibro"]
+
+    restarted = state.new_state()
+    _step(ex, restarted, "restart", cid=cid)
+    assert not any(k[0] == cid and v == b"pptx-Petlibro" for k, v in executor._PPT_MEM_CACHE.items())
+
+    second = asyncio.run(ex._deliver_plan_ppt(restarted, rec("Allbirds", "allbirds.com"), _Up(), task))
+    assert renders == [b"pptx-Petlibro", b"pptx-Allbirds"]
+
+    def _pptx(parts) -> tuple[bytes, str]:
+        file_part = next(p.root.file for p in parts if isinstance(p.root, FilePart))
+        return base64.b64decode(file_part.bytes), file_part.name
+
+    first_bytes, first_name = _pptx(first)
+    second_bytes, second_name = _pptx(second)
+    assert first_bytes == b"pptx-Petlibro" and "Petlibro" in first_name
+    assert second_bytes == b"pptx-Allbirds" and "Allbirds" in second_name and "Petlibro" not in second_name

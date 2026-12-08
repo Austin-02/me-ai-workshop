@@ -3,6 +3,7 @@ mandatory Top-3 scenario selection gate, remembered single-scenario consultation
 implementation plans (Markdown default, HTML on request), and confirmed-plan-bound editable PPT delivery."""
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -53,8 +54,24 @@ NO_URL_FINAL = "收到网址后我们再开始"
 TEXT_ONLY = ("这个智能体需要 Gemini Enterprise 的交互界面（A2UI）来显示选项按钮。"
              "当前客户端没有启用 A2UI，请在 Gemini Enterprise 中使用本智能体。")
 
-# Small in-process PPTX cache keyed by (context_id, plan_id) for idempotent repeat clicks
+# In-process PPTX cache keyed by (context_id, content digest). plan_id alone is reused after restart.
 _PPT_MEM_CACHE: dict[tuple[str, str], bytes] = {}
+
+
+def _drop_ppt_cache(context_id: str) -> None:
+    for key in [k for k in _PPT_MEM_CACHE if k[0] == context_id]:
+        _PPT_MEM_CACHE.pop(key, None)
+
+
+def _ppt_cache_key(context_id: str, plan_rec: dict, deck: dict) -> tuple[str, str]:
+    payload = {
+        "plan_id": plan_rec.get("plan_id"),
+        "brand": plan_rec.get("brand"),
+        "site_host": plan_rec.get("site_host"),
+        "deck": deck,
+    }
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return context_id, hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
 WELCOME_MSG = (
@@ -95,6 +112,8 @@ class AideaExecutor(AgentExecutor):
         up = TaskUpdater(event_queue, task.id, task.context_id)
         ui_on = try_activate_a2ui_extension(context, self.card)
         st, session_status = state.get_with_meta(task.context_id)
+        if session_status != "found":
+            _drop_ppt_cache(task.context_id)
         ev = _action(context)
         text = context.get_user_input() or ""
         t0 = time.perf_counter()
@@ -147,8 +166,9 @@ class AideaExecutor(AgentExecutor):
         name = (ev or {}).get("name")
         ctx = (ev or {}).get("context") or {}
 
-        # 1. Explicit restart always resets cleanly
+        # 1. Explicit restart always resets cleanly, including this context's PPT bytes.
         if name == "restart" or (not name and RESTART.search(text)):
+            _drop_ppt_cache(task.context_id)
             st.clear()
             st.update(state.new_state())
             return ui.to_parts("好的，我们重新开始。", ui.start_form())
@@ -927,7 +947,7 @@ class AideaExecutor(AgentExecutor):
         if deck.get("meta", {}).get("template") != "aidea-plan-v1" or deck.get("meta", {}).get("plan_id") != plan_rec["plan_id"]:
             raise ppt_client.PptRenderError("仅允许基于已确认的当前落地规划版本生成 PPT，请先确认最新规划版本。", code="unconfirmed_plan")
 
-        cache_key = (task.context_id, plan_rec["plan_id"])
+        cache_key = _ppt_cache_key(task.context_id, plan_rec, deck)
         if cache_key in _PPT_MEM_CACHE:
             data = _PPT_MEM_CACHE[cache_key]
             info = {"mode": "cache", "bytes": len(data)}
