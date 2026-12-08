@@ -1,0 +1,627 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "aidea_plan_deck_v1.schema.json",
+ "title": "AIDEA implementation plan deck content (template aidea-plan-v1)",
+ "description": "Adaptive >=12-slide editable deck generated from an implementation plan version, covering all 13 required plan sections with natural continuation pages and without invented KPI/budget/timeline numbers.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "meta": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "template": {
+     "const": "aidea-plan-v1"
+    },
+    "brand": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32
+    },
+    "scenario_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16
+    },
+    "scenario_name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "plan_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 48
+    },
+    "plan_version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16
+    },
+    "plan_status": {
+     "type": "string",
+     "enum": [
+      "已确认",
+      "待确认草稿"
+     ]
+    },
+    "version_label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 36
+    },
+    "sample_label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24
+    }
+   },
+   "required": [
+    "template",
+    "brand",
+    "scenario_id",
+    "scenario_name",
+    "plan_id",
+    "plan_version",
+    "version_label"
+   ]
+  },
+  "cover": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 56
+    },
+    "subtitle": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 96
+    },
+    "basis": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 96
+    },
+    "org": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 56
+    }
+   },
+   "required": [
+    "title",
+    "subtitle",
+    "basis",
+    "org"
+   ]
+  },
+  "goals_scope": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "goals": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 10
+    },
+    "in_scope": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 12
+    },
+    "out_of_scope": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 14
+    }
+   },
+   "required": [
+    "goals",
+    "in_scope",
+    "out_of_scope"
+   ]
+  },
+  "state_assumptions": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 12
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 12
+    },
+    "unknowns": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 12
+    }
+   },
+   "required": [
+    "facts",
+    "assumptions",
+    "unknowns"
+   ]
+  },
+  "process": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "trigger_input": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 150
+       },
+       "role": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "review_gate": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+       }
+      },
+      "required": [
+       "name",
+       "trigger_input",
+       "role",
+       "review_gate"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 12
+    }
+   },
+   "required": [
+    "steps"
+   ]
+  },
+  "human_ai": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "ai_does": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 10
+    },
+    "human_does": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 10
+    },
+    "rules_do": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 10
+    },
+    "guardrail_note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 160
+    }
+   },
+   "required": [
+    "ai_does",
+    "human_does",
+    "rules_do",
+    "guardrail_note"
+   ]
+  },
+  "data_systems": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "data_rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "item": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "已具备",
+         "需补充",
+         "待确认"
+        ]
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+       }
+      },
+      "required": [
+       "item",
+       "source",
+       "status",
+       "note"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 10
+    },
+    "systems": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "integration": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 260
+    }
+   },
+   "required": [
+    "data_rows",
+    "systems",
+    "integration"
+   ]
+  },
+  "security": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "topic": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "control": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 150
+       }
+      },
+      "required": [
+       "topic",
+       "control"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 10
+    }
+   },
+   "required": [
+    "items"
+   ]
+  },
+  "phases": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28
+       },
+       "goal": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 110
+       },
+       "dependency": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 110
+       },
+       "actions": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        },
+        "minItems": 1,
+        "maxItems": 6
+       },
+       "exit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 110
+       }
+      },
+      "required": [
+       "name",
+       "goal",
+       "dependency",
+       "actions",
+       "exit"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 6
+    },
+    "timeline_note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 140
+    }
+   },
+   "required": [
+    "items",
+    "timeline_note"
+   ]
+  },
+  "roles": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "role": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "responsibility": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 140
+       },
+       "stage_focus": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 56
+       }
+      },
+      "required": [
+       "role",
+       "responsibility",
+       "stage_focus"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 10
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "delivery_acceptance": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "deliverables": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 12
+    },
+    "acceptance": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 12
+    },
+    "budget_note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 140
+    }
+   },
+   "required": [
+    "deliverables",
+    "acceptance",
+    "budget_note"
+   ]
+  },
+  "measurement": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "experiment_design": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 280
+    },
+    "metrics": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 44
+       },
+       "direction": {
+        "type": "string",
+        "enum": [
+         "上升",
+         "下降"
+        ]
+       },
+       "experiment": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+       }
+      },
+      "required": [
+       "name",
+       "direction",
+       "experiment",
+       "why"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 10
+    },
+    "kpi_note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 140
+    }
+   },
+   "required": [
+    "metrics",
+    "kpi_note"
+   ]
+  },
+  "risks_open": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "risks": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "minItems": 1,
+     "maxItems": 12
+    },
+    "rollback": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 240
+    },
+    "open_questions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+     },
+     "minItems": 1,
+     "maxItems": 20
+    },
+    "disclaimer": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 320
+    }
+   },
+   "required": [
+    "risks",
+    "rollback",
+    "open_questions",
+    "disclaimer"
+   ]
+  }
+ },
+ "required": [
+  "meta",
+  "cover",
+  "goals_scope",
+  "state_assumptions",
+  "process",
+  "human_ai",
+  "data_systems",
+  "security",
+  "phases",
+  "roles",
+  "delivery_acceptance",
+  "measurement",
+  "risks_open"
+ ]
+}

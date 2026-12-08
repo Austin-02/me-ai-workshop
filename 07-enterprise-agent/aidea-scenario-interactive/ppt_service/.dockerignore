@@ -1,0 +1,6 @@
+node_modules
+test
+samples/stress_maxlen.json
+scripts/check_no_thirdparty_assets.sh
+scripts/render_preview.sh
+*.pptx

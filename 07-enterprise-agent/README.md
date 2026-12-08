@@ -1,13 +1,11 @@
-# GE Agent 体验
+# WP06｜AI化营销场景识别互动版
 
-对应实战：T6–T7
+[安装 Prompt](install-prompt.md) · [材料与两条路径](aidea-scenario-interactive/README.md) · [完整手册](../prompts/ANTIGRAVITY-PROMPTS.md)
 
-## 范围
-仅放学员访问指引、对话任务、Top 3 场景及专项方案输出说明；交互 Demo 即 GE Agent。
+客户复制 WP06-01。Antigravity 在客户自己的 GCP 项目部署私有 Cloud Run（`aidea-scenario-agent`，方案或 PPT 需要时加上 ppt-renderer），用这次的服务地址生成 Agent Card，注册到客户的 Gemini Enterprise，并把 `sharingConfig.scope` 设为 `ALL_USERS`。
 
-## 待准备
-- [ ] 确认可分发资源、版本或输入材料
-- [ ] 补充具体安装/操作说明和必要权限
-- [ ] 完成测试、记录结果及备用方案
+材料在 [aidea-scenario-interactive](aidea-scenario-interactive/README.md)。教学环境 `aidea-scenario-agent-00019-qdx`（`data-test-me`，当时 100% 流量）只说明源码版本，不作为客户共享运行时。
 
-当前为 A1 目录占位，未提供可直接执行的安装资源。
+现场交回客户 GE 的打开链接。最小检查是自由文本进入 Top 3 和原因说明；卡片与 PPT 已可用时一并确认。客户侧端到端尚未验证。
+
+可选路径 B 在 `aidea-scenario-interactive/knowledge-agent-v0.5.2/`：只有文字问答，没有互动表单、规则引擎和 PPT 链路，明确弱于路径 A。

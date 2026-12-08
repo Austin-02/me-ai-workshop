@@ -15,3 +15,6 @@ credentials.json
 __pycache__/
 node_modules/
 .DS_Store
+._*
+# Generated after a customer deploy; the url is environment-specific.
+07-enterprise-agent/aidea-scenario-interactive/deploy/agent_card.json

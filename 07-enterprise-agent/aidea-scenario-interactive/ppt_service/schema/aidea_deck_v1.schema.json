@@ -1,0 +1,678 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "aidea_deck_v1.schema.json",
+ "title": "AIDEA fixed 10-page deck content (template aidea-10p-v1)",
+ "description": "Content contract between the agent and the renderer. maxLength values are layout budgets (CJK chars) verified with LibreOffice previews; scores/numbers are NOT part of the contract (levels only).",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "meta": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "template": {
+     "const": "aidea-10p-v1"
+    },
+    "brand": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16
+    },
+    "version_label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24
+    },
+    "sample_label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 12
+    }
+   },
+   "required": [
+    "template",
+    "brand",
+    "version_label"
+   ]
+  },
+  "cover": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 30
+    },
+    "subtitle": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "basis": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 48
+    },
+    "org": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32
+    }
+   },
+   "required": [
+    "title",
+    "subtitle",
+    "basis",
+    "org"
+   ]
+  },
+  "diagnosis": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "item": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10
+       },
+       "observation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "来自官网",
+         "需客户确认",
+         "未获取到",
+         "客户提供"
+        ]
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       }
+      },
+      "required": [
+       "item",
+       "observation",
+       "status",
+       "source"
+      ]
+     },
+     "minItems": 5,
+     "maxItems": 6
+    },
+    "ai_direction": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    }
+   },
+   "required": [
+    "note",
+    "rows",
+    "ai_direction"
+   ]
+  },
+  "context": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "bullets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 56
+       },
+       "tag": {
+        "type": "string",
+        "enum": [
+         "来自官网",
+         "客户提供",
+         "推断",
+         "缺省假设"
+        ]
+       }
+      },
+      "required": [
+       "label",
+       "text",
+       "tag"
+      ]
+     },
+     "minItems": 3,
+     "maxItems": 5
+    },
+    "assumption_note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 70
+    }
+   },
+   "required": [
+    "bullets"
+   ]
+  },
+  "top3": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       "quad": {
+        "type": "string",
+        "enum": [
+         "快赢",
+         "战略项",
+         "顺手提效",
+         "暂缓"
+        ]
+       },
+       "readiness": {
+        "type": "string",
+        "enum": [
+         "就绪",
+         "部分就绪",
+         "需先补基础"
+        ]
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 44
+       },
+       "options": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       }
+      },
+      "required": [
+       "name",
+       "quad",
+       "readiness",
+       "reason"
+      ]
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "aidea": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "achievement": {
+       "type": "string",
+       "enum": [
+        "高",
+        "中",
+        "低"
+       ]
+      },
+      "ai": {
+       "type": "string",
+       "enum": [
+        "高",
+        "中",
+        "低"
+       ]
+      },
+      "data": {
+       "type": "string",
+       "enum": [
+        "高",
+        "中",
+        "低"
+       ]
+      },
+      "experience": {
+       "type": "string",
+       "enum": [
+        "高",
+        "中",
+        "低"
+       ]
+      }
+     },
+     "required": [
+      "achievement",
+      "ai",
+      "data",
+      "experience"
+     ]
+    },
+    "why_first": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 70
+    }
+   },
+   "required": [
+    "rows",
+    "aidea",
+    "why_first"
+   ]
+  },
+  "primary": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "goal": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "ai_does": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+     },
+     "minItems": 1,
+     "maxItems": 2
+    },
+    "human_does": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 50
+    },
+    "rules_do": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 50
+    },
+    "fixed_note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "alternatives": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+       }
+      },
+      "required": [
+       "name",
+       "text"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 3
+    }
+   },
+   "required": [
+    "title",
+    "goal",
+    "ai_does",
+    "human_does",
+    "rules_do",
+    "fixed_note"
+   ]
+  },
+  "flow": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10
+       },
+       "role": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10
+       },
+       "review": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 14
+       }
+      },
+      "required": [
+       "name",
+       "role",
+       "review"
+      ]
+     },
+     "minItems": 4,
+     "maxItems": 6
+    },
+    "data_rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "item": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "已具备",
+         "需补充",
+         "待确认"
+        ]
+       }
+      },
+      "required": [
+       "item",
+       "source",
+       "status"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 4
+    },
+    "systems": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    }
+   },
+   "required": [
+    "steps",
+    "data_rows",
+    "systems"
+   ]
+  },
+  "roadmap": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "phases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 6
+       },
+       "period": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8
+       },
+       "goal": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 26
+       },
+       "actions": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 40
+        },
+        "minItems": 1,
+        "maxItems": 2
+       },
+       "deliverable": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+       },
+       "exit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 26
+       }
+      },
+      "required": [
+       "name",
+       "period",
+       "goal",
+       "actions",
+       "deliverable",
+       "exit"
+      ]
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "footnote": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 30
+    }
+   },
+   "required": [
+    "phases",
+    "footnote"
+   ]
+  },
+  "metrics": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18
+       },
+       "direction": {
+        "type": "string",
+        "enum": [
+         "上升",
+         "下降"
+        ]
+       },
+       "compare": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+       }
+      },
+      "required": [
+       "name",
+       "direction",
+       "compare",
+       "why"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 4
+    },
+    "footnote": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    }
+   },
+   "required": [
+    "rows",
+    "footnote"
+   ]
+  },
+  "others": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       "quad": {
+        "type": "string",
+        "enum": [
+         "快赢",
+         "战略项",
+         "顺手提效",
+         "暂缓"
+        ]
+       },
+       "readiness": {
+        "type": "string",
+        "enum": [
+         "就绪",
+         "部分就绪",
+         "需先补基础"
+        ]
+       },
+       "direction": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       "ai_does": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       "data": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+       },
+       "first_step": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 56
+       }
+      },
+      "required": [
+       "name",
+       "quad",
+       "readiness",
+       "direction",
+       "ai_does",
+       "data",
+       "first_step"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 2
+    }
+   },
+   "required": [
+    "items"
+   ]
+  },
+  "risks": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "bullets": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 56
+     },
+     "minItems": 4,
+     "maxItems": 5
+    },
+    "disclaimer": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 240
+    }
+   },
+   "required": [
+    "bullets",
+    "disclaimer"
+   ]
+  }
+ },
+ "required": [
+  "meta",
+  "cover",
+  "diagnosis",
+  "context",
+  "top3",
+  "primary",
+  "flow",
+  "roadmap",
+  "metrics",
+  "others",
+  "risks"
+ ]
+}

@@ -9,7 +9,7 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 ## 实战路径
 
 - Build an Agent：安装 Antigravity → 安装 PPT Skill → Shopify MCP 只读查询体验 → 模拟历史数据导入 BigQuery → 安装经营分析 Skill → 在 Anti 创建并部署 BQ＋Shopify 经营分析 Agent、注册至 GE → 学员在 GE 体验 → 将分析结果带回 Anti 生成 PPT。
-- Use an Enterprise Agent：访问 ME 预置 GE Agent → 输入企业背景及痛点 → Top 3 场景 → 选择一个 → 专项方案 → 脱敏分享与专家初步建议。
+- Use an Enterprise Agent：在客户自己的 GCP 项目部署互动版场景识别 Agent（WP06），注册到客户 GE 并设为组织内可见 → 输入企业背景及痛点 → Top 3 场景 → 选择一个 → 专项方案 → 脱敏分享与专家初步建议。
 
 客户首次云端任务前 [一次确认环境与授权](00-environment/setup-prompt.md)，保存本地 workshop-context/environment.md；数据、Runtime、日常 GE 门户分别核验，通用指令不写死维护者项目。授权内连续执行，PPT 方案保留一次确认，登录和真实权限阻断由客户/管理员处理。
 
@@ -17,9 +17,9 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 
 ## Antigravity 统一实战 Prompt 入口
 
-[**WP01–WP05 完整 Prompt 手册**](prompts/ANTIGRAVITY-PROMPTS.md) · [状态与维护说明](prompts/README.md)
+[**WP01–WP06 完整 Prompt 手册**](prompts/ANTIGRAVITY-PROMPTS.md) · [状态与维护说明](prompts/README.md)
 
-统一跟练的研发、安装及部署 Prompt 均在 Antigravity 中输入；WP05 发布后在 GE 中体验自建经营分析 Agent。模块研发资料与学员指令分开管理；草案及待研发项清晰标注，真实平台通过后再冻结发布。
+统一跟练的研发、安装及部署 Prompt 均在 Antigravity 中输入；WP05 发布后在 GE 中体验自建经营分析 Agent，WP06 把互动版场景识别部署到客户自己的项目并注册到客户 GE。模块研发资料与学员指令分开管理；草案及待研发项清晰标注，真实平台通过后再冻结发布。
 
 ## 目录索引
 
@@ -30,7 +30,7 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 - [BigQuery 入仓与查询](04-bigquery/README.md) — 数据导入 Prompt/脚本、表结构、记录数校验及 BQ 查询连接。
 - [ME 电商经营分析 Skill](05-data-analysis/README.md) — V0.2.2 教学 Skill、安装指令、按需双源分析规则及指标口径。
 - [数据分析 Agent](06-agent-builder/README.md) — 基于 BQ＋Shopify 创建、部署及注册 GE 分析 Agent 的 Prompt、会前权限准备与实际体验验收。
-- [GE Agent 体验](07-enterprise-agent/README.md) — 仅放学员访问指引、对话任务、Top 3 场景及专项方案输出说明；交互 Demo 即 GE Agent。
+- [GE 互动场景 Agent](07-enterprise-agent/README.md) — WP06：客户项目内部署 Cloud Run、注册 A2A、组织可见；可选文字版知识智能体作较弱回退。客户端到端待实测。
 - [测试与验收](08-testing/README.md) — 测试用例、预期结果、环境/版本、结果记录、备用方案。标准答案发布前审查。
 - [学员与讲师指引](09-workshop-guide/README.md) — 按任务顺序组织操作；具体时刻和时长待确认；分享脱敏、专家初步反馈。
 
@@ -49,6 +49,6 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 
 ## 客户现场轻量执行
 
-Anti 自动创建或复用工程、安装项目依赖、配置工具并修复兼容性；无需维护者工程模板或交接文档。Prompt 与 Skill 保留客户环境、按需数据路由及结果口径。WP05 现场仅做 Runtime 简单对话和 GE 联合问题的最小通路检查，不重复完整研发验收，不为审计新增查询。必要登录由客户手动完成，真实权限/许可证/凭证阻断集中报告；代码与项目依赖问题由 Anti 在授权内自动解决。新版未完成实际客户联调，详见[12月4日修订日志](08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+Anti 自动创建或复用工程、安装项目依赖、配置工具并修复兼容性；无需维护者工程模板或交接文档。Prompt 与 Skill 保留客户环境、按需数据路由及结果口径。WP05 现场仅做 Runtime 简单对话和 GE 联合问题的最小通路检查，不重复完整研发验收，不为审计新增查询。WP06 现场把互动版部署到客户自己的项目并注册为组织可见，最小检查是自由文本进入 Top 3 和原因说明；客户端到端尚未验证。必要登录由客户手动完成，真实权限/许可证/凭证阻断集中报告；代码与项目依赖问题由 Anti 在授权内自动解决。新版未完成实际客户联调，详见[12月4日修订日志](08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
 
 最新[同事测试反馈与自主部署修订](08-testing/2026-12-04-autonomous-agent-deployment.md)已撤销模板前置限制；旧版文档中的模板要求以此次更正为准。

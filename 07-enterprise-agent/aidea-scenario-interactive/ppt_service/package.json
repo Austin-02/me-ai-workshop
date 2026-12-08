@@ -1,0 +1,21 @@
+{
+  "name": "aidea-ppt-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "AIDEA fixed 10-page deck renderer (JSON -> PPTX) on top of a vendored, modified copy of aidea-ppt-me ME2026 helpers. Internal PoC only.",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "start": "node server.cjs",
+    "render": "node render_cli.cjs",
+    "sample": "node render_cli.cjs samples/petlibro_fictional.json ../out/sample_petlibro.pptx",
+    "test": "node test/test_render.cjs && bash scripts/check_no_thirdparty_assets.sh"
+  },
+  "dependencies": {
+    "lucide": "1.16.0",
+    "pptxgenjs": "4.0.1",
+    "sharp": "0.35.5",
+    "jszip": "3.10.1"
+  },
+  "overrides": { "image-size": "2.0.4" }
+}
