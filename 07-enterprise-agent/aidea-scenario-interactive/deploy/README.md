@@ -23,7 +23,7 @@ export PPT_SA=aidea-ppt-sa
 export AIDEA_GCS_BUCKET=<桶名，可选，仅签名 URL 兜底时需要>
 ```
 
-不要设置 `MODEL`。客户没有指定型号时，部署命令不传 `MODEL`，由服务在这个项目里选用能调用的 Gemini。某个发布模型返回找不到或没有权限时，服务会再试本项目里的其他 Gemini。客户已经指定了某一个型号时，才在第 4 节的环境变量里加上 `MODEL=<该型号>`，服务会沿用这个值。不要为了换型号改 Cloud Run 所在项目，也不要跨项目改 IAM 或借用别的项目的 Vertex。
+不要设置 `MODEL`。客户没有指定型号时，部署命令不传 `MODEL`，服务只使用这个项目自己列出来的 Gemini。某个已列出的型号返回找不到或没有权限时，再试列表里的下一个。项目读不到模型列表，或列表里没有可用的 Gemini 时，服务会停下并提示在本项目开通 Vertex Gemini。客户已经指定了某一个型号时，才在第 4 节的环境变量里加上 `MODEL=<该型号>`，服务会沿用这个值。不要为了换型号改 Cloud Run 所在项目，也不要跨项目改 IAM 或借用别的项目的 Vertex。
 
 `REGION` 是客户的 Cloud Run 区域，写入 `GOOGLE_CLOUD_LOCATION`。有的 Gemini 发布模型只在 `global` 端点提供。服务在配置区域遇到「发布模型找不到或没有权限」时，会再用同一项目的 `global` 端点重试。Cloud Run 区域保持客户区域。不要为了确认型号去调用模型或反复验证。
 

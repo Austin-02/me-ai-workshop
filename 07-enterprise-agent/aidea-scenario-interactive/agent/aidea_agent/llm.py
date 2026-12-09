@@ -3,9 +3,9 @@
 Modes (env AIDEA_LLM_MODE):
 - "vertex": real Vertex AI Gemini via ADK. Requires GOOGLE_GENAI_USE_VERTEXAI=TRUE,
   GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOCATION. MODEL is optional. When MODEL is set, that id is
-  used. When it is unset, the service asks this project which Gemini publisher models it can see
-  and calls one that answers. A publisher-model 404 / not-found / no-access tries another Gemini
-  in this same project before the user sees an error.
+  used. When it is unset, the service uses only Gemini publisher models this same project lists.
+  A publisher-model 404 / not-found / no-access tries the next listed Gemini. If the list cannot
+  be read, or it contains no usable Gemini, the call stops.
 - "mock": ADK agents/runners/sessions are real, but the model is replaced by OfflineMockLlm, a BaseLlm subclass
   that returns canned responses. **No network, no Google Search, no billing.** Used for local tests only.
 Default: "vertex" when GOOGLE_GENAI_USE_VERTEXAI=TRUE and GOOGLE_CLOUD_PROJECT are set, otherwise "mock".
@@ -33,16 +33,6 @@ from google.genai import types
 log = logging.getLogger(__name__)
 APP = "aidea_scenario_agent"
 
-# Tried only when a location's publisher-model list cannot be read. The first id that answers is
-# kept for this process. None of these is a required default, and a 404 does not grant access.
-_LIST_FAILURE_CANDIDATES = (
-    "gemini-flash-latest",
-    "gemini-flash-lite-latest",
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
-    "gemini-2.0-flash-lite",
-)
 _GEMINI_SKIP = re.compile(r"(embed|imagen|veo|tts|audio|live|aqa|image|robot)", re.IGNORECASE)
 
 _NO_ACCESS = (
@@ -190,33 +180,27 @@ def _list_publisher_models(location: str) -> list[str] | None:
 
 
 def discover_pairs(region: str) -> list[tuple[str, str]]:
-    """Gemini ids this project listed, plus a short probe only where listing failed.
+    """Gemini ids this project listed, each tried at the configured location and then global.
 
-    Successful empty catalogs do not get probe ids. A failed list does not invent access;
-    generate still has to answer before an id is kept.
+    A location whose list cannot be read contributes no ids. If no location can be read, or the
+    ids that were read contain no usable Gemini, the result is empty and the caller stops.
     """
     locations = [region] if region == "global" else [region, "global"]
-    listed: dict[str, list[str] | None] = {loc: _list_publisher_models(loc) for loc in locations}
-    pairs: list[tuple[str, str]] = []
-    seen: set[tuple[str, str]] = set()
-
-    def add(model_id: str, loc: str) -> None:
-        pair = (model_id, loc)
-        if pair not in seen:
-            seen.add(pair)
-            pairs.append(pair)
-
+    raw_names: list[str] = []
+    read_any = False
     for loc in locations:
-        raw = listed[loc]
+        raw = _list_publisher_models(loc)
         if raw is None:
+            log.warning("AIDEA_MODEL_LIST_UNAVAILABLE location=%s", loc)
             continue
-        for mid in usable_ids(raw):
-            add(mid, loc)
-    for mid in _LIST_FAILURE_CANDIDATES:
-        for loc in locations:
-            if listed[loc] is None:
-                add(mid, loc)
-    return pairs
+        read_any = True
+        raw_names.extend(raw)
+    if not read_any:
+        return []
+    ids = usable_ids(raw_names)
+    if not ids:
+        return []
+    return [(mid, loc) for mid in ids for loc in locations]
 
 
 def _is_publisher_model_unavailable(exc: BaseException) -> bool:

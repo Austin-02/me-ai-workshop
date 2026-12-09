@@ -13,8 +13,8 @@ from google.genai import types  # noqa: E402
 
 
 PUBLISHER_404 = (
-    "Publisher model `projects/gc-me-test/locations/us-central1/publishers/google/models/"
-    "gemini-2.5-flash` was not found or your project does not have access to it."
+    "Publisher model `projects/customer-project/locations/us-central1/publishers/google/models/"
+    "listed-gemini` was not found or your project does not have access to it."
 )
 
 
@@ -97,19 +97,46 @@ def test_listed_models_drop_non_gemini_and_order_flash_first():
     ]
 
 
-def test_discover_uses_list_and_probes_only_failed_locations(monkeypatch):
+def test_discover_uses_only_listed_ids_and_retries_global(monkeypatch):
     def listed(location):
         if location == "us-central1":
             return ["publishers/google/models/gemini-2.0-flash", "publishers/google/models/imagen-3.0"]
         return None
 
     monkeypatch.setattr(llm, "_list_publisher_models", listed)
-    pairs = llm.discover_pairs("us-central1")
-    assert pairs[0] == ("gemini-2.0-flash", "us-central1")
-    assert ("imagen-3.0", "us-central1") not in pairs
-    assert ("gemini-2.5-flash", "us-central1") not in pairs
-    assert ("gemini-flash-latest", "global") in pairs
-    assert ("gemini-2.0-flash", "global") in pairs
+    assert llm.discover_pairs("us-central1") == [
+        ("gemini-2.0-flash", "us-central1"),
+        ("gemini-2.0-flash", "global"),
+    ]
+
+
+def test_discover_merges_ids_from_both_locations(monkeypatch):
+    def listed(location):
+        if location == "global":
+            return ["publishers/google/models/gemini-2.5-pro"]
+        return ["publishers/google/models/gemini-2.0-flash"]
+
+    monkeypatch.setattr(llm, "_list_publisher_models", listed)
+    assert llm.discover_pairs("us-central1") == [
+        ("gemini-2.0-flash", "us-central1"),
+        ("gemini-2.0-flash", "global"),
+        ("gemini-2.5-pro", "us-central1"),
+        ("gemini-2.5-pro", "global"),
+    ]
+
+
+def test_discover_stops_when_list_cannot_be_read(monkeypatch):
+    monkeypatch.setattr(llm, "_list_publisher_models", lambda location: None)
+    assert llm.discover_pairs("us-central1") == []
+
+
+def test_discover_stops_when_list_has_no_gemini(monkeypatch):
+    monkeypatch.setattr(
+        llm,
+        "_list_publisher_models",
+        lambda location: ["publishers/google/models/imagen-3.0-generate-002"],
+    )
+    assert llm.discover_pairs("us-central1") == []
 
 
 def test_discover_empty_catalog_does_not_invent_ids(monkeypatch):
@@ -303,6 +330,35 @@ def test_vertex_make_model_is_not_a_hardcoded_id(monkeypatch):
     made = llm.make_model(lambda _prompt: ("", None))
     assert isinstance(made, llm.ProjectGemini)
     assert made.model == "auto"
+
+
+def test_unreadable_list_does_not_probe_model_names(monkeypatch):
+    monkeypatch.setattr(llm, "_list_publisher_models", lambda location: None)
+    calls, _seen = _install_delegate(
+        monkeypatch,
+        {
+            ("gemini-2.5-flash", "us-central1"): "ok",
+            ("gemini-flash-latest", "global"): "ok",
+        },
+    )
+    model = llm.ProjectGemini()
+
+    async def once():
+        async for _item in model.generate_content_async(_request()):
+            pass
+
+    with pytest.raises(llm.GeminiAccessError) as caught:
+        asyncio.run(once())
+    assert "当前这个 GCP 项目调用不到可用的 Gemini 模型" in caught.value.user_message
+    assert "开通 Vertex 上的 Gemini" in caught.value.user_message
+    assert calls == []
+
+
+def test_source_has_no_hardcoded_model_fallback():
+    src = open(os.path.join(os.path.dirname(__file__), "..", "aidea_agent", "llm.py"), encoding="utf-8").read()
+    assert "_LIST_FAILURE_CANDIDATES" not in src
+    for pinned in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.", "gemini-4"):
+        assert pinned not in src
 
 
 def test_empty_catalog_does_not_call_a_model(monkeypatch):
