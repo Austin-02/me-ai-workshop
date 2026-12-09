@@ -17,7 +17,7 @@ from a2a.utils import new_agent_parts_message, new_agent_text_message, new_task
 from a2a.utils.errors import ServerError
 from a2ui.a2a import try_activate_a2ui_extension
 
-from . import consult, content, delivery, diagnosis, flow, guards, plan, ppt_client, scoring, state, ui
+from . import consult, content, delivery, diagnosis, flow, guards, llm, plan, ppt_client, scoring, state, ui
 from .options import GOAL_FROM_PAIN, PAINS
 
 log = logging.getLogger(__name__)
@@ -122,7 +122,7 @@ class AideaExecutor(AgentExecutor):
                 parts = [ui.text_part(TEXT_ONLY)]
             else:
                 parts = await self._step(st, ev, text, up, task, session_status=session_status)
-        except (delivery.DeliveryError, ppt_client.PptRenderError) as err:
+        except (delivery.DeliveryError, ppt_client.PptRenderError, llm.GeminiAccessError) as err:
             log.warning("AIDEA_SAFE_ERR %s", json.dumps({"code": err.code, "stage": st.get("stage")}))
             parts = [ui.text_part(err.user_message)] + self._current_card(st)
         except Exception:  # never leak stack traces or internal details to the client

@@ -16,13 +16,16 @@ export PROJECT_NUMBER=$(gcloud projects describe "$PROJECT_ID" --format='value(p
 export GE_PROJECT_NUMBER=$(gcloud projects describe "$GE_PROJECT_ID" --format='value(projectNumber)')
 export GE_LOCATION=global                 # 以客户 GE 控制台为准：global | us | eu
 export GE_ENGINE_ID=<客户 GE app / Engine ID>
-export MODEL=gemini-2.5-flash             # 部署前确认该项目和区域能用
 export AGENT_SVC=aidea-scenario-agent
 export PPT_SVC=aidea-ppt-renderer
 export AGENT_SA=aidea-agent-sa
 export PPT_SA=aidea-ppt-sa
 export AIDEA_GCS_BUCKET=<桶名，可选，仅签名 URL 兜底时需要>
 ```
+
+不要设置 `MODEL`。客户没有指定型号时，部署命令不传 `MODEL`，由服务在这个项目里选用能调用的 Gemini。某个发布模型返回找不到或没有权限时，服务会再试本项目里的其他 Gemini。客户已经指定了某一个型号时，才在第 4 节的环境变量里加上 `MODEL=<该型号>`，服务会沿用这个值。不要为了换型号改 Cloud Run 所在项目，也不要跨项目改 IAM 或借用别的项目的 Vertex。
+
+`REGION` 是客户的 Cloud Run 区域，写入 `GOOGLE_CLOUD_LOCATION`。有的 Gemini 发布模型只在 `global` 端点提供。服务在配置区域遇到「发布模型找不到或没有权限」时，会再用同一项目的 `global` 端点重试。Cloud Run 区域保持客户区域。不要为了确认型号去调用模型或反复验证。
 
 ## 1. 要开启的 API
 
@@ -85,7 +88,7 @@ cd agent
 gcloud run deploy $AGENT_SVC --source . --project "$PROJECT_ID" --region "$REGION" \
   --service-account "$AGENT_SA_EMAIL" --no-allow-unauthenticated \
   --memory 1Gi --cpu 1 --timeout 300 --max-instances 1 --concurrency 20 \
-  --set-env-vars=GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=$REGION,GOOGLE_GENAI_USE_VERTEXAI=TRUE,MODEL=$MODEL,AIDEA_LLM_MODE=vertex,PPT_RENDER_MODE=http,PPT_SERVICE_URL=$PPT_URL,AIDEA_FILE_DELIVERY=inline
+  --set-env-vars=GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=$REGION,GOOGLE_GENAI_USE_VERTEXAI=TRUE,AIDEA_LLM_MODE=vertex,PPT_RENDER_MODE=http,PPT_SERVICE_URL=$PPT_URL,AIDEA_FILE_DELIVERY=inline
 
 export AGENT_URL=$(gcloud run services describe $AGENT_SVC --project "$PROJECT_ID" --region "$REGION" --format='value(status.url)')
 gcloud run services update $AGENT_SVC --project "$PROJECT_ID" --region "$REGION" --update-env-vars=AGENT_URL=$AGENT_URL
@@ -95,6 +98,8 @@ gcloud run services add-iam-policy-binding $AGENT_SVC --project "$PROJECT_ID" --
   --role="roles/run.invoker"
 cd ..
 ```
+
+客户明确指定了型号时，把 `,MODEL=<该型号>` 加进上面的 `--set-env-vars`。没有指定就不要加，也不要写成另一个固定型号。已经部署过、环境变量里仍带着固定 `MODEL` 的服务，用上面这条命令重新部署一次，这个变量才会去掉。
 
 不要在注册前 curl `/.well-known/agent-card.json`，也不要为了这次探测给部署者补 `run.invoker`。卡片地址在下一节用本次 `$AGENT_URL` 本地生成并核对。
 
@@ -137,7 +142,7 @@ curl -X PATCH \
 
 记下实际项目、区域、两个服务 URL、卡片 `url`、GE Engine、Agent ID，以及 `sharingConfig.scope`。打不开门户时，把客户日常 GE 里这个智能体的打开链接交回去。
 
-部署或注册命令失败时，看这条命令的报错并修这一步。不要改去跑对话、Top 3、卡片或 PPT，也不要另开一轮验证。没有执行过的检查不要写成通过。教学环境的记录不能写成这次客户环境的结果。
+部署或注册命令失败时，看这条命令的报错并修这一步。不要改去跑对话、Top 3、卡片或 PPT，也不要为了确认 Gemini 型号去调用模型或改写 `MODEL`，也不要另开一轮验证。没有执行过的检查不要写成通过。教学环境的记录不能写成这次客户环境的结果。
 
 PPT 渲染服务没有部署成功时，写入剩余事项，不要写成可用。
 
