@@ -296,14 +296,27 @@ _CURRENCY_NAME = (
     r"denars?|ariarys?|ouguiyas?|meticals?|nairas?|kinas?|euros?|afghanis?|bahts?|dongs?|col[oó]ns?)"
 )
 _CURRENCY_RUN_RE = re.compile(rf"(?i)(?:{_CURRENCY_NAME}\b\s*){{4,}}")
-_BOILERPLATE_LEAD = re.compile(
-    r"(?i)^(just a moment|attention required|access denied|403|404|not found|page not found|"
-    r"opening soon|password|sign in|log in|login|enable javascript|checking your browser)\b"
+# HTTP 200 challenge / maintenance pages. Matched on title or description, not on storefront nav.
+_INTERSTITIAL_RE = re.compile(
+    r"(?i)(?:just a moment|attention required|access denied|service unavailable|"
+    r"temporarily unavailable|enable javascript|checking your browser|"
+    r"cookies to continue|please wait|verify you are human|are you a robot|"
+    r"\bcaptcha\b|coming soon|opening soon|enter (?:the )?password|"
+    r"password protected|\b(?:403|404)\b|page not found|not found|"
+    r"sign in to|log in to|please log in|account suspended|"
+    r"scheduled maintenance|under maintenance|be right back)"
 )
 _GENERIC_PAGE_WORDS = re.compile(
     r"(?i)\b(home|shop|menu|cart|search|login|log|sign|account|skip|content|submit|close|"
     r"new|sale|about|contact|pages|collections|products|all|usd|eur|gbp)\b"
 )
+_STATUS_WORDS = re.compile(
+    r"(?i)\b(?:service|unavailable|error|forbidden|denied|maintenance|javascript|cookies?|"
+    r"browser|moment|attention|required|please|continue|enable|checking|wait|temporarily|"
+    r"suspended|blocked|captcha|robot|human|access)\b"
+)
+
+
 def _clean_snippet(raw: str) -> str:
     text = html_lib.unescape(re.sub(r"(?is)<[^>]+>", " ", raw or ""))
     return re.sub(r"\s+", " ", text).strip()
@@ -374,24 +387,37 @@ def _parse_page_text(text: str) -> tuple[str, str, str]:
 
 
 def _distinctive_lead(text: str, site_url: str) -> bool:
+    """Letters left after chrome and status words. That remainder is the brand/category evidence."""
     host = guards.site_host(site_url)
     label = host.split(".")[0]
     folded = re.sub(re.escape(label), " ", text or "", flags=re.I)
     folded = _GENERIC_PAGE_WORDS.sub(" ", folded)
+    folded = _STATUS_WORDS.sub(" ", folded)
     letters = re.sub(r"[^A-Za-z\u4e00-\u9fff]", "", folded)
     return len(letters) >= 8
 
 
+def _is_interstitial_page(title: str, desc: str, body: str) -> bool:
+    """Challenge or maintenance copy condemns the page, even when another field looks specific."""
+    if _INTERSTITIAL_RE.search(title or "") or _INTERSTITIAL_RE.search(desc or ""):
+        return True
+    if not title and not desc:
+        return bool(_INTERSTITIAL_RE.search((body or "")[:240]))
+    return False
+
+
 def _usable_lead(text: str, site_url: str) -> bool:
     cleaned = re.sub(r"\s+", " ", (text or "")).strip()
-    if len(cleaned) < 8 or _BOILERPLATE_LEAD.search(cleaned):
+    if len(cleaned) < 8 or _INTERSTITIAL_RE.search(cleaned):
         return False
     return _distinctive_lead(cleaned, site_url)
 
 
 def _brand_category_lead(text: str, site_url: str) -> str:
-    """Page-stated brand or category wording. Empty when the fetch has neither."""
+    """Page-stated brand or category wording. Empty for interstitials and pages with neither."""
     title, desc, body = _parse_page_text(text)
+    if _is_interstitial_page(title, desc, body):
+        return ""
     for candidate in (desc, title):
         if _usable_lead(candidate, site_url):
             return candidate

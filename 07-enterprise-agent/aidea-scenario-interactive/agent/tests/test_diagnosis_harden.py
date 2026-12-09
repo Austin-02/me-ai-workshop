@@ -380,18 +380,47 @@ def test_fetched_public_homepage_is_not_empty_diagnosis(monkeypatch):
     assert "未在官网找到公开信息" not in ui.diag_line(item.__dict__)
 
 
-def test_challenge_page_stays_unofficial(monkeypatch):
-    site = "https://shop.example/"
-
+def _assert_fetch_stays_empty(monkeypatch, html: str, site: str = "https://shop.example/") -> None:
     async def fake_fetch(site_url):
-        page = diagnosis._strip_html_to_text(
-            "<title>Just a moment...</title><body>Checking your browser</body>"
-        )
-        return [(site_url, page)]
+        return [(site_url, diagnosis._strip_html_to_text(html))]
 
     monkeypatch.setattr(diagnosis, "fetch_official_pages", fake_fetch)
     d = asyncio.run(diagnosis.diagnose(site))
     assert d.access_issue == "no_official_source"
+    assert all(not i.observation for i in d.items)
+
+
+def test_challenge_page_stays_unofficial(monkeypatch):
+    _assert_fetch_stays_empty(
+        monkeypatch,
+        "<title>Just a moment...</title><body>Checking your browser</body>",
+    )
+
+
+def test_service_unavailable_is_not_a_category(monkeypatch):
+    _assert_fetch_stays_empty(
+        monkeypatch,
+        "<title>Service Unavailable</title><body>Service Unavailable</body>",
+    )
+
+
+def test_challenge_description_does_not_clear_empty_diagnosis(monkeypatch):
+    _assert_fetch_stays_empty(
+        monkeypatch,
+        "<title>Just a moment...</title>"
+        '<meta name="description" content="Please enable JavaScript and cookies to continue.">'
+        "<body>Please enable JavaScript and cookies to continue.</body>",
+    )
+
+
+def test_storefront_sign_in_nav_still_has_brand_lead():
+    text = diagnosis._strip_html_to_text(
+        "<title>The GUU Shop - Hip Hop Jewelry</title>"
+        '<meta name="description" content="GUU offers Jewelry and Apparel From Grillz to Chains.">'
+        "<body>SIGN IN Shop hip-hop jewelry</body>"
+    )
+    lead = diagnosis._brand_category_lead(text, "https://www.theguushop.com/")
+    assert "Jewelry" in lead or "Grillz" in lead
 
 
 def test_model_uses_official_page_text_as_observation(monkeypatch):
