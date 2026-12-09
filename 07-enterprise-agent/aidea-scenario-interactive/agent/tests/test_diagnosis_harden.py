@@ -56,11 +56,12 @@ def test_site_retry_triggered_when_no_official_source(monkeypatch):
     site = "https://store.hollyland.com/"
     calls: list[dict] = []
 
-    async def fake_once(site_url, customer_text="", prompt_extra="", extra_fetch_urls=None):
+    async def fake_once(site_url, customer_text="", prompt_extra="", extra_fetch_urls=None, official_page_text=""):
         calls.append({
             "prompt_extra": prompt_extra or "",
             "has_fetch": bool(extra_fetch_urls),
-            "customer_has_fetch_blob": "官网直连抓取正文" in (customer_text or ""),
+            "customer_text": customer_text or "",
+            "official_page_text": official_page_text or "",
         })
         if len(calls) < 3:
             return _empty_diag(site_url)
@@ -79,7 +80,10 @@ def test_site_retry_triggered_when_no_official_source(monkeypatch):
     d = asyncio.run(diagnosis.diagnose(site))
     assert len(calls) == 3
     assert f"site:store.hollyland.com" in calls[1]["prompt_extra"]
-    assert calls[2]["has_fetch"] and calls[2]["customer_has_fetch_blob"]
+    assert calls[2]["has_fetch"]
+    assert "Hollyland" in calls[2]["official_page_text"]
+    assert "Hollyland" not in calls[2]["customer_text"]
+    assert "不能当作网站观察" not in calls[2]["official_page_text"]
     assert d.access_issue == ""
     assert any(i.status == "需客户确认" and i.observation for i in d.items)
     assert all(i.status != "来自官网" for i in d.items)  # fetch-only must not claim Google grounding
@@ -89,7 +93,7 @@ def test_fetch_fallback_not_all_empty(monkeypatch):
     site = "https://giratree.com/"
     n = {"once": 0}
 
-    async def fake_once(site_url, customer_text="", prompt_extra="", extra_fetch_urls=None):
+    async def fake_once(site_url, customer_text="", prompt_extra="", extra_fetch_urls=None, official_page_text=""):
         n["once"] += 1
         if n["once"] <= 2:
             return _empty_diag(site_url)
@@ -161,7 +165,7 @@ def test_google_same_site_still_official_with_fetch_urls_present():
 def test_sandbox_skips_retry(monkeypatch):
     calls = {"n": 0}
 
-    async def fake_once(site_url, customer_text="", prompt_extra="", extra_fetch_urls=None):
+    async def fake_once(site_url, customer_text="", prompt_extra="", extra_fetch_urls=None, official_page_text=""):
         calls["n"] += 1
         items = [DiagItem(i, diagnosis.ITEMS[i - 1], "", "未获取到", "", "") for i in range(1, 6)]
         return Diagnosis(
@@ -196,6 +200,7 @@ def test_merge_fetch_supports_only_when_missing_same_site():
 
 
 def test_public_destination_rejects_non_public_addresses(monkeypatch):
+    assert guards.public_ips("23.227.38.74") == ["23.227.38.74"]
     assert guards.public_ips("127.0.0.1") is None
     assert guards.public_ips("10.0.0.1") is None
     assert guards.public_ips("192.168.1.8") is None
@@ -304,3 +309,151 @@ def test_pin_transport_connects_to_resolved_public_ip(monkeypatch):
     assert captured[0].url.host == "93.184.216.34"
     assert captured[0].headers["host"] == "shop.example"
     assert captured[0].extensions["sni_hostname"] == "shop.example"
+
+
+# Currency wall + meta description modeled on a public Shopify homepage (attributes, nav, currency <select>).
+_SHOP_HTML = """<!doctype html><html><head>
+<title>The GUU Shop - Hip Hop Jewelry - Bling Bling Chains</title>
+<meta name="description" content="GUU offers Jewelry and Apparel From Grillz to Chains, Earrings, Bracelets, Pendants, Cuban Link Chain, Jesus Piece &amp; Rings.">
+<meta property="og:description" content="should not override the name description">
+</head><body>
+<nav>HOME Collections GRILLZ</nav>
+<select class="currency-picker" name="currencies">
+<option>US Dollar</option><option>Euro</option><option>British Pound Sterling</option>
+<option>Canadian Dollar</option><option>Albanian Lek</option><option>Afghan Afghani</option>
+</select>
+<ul>
+<li class="currencies option">Albanian Lek</li>
+<li class="currencies option">Afghan Afghani</li>
+</ul>
+<main>Shop hip-hop jewelry, grillz and cuban link chains.</main>
+<a href="mailto:service@theguushop.com">service@theguushop.com</a>
+</body></html>"""
+
+
+def test_strip_html_keeps_brand_and_drops_currency_wall():
+    text = diagnosis._strip_html_to_text(_SHOP_HTML)
+    head = text[: diagnosis.MAX_FETCH_TEXT_CHARS]
+    assert "标题：" in head and "Hip Hop Jewelry" in head
+    assert "简介：" in head and "Grillz to Chains" in head
+    assert "hip-hop jewelry" in head
+    assert "should not override" not in text
+    for noise in ("Albanian Lek", "Afghan Afghani", "US Dollar", "service@theguushop.com"):
+        assert noise not in text
+    assert head.index("Jewelry") < 400
+
+
+def test_official_page_text_is_not_labeled_as_customer_paste():
+    prompt = diagnosis._diagnosis_user_prompt(
+        "https://www.theguushop.com/",
+        customer_text="我们主要做饰品",
+        official_page_text="页面：https://www.theguushop.com/\n标题：Hip Hop Jewelry",
+    )
+    paste, official = prompt.split("官网公开页面正文", 1)
+    assert "不能当作网站观察" in paste and "我们主要做饰品" in paste
+    assert "Hip Hop Jewelry" not in paste
+    assert "Hip Hop Jewelry" in official
+    assert "不能当作网站观察" not in official
+    assert "可以据此写方向性官网观察" in official
+
+
+def test_fetched_public_homepage_is_not_empty_diagnosis(monkeypatch):
+    """Model still says 未获取; a fetched public page with brand/category must not become the empty card."""
+    site = "https://www.theguushop.com/"
+    text = diagnosis._strip_html_to_text(_SHOP_HTML)
+
+    async def fake_fetch(site_url):
+        return [(site_url, text)]
+
+    monkeypatch.setattr(diagnosis, "fetch_official_pages", fake_fetch)
+    d = asyncio.run(diagnosis.diagnose(site))
+    assert d.access_issue == ""
+    item = next(i for i in d.items if i.no == 1)
+    assert item.status == "需客户确认" and item.note == "直连官网抓取"
+    assert "Jewelry" in item.observation
+    assert "Albanian" not in item.observation
+    assert not guards.number_violations(item.observation)
+    assert not d.signals.get("category_code")
+    from aidea_agent import ui
+    blob = str(ui.r1_form(d.to_dict(), diagnosis.prefill(d.signals)))
+    assert "没有找到可引用的公开页面" not in blob
+    assert "未在官网找到公开信息" not in ui.diag_line(item.__dict__)
+
+
+def _assert_fetch_stays_empty(monkeypatch, html: str, site: str = "https://shop.example/") -> None:
+    async def fake_fetch(site_url):
+        return [(site_url, diagnosis._strip_html_to_text(html))]
+
+    monkeypatch.setattr(diagnosis, "fetch_official_pages", fake_fetch)
+    d = asyncio.run(diagnosis.diagnose(site))
+    assert d.access_issue == "no_official_source"
+    assert all(not i.observation for i in d.items)
+
+
+def test_challenge_page_stays_unofficial(monkeypatch):
+    _assert_fetch_stays_empty(
+        monkeypatch,
+        "<title>Just a moment...</title><body>Checking your browser</body>",
+    )
+
+
+def test_service_unavailable_is_not_a_category(monkeypatch):
+    _assert_fetch_stays_empty(
+        monkeypatch,
+        "<title>Service Unavailable</title><body>Service Unavailable</body>",
+    )
+
+
+def test_challenge_description_does_not_clear_empty_diagnosis(monkeypatch):
+    _assert_fetch_stays_empty(
+        monkeypatch,
+        "<title>Just a moment...</title>"
+        '<meta name="description" content="Please enable JavaScript and cookies to continue.">'
+        "<body>Please enable JavaScript and cookies to continue.</body>",
+    )
+
+
+def test_storefront_sign_in_nav_still_has_brand_lead():
+    text = diagnosis._strip_html_to_text(
+        "<title>The GUU Shop - Hip Hop Jewelry</title>"
+        '<meta name="description" content="GUU offers Jewelry and Apparel From Grillz to Chains.">'
+        "<body>SIGN IN Shop hip-hop jewelry</body>"
+    )
+    lead = diagnosis._brand_category_lead(text, "https://www.theguushop.com/")
+    assert "Jewelry" in lead or "Grillz" in lead
+
+
+def test_model_uses_official_page_text_as_observation(monkeypatch):
+    site = "https://www.theguushop.com/"
+    text = diagnosis._strip_html_to_text(_SHOP_HTML)
+    seen: list[str] = []
+
+    def responder(agent_name, prompt, req):
+        seen.append(prompt)
+        if "官网公开页面正文" not in prompt:
+            return "\n".join(["BRAND|"] + [f"{i}|未获取|" for i in range(1, 7)] + ["SIGNALS|{}"]), None
+        assert "不能当作网站观察" not in prompt
+        assert "Hip Hop Jewelry" in prompt
+        return "\n".join([
+            "BRAND|GUU",
+            "1|品类定位与主营产品：嘻哈饰品与服饰|https://www.theguushop.com/",
+            "2|目标市场：未获取|",
+            "3|站点结构与内容：未获取|",
+            "4|转化路径与信任元素：未获取|",
+            "5|会员与私域入口：未获取|",
+            "6|可见营销工具：未获取|",
+            "SIGNALS|{}",
+        ]), None
+
+    async def fake_fetch(site_url):
+        return [(site, text)]
+
+    monkeypatch.setattr(diagnosis, "fetch_official_pages", fake_fetch)
+    from aidea_agent import llm
+    with llm.use_mock_responder(responder):
+        d = asyncio.run(diagnosis.diagnose(site))
+    assert any("官网公开页面正文" in p for p in seen)
+    item = next(i for i in d.items if i.no == 1)
+    assert "嘻哈饰品" in item.observation
+    assert item.status == "需客户确认" and item.note == "直连官网抓取"
+    assert d.access_issue == ""

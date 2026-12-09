@@ -1,6 +1,6 @@
 # Antigravity 实战完整 Prompt 手册
 
-版本 V0.7 · 2026-12-08 · 增补 WP06 互动场景 Agent；完整客户体验待复测。
+版本 V0.7 · 2026-12-08 · 增补 WP06 互动场景 Agent。WP06 客户安装只部署并注册，不跑测试或冒烟；完整客户体验待复测。
 
 同一客户使用同一工作空间，各任务可新建会话。按 WP01→WP06 操作；WP00 可提前执行，也可在首次云端任务中完成。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
 
@@ -120,11 +120,11 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/07-enterprise-agent/aidea-
 
 先读当前工作空间 workshop-context/environment.md。没有记录时，一次确认本次部署 GCP 项目、区域、日常 GE 门户/Engine 和使用范围，自动识别技术 ID 并保存；之后直接复用。需要登录时打开浏览器由我手动完成，成功后继续。
 
-本指令授权你按该目录的 deploy 说明，在我确认的客户项目里部署私有 Cloud Run：aidea-scenario-agent，以及方案或 PPT 需要的 ppt-renderer。给这个客户 GE 运行时的 Discovery Engine 服务账号授予调用 Agent 服务所需的 run.invoker。用本次部署得到的客户 Cloud Run URL 生成 Agent Card，在我的 GE 应用注册自定义 A2A 智能体，并把 sharingConfig.scope 设为 ALL_USERS。Agent Card 使用这次部署的地址；教学环境 data-test-me 上的 Cloud Run（含 revision aidea-scenario-agent-00019-qdx）只作版本对照，不要写成我的后端。
+本指令授权你按该目录的 deploy 说明，在我确认的客户项目里部署两个私有 Cloud Run：aidea-scenario-agent 和 aidea-ppt-renderer。给这个客户 GE 运行时的 Discovery Engine 服务账号授予调用 Agent 服务所需的 run.invoker。用本次部署得到的客户 Cloud Run URL 生成 Agent Card，在我的 GE 应用注册自定义 A2A 智能体，并把 sharingConfig.scope 设为 ALL_USERS。Agent Card 使用这次部署的地址；教学环境 data-test-me 上的 Cloud Run（含 revision aidea-scenario-agent-00019-qdx）只作版本对照，不要写成我的后端。
 
-部署后做最小冒烟：自由文本能进入 Top 3，并能说明为什么；卡片或 PPT 链路若已可用，一并确认。无法操作网页时给出 GE 打开链接，由我完成这一步。失败时查日志修复相关步骤，不重复整套测试。
+部署和注册完成后即停止。不要运行 pytest 或 agent/tests 里的单元测试，不要做对话冒烟，不要检查自由文本能否进入 Top 3 或说明为什么，不要检查卡片或 PPT，也不要反复验证。
 
-把实际项目、区域、服务 URL、Agent Card 所用 URL、GE 应用、Agent ID、分享范围和本次检查写到 workshop-context/scenario-agent-deployment-result.md。最终只交付 GE 打开链接、已配置内容和剩余事项；没做的检查不要写成通过。
+把实际项目、区域、服务 URL、Agent Card 所用 URL、GE 应用、Agent ID 和分享范围写到 workshop-context/scenario-agent-deployment-result.md。最终只交付 GE 打开链接、已配置内容和剩余事项。没有做过的检查不要写成通过。
 
 ---
 

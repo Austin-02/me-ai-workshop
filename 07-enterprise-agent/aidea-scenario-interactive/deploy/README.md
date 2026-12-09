@@ -4,7 +4,7 @@
 
 在目录 `aidea-scenario-interactive/` 下执行。项目、区域、GE 门户从 `workshop-context/environment.md` 读取。教学环境 `data-test-me` 上的 revision `aidea-scenario-agent-00019-qdx`（当时 100% 流量）只说明这套源码对照过的版本，不作为客户后端，也不要把它的地址写进 Agent Card。
 
-客户侧 GE 网页端到端尚未验证。部署日志里没出现的检查，不要写成通过。
+客户安装只部署这两个私有服务并完成注册，不跑 pytest、单元测试、对话冒烟或反复验证。没有实际做过的检查不要写成通过。
 
 ## 0. 变量
 
@@ -62,7 +62,7 @@ Discovery Engine 服务代理有时要先调用一次 Discovery Engine API 才�
 
 ## 3. 部署渲染服务（私有）
 
-方案或 PPT 需要这个服务。只做对话冒烟、暂时接不上渲染时，可以后补；补上之前不要把 PPT 写成可用。
+方案或 PPT 需要这个服务，和 Agent 一起部署。这一步失败就记入剩余事项，不要改用对话冒烟来决定是否部署；没有部署成功时不要把 PPT 写成可用。
 
 ```bash
 cd ppt_service
@@ -96,13 +96,7 @@ gcloud run services add-iam-policy-binding $AGENT_SVC --project "$PROJECT_ID" --
 cd ..
 ```
 
-注册前用部署者自己的身份确认卡片，并且卡片里的 `url` 等于这次的 `$AGENT_URL`：
-
-```bash
-curl -H "Authorization: Bearer $(gcloud auth print-identity-token)" "$AGENT_URL/.well-known/agent-card.json"
-```
-
-这要求部署者对该服务有 `run.invoker`，或本身是 Owner。未登录访问应返回 403。
+不要在注册前 curl `/.well-known/agent-card.json`，也不要为了这次探测给部署者补 `run.invoker`。卡片地址在下一节用本次 `$AGENT_URL` 本地生成并核对。
 
 ## 5. 生成 Agent Card 并注册到客户 GE
 
@@ -137,17 +131,19 @@ curl -X PATCH \
 
 打开链接用客户日常 GE 门户里这个智能体的地址。接口只返回资源名时，把门户链接交给客户打开。
 
-## 6. 最小冒烟
+## 6. 交付
 
-1. 自由文本说明业务和痛点，能进入 Top 3，并能回答「为什么」。
-2. 点选卡片若已出现，确认能往下走；PPT 或方案文件若已返回，确认能打开。这一步还不可用时记入剩余事项。
-3. 读回 `sharingConfig.scope=ALL_USERS`，并记下实际项目、区域、两个服务 URL、卡片 `url`、GE Engine、Agent ID。
+部署和注册做完就停。不要运行 `pytest` 或 `agent/tests` 里的单元测试，不要做对话冒烟，不要检查自由文本能否进入 Top 3 或「为什么」，不要检查卡片或 PPT，也不要反复验证。
 
-失败时查 Cloud Run 日志后修相关步骤。不要把教学环境的通过记录写成这次客户环境的结果。
+记下实际项目、区域、两个服务 URL、卡片 `url`、GE Engine、Agent ID，以及 `sharingConfig.scope`。打不开门户时，把客户日常 GE 里这个智能体的打开链接交回去。
+
+部署或注册命令失败时，看这条命令的报错并修这一步。不要改去跑对话、Top 3、卡片或 PPT，也不要另开一轮验证。没有执行过的检查不要写成通过。教学环境的记录不能写成这次客户环境的结果。
+
+PPT 渲染服务没有部署成功时，写入剩余事项，不要写成可用。
 
 ## 7. 文件下载（可选兜底）
 
-默认 `AIDEA_FILE_DELIVERY=inline`：PPTX 放在 A2A FilePart 里。GE 是否显示成可下载文件，要以这次门户实测为准。
+默认 `AIDEA_FILE_DELIVERY=inline`：PPTX 放在 A2A FilePart 里。这次安装不检查 GE 是否把它显示成可下载文件。
 
 需要签名 URL 时设 `signed_url` 或 `both`。桶保持私有，不要设公开访问。
 
