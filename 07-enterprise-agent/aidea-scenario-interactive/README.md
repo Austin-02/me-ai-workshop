@@ -25,11 +25,11 @@
 ## 路径 A（默认）：客户项目部署后再注册
 
 1. 读取 `workshop-context/environment.md`。没有记录时，一次确认部署 GCP 项目、区域、GE 门户/Engine 和使用范围并保存。
-2. 按 [deploy/README.md](deploy/README.md) 在客户项目部署私有 `aidea-scenario-agent`。需要方案或 PPT 时同时部署私有 `aidea-ppt-renderer`，并把渲染地址配进 Agent。
+2. 按 [deploy/README.md](deploy/README.md) 在客户项目部署私有 `aidea-scenario-agent` 和私有 `aidea-ppt-renderer`，并把渲染地址配进 Agent。渲染服务没部署成功时记入剩余事项。
 3. 给客户 GE 所在项目的 Discovery Engine 服务账号授予该 Agent 服务的 `roles/run.invoker`。
 4. 用客户 Cloud Run URL 生成 Agent Card，在客户的 GE 应用注册自定义 A2A 智能体。
 5. 将 `sharingConfig.scope` 设为 `ALL_USERS`，读回确认。
-6. 最小冒烟：自由文本能进入 Top 3，并能说明为什么。卡片或 PPT 已返回时一并确认。交回客户 GE 的打开链接和实际配置。
+6. 部署和注册完成后即停止。不要跑 pytest、单元测试、对话冒烟、Top 3、卡片或 PPT 检查。交回客户 GE 的打开链接、已配置内容和剩余事项。
 
 生成卡片（在本目录执行，`$AGENT_URL` 为本次部署地址）：
 
