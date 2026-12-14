@@ -1,8 +1,8 @@
 # Antigravity 实战完整 Prompt 手册
 
-版本 V0.7 · 2026-12-08 · 增补 WP06 互动场景 Agent。WP06 客户安装只部署并注册，不跑测试或冒烟；完整客户体验待复测。
+版本 V0.8 · 2026-12-14 · 新增 WP07：直接在 Anti 安装场景咨询 Skill，最终生成 HTML。下午场使用 WP07；WP06 GE 路径保留为历史可选材料。原版咨询流程据用户反馈已测试，HTML 改造版的 Anti 端到端待实测。
 
-同一客户使用同一工作空间，各任务可新建会话。按 WP01→WP06 操作；WP00 可提前执行，也可在首次云端任务中完成。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
+同一客户使用同一工作空间，各任务可新建会话。按任务选用 WP01–WP05；下午场直接使用 WP07。WP06 为历史 GE 可选路径。WP00 可在首次云端任务中完成；WP07 本地咨询与 HTML 输出不要求云环境。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
 
 ## WP00｜客户环境与一次性授权
 
@@ -113,6 +113,8 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/05-data-analysis/me-ecomme
 
 ## WP06｜安装 AI化营销场景识别互动版到 GE（组织可见）
 
+历史可选路径。当前下午场使用下方 WP07，在 Anti 中咨询并交付 HTML，无需执行本节部署。
+
 ### WP06-01 安装互动版并注册为组织可见
 
 请把「AI化营销场景识别 · 互动版」部署到我自己的 GCP 项目，注册到我的 Gemini Enterprise，并设为组织内可见：
@@ -127,6 +129,29 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/07-enterprise-agent/aidea-
 部署和注册完成后即停止。不要运行 pytest 或 agent/tests 里的单元测试，不要做对话冒烟，不要检查自由文本能否进入 Top 3 或说明为什么，不要检查卡片或 PPT，也不要反复验证。
 
 把实际项目、区域、服务 URL、Agent Card 所用 URL、GE 应用、Agent ID 和分享范围写到 workshop-context/scenario-agent-deployment-result.md。最终只交付 GE 打开链接、已配置内容和剩余事项。没有做过的检查不要写成通过。
+
+## WP07｜Anti AI 场景咨询与 HTML 方案
+
+### WP07-01 安装 HTML 方案技能到 Anti
+
+请在当前 Antigravity 工作空间安装或更新 aidea-ai-consulting v0.1.0：
+https://github.com/Austin-02/me-ai-workshop/tree/aidea-ai-consulting-v0.1.0/08-ai-consulting/aidea-ai-consulting
+
+使用固定 tag aidea-ai-consulting-v0.1.0，只获取该目录的完整 Skill 文件，包括 SKILL.md、references、scripts、assets、agents、SOURCE.md 和 LICENSE；不要安装仓库中的其他模块。仓库需要 GitHub 登录时复用已有认证，必要时让我手动登录，不索要或回显令牌。
+
+自动定位当前 Anti 实际加载的 Skill 目录，优先安装到当前工作空间的 .agents/skills/aidea-ai-consulting。保留已有自定义内容与备份，相同版本已完整安装则复用。与原 aidea-demo-gcp 并存，不覆盖或卸载原技能。
+
+本技能在 Anti 会话里沿用原来的需求调研与方案确认流程，最终生成独立 HTML。只为 scripts/render-report.py 确保可用的 Python 3（仅标准库），读取 SKILL.md 并检查渲染器 --help 可执行即可；不要运行保留的旧应用生成、npm 安装、云预检或部署脚本，不配置 GE、GCP、BigQuery、MCP 或额外模型凭据，也不开始业务咨询或生成客户方案。
+
+完成后只报告实际安装路径、来源 tag、当前窗口是否已加载，以及必要的重新加载操作。仅文件已复制时不要说当前窗口已加载成功。
+
+### WP07-02 开始咨询并交付 HTML
+
+请使用已安装的 aidea-ai-consulting，与我讨论适合我们业务的 AI 落地场景。复用我已经提供的背景、资料与确认结果，沿用技能的咨询和方案设计流程；必要时按信息缺口追问，允许比较、组合或修改方向。
+
+在我需要交付时，将当前方案生成一份可离线打开、保存和分享的 HTML 文件，给出可打开的文件链接。内容沿用当前方案，区分事实、假设、建议及待确认事项；不编造预算、工期、KPI 或系统接通状态。方案已有确认直接沿用，我要求先出一版时标为建议草稿，不为转换格式重复确认。
+
+输出保存在当前项目的 outputs/ai-consulting/ 下，并保留用于后续修改的 plan.json。后续按我的修改更新同一方案再生成 HTML，不创建或部署 Web 应用。
 
 ---
 

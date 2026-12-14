@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>客服回复辅助：AI 落地建议方案</title>
+  <style>
+    :root { color-scheme: light; --ink: #252137; --muted: #645e73; --purple: #624288; --line: #e5dfec; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f5f3f8; color: var(--ink); font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .document { max-width: 1120px; margin: 36px auto; padding: 48px 56px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .eyebrow { margin: 0 0 12px; color: var(--purple); font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+    h1 { margin: 0 0 20px; font-size: clamp(28px, 4vw, 42px); line-height: 1.3; letter-spacing: -.03em; }
+    .meta { display: flex; gap: 8px 24px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+    .summary { margin: 28px 0; padding: 24px; background: #f1ecf6; border-left: 4px solid var(--purple); border-radius: 0 10px 10px 0; }
+    .summary p { margin: 0; font-size: 18px; }
+    nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; }
+    nav h2 { margin-top: 0; font-size: 16px; }
+    nav ol { margin: 0; padding-left: 24px; columns: 2; column-gap: 32px; }
+    nav li { break-inside: avoid; padding: 3px 0; }
+    a { color: var(--purple); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    section { scroll-margin-top: 24px; padding-top: 24px; }
+    h2 { margin: 16px 0; font-size: 22px; line-height: 1.5; }
+    p, li, td, th, aside { overflow-wrap: anywhere; }
+    p, td, aside { white-space: pre-wrap; }
+    li { white-space: pre-wrap; }
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); min-width: 100px; }
+    th { background: #f1ecf6; color: #49325f; }
+    tr:nth-child(even) td { background: #faf9fc; }
+    .note { padding: 14px 18px; background: #faf6e9; border-left: 3px solid #af8d39; margin: 16px 0; font-size: 14px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f2f7; padding: 16px; border-radius: 8px; font-size: 13px; }
+    footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    @media (max-width: 680px) { .document { margin: 0; padding: 28px 20px; border: 0; border-radius: 0; } nav ol { columns: 1; } .summary { padding: 18px; } th, td { padding: 10px; } }
+    @media print {
+      @page { size: A4; margin: 16mm; }
+      body { background: white; font-size: 11pt; }
+      .document { margin: 0; padding: 0; border: 0; border-radius: 0; max-width: none; }
+      .table-scroll { overflow: visible; } table { font-size: 9pt; table-layout: fixed; } th, td { min-width: 0; padding: 7px; }
+      h1, h2 { break-after: avoid; } tr, .note { break-inside: avoid; } thead { display: table-header-group; }
+      a { color: inherit; } section { padding-top: 12px; } .summary { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="document">
+    <header>
+      <p class="eyebrow">AI 落地场景建议方案</p>
+      <h1>客服回复辅助：AI 落地建议方案</h1>
+      <div class="meta"><span>虚构教学企业</span><span>v1 · 合成示例</span><span>建议草稿</span><span>2026-12-14</span></div>
+    </header>
+    <div class="summary"><p>建议先用现有 FAQ 与政策资料试点客服回复草稿辅助，由客服审核后使用，再根据试点结果判断是否值得接入订单和物流系统。本示例仅展示报告格式，不是对真实企业的诊断。</p></div>
+    <nav aria-label="方案目录"><h2>方案目录</h2><ol><li><a href="#section-1">目标与建议范围</a></li><li><a href="#section-2">事实、假设与待确认事项</a></li><li><a href="#section-3">业务流程与人机分工</a></li><li><a href="#section-4">数据、系统与接入条件</a></li><li><a href="#section-5">实施阶段与依赖</a></li><li><a href="#section-6">交付与验收</a></li><li><a href="#section-7">测量与实验</a></li><li><a href="#section-8">风险与下一步</a></li></ol></nav>
+    <main><section id="section-1"><h2>目标与建议范围</h2><p>业务目标是减少重复查找资料与组织回复的工作。当前建议从回复草稿辅助开始，保留人工处理与对外发送。</p><ul><li>本期：整理获准使用的 FAQ，按客户问题生成可核对的回复草稿。</li><li>后续候选：在真实需求、权限与质量验证完成后评估订单或物流查询。</li><li>待确认：实际客服问题分布、业务量和当前处理基线。</li></ul></section><section id="section-2"><h2>事实、假设与待确认事项</h2><div class="table-scroll"><table><thead><tr><th scope="col">类别</th><th scope="col">当前记录</th></tr></thead><tbody><tr><td>示例前提</td><td>本报告使用虚构企业与合成咨询背景。</td></tr><tr><td>工作假设</td><td>企业已有可整理的 FAQ 与售后政策资料；尚未核实。</td></tr><tr><td>待确认</td><td>资料负责人、更新频率、语言要求及人工审核流程。</td></tr></tbody></table></div><aside class="note">尚未读取客户后台、客服记录或经营指标；不能据此推断真实问题占比、节省工时或业务提升。</aside></section><section id="section-3"><h2>业务流程与人机分工</h2><div class="table-scroll"><table><thead><tr><th scope="col">环节</th><th scope="col">AI 或系统职责</th><th scope="col">人工职责</th></tr></thead><tbody><tr><td>问题进入</td><td>整理问题与已知背景</td><td>识别个人信息并决定是否适合试点</td></tr><tr><td>资料匹配</td><td>从获准资料中归纳相关说明</td><td>核对资料版本与适用条件</td></tr><tr><td>回复起草</td><td>输出草稿并注明依据或未知项</td><td>审核事实、语气与政策</td></tr><tr><td>使用与反馈</td><td>记录获准记录的质量反馈</td><td>决定是否发送，并标记修改原因</td></tr></tbody></table></div><pre><code>客户问题 → 资料匹配 → 回复草稿 → 人工审核 → 使用与反馈</code></pre></section><section id="section-4"><h2>数据、系统与接入条件</h2><div class="table-scroll"><table><thead><tr><th scope="col">资料或系统</th><th scope="col">准备条件</th><th scope="col">接入状态</th></tr></thead><tbody><tr><td>FAQ 与售后政策</td><td>确认最新版、负责人和使用范围</td><td>待核实</td></tr><tr><td>客服样例</td><td>获授权、脱敏并可人工核对</td><td>待提供</td></tr><tr><td>订单与物流系统</td><td>仅在后续确需查询时明确目标和只读权限</td><td>本期未接入</td></tr></tbody></table></div></section><section id="section-5"><h2>实施阶段与依赖</h2><div class="table-scroll"><table><thead><tr><th scope="col">阶段</th><th scope="col">主要工作</th><th scope="col">完成条件</th></tr></thead><tbody><tr><td>准备</td><td>确认范围，整理资料与脱敏样例</td><td>业务负责人确认可用资料</td></tr><tr><td>试点</td><td>生成草稿，人工审核并记录修改</td><td>能够追溯每条草稿的依据与修改</td></tr><tr><td>评估</td><td>对照既有流程观察质量与工作量</td><td>团队确认是否继续与需要补齐的条件</td></tr></tbody></table></div><p>具体排期、人力投入与预算待企业确认，本示例不预设工期或费用。</p></section><section id="section-6"><h2>交付与验收</h2><ul><li>交付获准使用的资料目录、回复草稿示例和人工审核说明。</li><li>草稿能够说明依据；找不到可靠依据时明确提示，避免编造政策。</li><li>人工审核结果可回读，错误可以修正；本方案不自动发送消息。</li></ul></section><section id="section-7"><h2>测量与实验</h2><div class="table-scroll"><table><thead><tr><th scope="col">观察项</th><th scope="col">建议核对方法</th><th scope="col">当前状态</th></tr></thead><tbody><tr><td>回复质量</td><td>由业务人员检查事实、政策适用和可用程度</td><td>评价标准待确认</td></tr><tr><td>工作量</td><td>在可比任务上记录原流程与试点流程的实际用时</td><td>基线待采集</td></tr><tr><td>错误与返工</td><td>记录错误类型、修改原因和审核负担</td><td>待试点验证</td></tr></tbody></table></div><p>具体目标值依据实际基线与业务要求设定。建议方案不构成已验证的提效结论。</p></section><section id="section-8"><h2>风险与下一步</h2><ul><li>资料过期：指定资料负责人并记录版本。</li><li>回复不准确：保留人工审核，出现依据不足时停止使用该草稿。</li><li>信息范围不清：先限定获准资料与试点问题类型。</li><li>下一步：由业务负责人确认试点范围、可用资料与验收标准。</li></ul></section></main>
+    <section id="sources"><h2>依据与来源</h2><ul><li>合成咨询背景 — 仅用于 HTML 渲染与版式检查；未访问真实企业系统或网站。</li></ul></section>
+    <footer>本文件呈现当前咨询方案。方案内容确认、系统实施与效果验证是不同状态；具体预算、排期与目标值以客户确认及实际证据为准。</footer>
+  </article>
+</body>
+</html>

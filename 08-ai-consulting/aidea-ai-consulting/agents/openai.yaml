@@ -1,0 +1,6 @@
+interface:
+  display_name: "Aidea AI Consulting"
+  short_description: "在 Anti 中沿用咨询与方案设计流程，生成可离线阅读和分享的完整 HTML 落地建议方案"
+  default_prompt: "使用 $aidea-ai-consulting 沿用已有业务信息与确认结果完成 AI 落地场景咨询，最终交付可离线打开的 HTML 方案。"
+policy:
+  allow_implicit_invocation: true

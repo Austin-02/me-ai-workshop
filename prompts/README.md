@@ -1,6 +1,6 @@
 # Antigravity 实战 Prompt 中心
 
-[打开完整 Prompt 手册 V0.7](ANTIGRAVITY-PROMPTS.md)
+[打开完整 Prompt 手册 V0.8](ANTIGRAVITY-PROMPTS.md)
 
 客户在 Anti 复制对应任务即可。使用同一工作空间，各任务可开新会话；环境在首次需要时确认一次，后续复用。Anti 自主实现与排错，不要求工程模板，不逐项确认技术方案。
 
@@ -12,7 +12,8 @@
 | WP03 | 导入 BQ 教学数据并校验 |
 | WP04 | 安装分析 Skill，按问题选择 BQ/MCP |
 | WP05 | 自动创建 Agent、部署到 Runtime、发布 GE 并验证可用 |
-| WP06 | 在客户自己的 GCP 项目部署互动版场景识别 Agent，注册到客户 GE 并设为组织可见 |
+| WP06（历史可选） | 原 GE 互动场景 Agent 部署材料；当前下午场使用 WP07 |
+| WP07（下午场） | [安装 aidea-ai-consulting 到 Anti](../08-ai-consulting/install-prompt.md)，直接咨询并交付 HTML 方案 |
 
 客户侧仅保留必要登录、授权、数据保护和结果检查。详细指标规则留在 Skill；技术参考与扩展验收不是现场执行门槛。工程、依赖和兼容性由 Anti 解决，失败时按实际问题排查。
 
@@ -22,4 +23,8 @@
 
 ## WP00-02 可选本地增强
 
-[上下文查看器与客户端简体中文](../00-environment/context-viewer-prompt.md)：复制该指令到 Anti 执行；不需要 GCP，不阻塞 WP01–WP06。持久安装、当前窗口加载和中文配置分别报告，实际客户端待测。
+[上下文查看器与客户端简体中文](../00-environment/context-viewer-prompt.md)：复制该指令到 Anti 执行；不需要 GCP，不阻塞其他工作包。持久安装、当前窗口加载和中文配置分别报告，实际客户端待测。
+
+## 下午场 HTML 方案
+
+新增 [WP07 安装与使用提示词](../08-ai-consulting/install-prompt.md)，与集中手册中的 WP07-01 / WP07-02 同步。模块位于 `08-ai-consulting/`，原 `08-testing/` 保留。原版咨询流程据用户反馈已测试；新 HTML 渲染器的本地检查与 Anti 实际运行状态分别记录。
