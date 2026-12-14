@@ -1,6 +1,6 @@
-# WP07｜Anti AI 场景咨询与 HTML 方案
+# WP06｜Anti AI 场景咨询与 HTML 方案
 
-下午场入口：[安装提示词](install-prompt.md) · [集中 Prompt 手册](../prompts/ANTIGRAVITY-PROMPTS.md#wp07-01-安装-html-方案技能到-anti) · [Skill](aidea-ai-consulting/SKILL.md)
+下午场入口：[安装提示词](install-prompt.md) · [集中 Prompt 手册](../prompts/ANTIGRAVITY-PROMPTS.md#wp06-01-安装-html-方案技能到-anti) · [Skill](aidea-ai-consulting/SKILL.md)
 
 在 Antigravity 中安装 `aidea-ai-consulting`，沿用原技能的需求调研和方案确认方式，与客户讨论业务背景、痛点及可选 AI 场景，最终交付可离线打开的 HTML 落地建议方案。客户可继续补充或修改需求，再生成当前方案的 HTML。
 
@@ -8,8 +8,8 @@
 
 ## 使用
 
-1. 将 [WP07-01](install-prompt.md#wp07-01-安装-html-方案技能到-anti) 整段复制到 Anti，完成本地安装。
-2. 使用 [WP07-02](install-prompt.md#wp07-02-开始咨询并交付-html) 开始或延续已有咨询；已给信息和确认结果直接复用。
+1. 将 [WP06-01](install-prompt.md#wp06-01-安装-html-方案技能到-anti) 整段复制到 Anti，完成本地安装。
+2. 使用 [WP06-02](install-prompt.md#wp06-02-开始咨询并交付-html) 开始或延续已有咨询；已给信息和确认结果直接复用。
 3. 需要交付时说“请把当前方案生成 HTML”；Anti 保存真实 `.html` 文件并给出可打开的链接。客户不需要填写内部 JSON。
 
 建议产物目录为客户当前项目的 `outputs/ai-consulting/<客户标识>/`，包含用于继续修改的 `plan.json` 和可直接打开的 `ai-implementation-plan.html`。HTML 使用内嵌 CSS，无需运行应用服务。方案确认、实施完成和效果验证分别标识。

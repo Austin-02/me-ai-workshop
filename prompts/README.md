@@ -1,8 +1,10 @@
 # Antigravity 实战 Prompt 中心
 
-[打开完整 Prompt 手册 V0.9](ANTIGRAVITY-PROMPTS.md)
+[打开完整 Prompt 手册 V0.9.1](ANTIGRAVITY-PROMPTS.md)
 
 客户在 Anti 复制对应任务即可。使用同一工作空间，各任务可开新会话；环境在首次需要时确认一次，后续复用。Anti 自主实现与排错，不要求工程模板，不逐项确认技术方案。
+
+当前工作包连续编号为 WP01–WP06；WP00 为按需环境准备，WP03 可选。目录前缀沿用已有路径，不等同于工作包编号。
 
 | 工作包 | 目标 |
 |---|---|
@@ -12,7 +14,7 @@
 | WP03（可选） | 接入 Shopify MCP 并查询；跳过不影响 BQ 分析与 Agent 创建 |
 | WP04 | 安装分析 Skill，按问题选择 BQ/MCP |
 | WP05 | 选择 BQ、Shopify MCP 或双源创建 Agent，部署到 Runtime 并发布 GE；单源可用 |
-| WP07（下午场） | [安装 aidea-ai-consulting 到 Anti](../08-ai-consulting/install-prompt.md)，直接咨询并交付 HTML 方案 |
+| WP06（下午场） | [安装 aidea-ai-consulting 到 Anti](../08-ai-consulting/install-prompt.md)，直接咨询并交付 HTML 方案 |
 
 客户侧仅保留必要登录、授权、数据保护和结果检查。详细指标规则留在 Skill；技术参考与扩展验收不是现场执行门槛。工程、依赖和兼容性由 Anti 解决，失败时按实际问题排查。
 
@@ -26,8 +28,8 @@
 
 ## 下午场 HTML 方案
 
-新增 [WP07 安装与使用提示词](../08-ai-consulting/install-prompt.md)，与集中手册中的 WP07-01 / WP07-02 同步。模块位于 `08-ai-consulting/`，原 `08-testing/` 保留。原版咨询流程据用户反馈已测试；新 HTML 渲染器的本地检查与 Anti 实际运行状态分别记录。
+新增 [WP06 安装与使用提示词](../08-ai-consulting/install-prompt.md)，与集中手册中的 WP06-01 / WP06-02 同步。模块位于 `08-ai-consulting/`，原 `08-testing/` 保留。原版咨询流程据用户反馈已测试；新 HTML 渲染器的本地检查与 Anti 实际运行状态分别记录。
 
 ## 历史资料
 
-[原 WP06：AI 场景 Agent 安装到 GE](archive/WP06-GE-SCENARIO-INSTALL.md) 已归档，不纳入当前现场跟练；当前下午场使用上方 WP07。
+[旧版 WP06：AI 场景 Agent 安装到 GE](archive/WP06-GE-SCENARIO-INSTALL.md) 已归档，其编号仅供历史查阅；当前 WP06 为上方 Anti 咨询与 HTML 方案。

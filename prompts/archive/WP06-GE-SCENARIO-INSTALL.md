@@ -1,8 +1,8 @@
-# 已归档｜WP06 AI 场景 Agent 安装到 GE
+# 已归档｜旧版 WP06 AI 场景 Agent 安装到 GE
 
-2026-12-14 归档。该场景已退出当前 workshop；以下提示词仅供历史查阅，不属于现场跟练步骤。
+2026-12-14 归档。该场景已退出当前 workshop；以下 WP06 为历史编号，提示词仅供历史查阅。当前 WP06 已用于 Anti 咨询与 HTML 方案，不属于同一个场景。
 
-当前下午场请使用 [WP07：Anti 咨询与 HTML 方案](../../08-ai-consulting/install-prompt.md)。原实现代码仍保留在 [07-enterprise-agent](../../07-enterprise-agent/README.md)。
+当前下午场请使用 [WP06：Anti 咨询与 HTML 方案](../../08-ai-consulting/install-prompt.md)。原实现代码仍保留在 [07-enterprise-agent](../../07-enterprise-agent/README.md)。
 
 ---
 

@@ -9,7 +9,7 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 ## 实战路径
 
 - Build an Agent：安装 Antigravity → 安装 PPT Skill → WP02 模拟历史数据导入 BigQuery → WP03 Shopify MCP 只读查询（可跳过）→ 安装经营分析 Skill → 在 Anti 使用 BQ 或已授权 Shopify MCP 创建经营分析 Agent、注册至 GE；仅需双源时同时接入 → 学员在 GE 体验 → 将分析结果带回 Anti 生成 PPT。
-- AI 场景咨询（下午场）：在 Anti 安装 aidea-ai-consulting（WP07）→ 沿用原技能的需求调研与方案确认 → 生成 HTML 落地建议方案 → 按反馈修改 → 脱敏分享与专家初步建议。
+- AI 场景咨询（下午场）：在 Anti 安装 aidea-ai-consulting（WP06）→ 沿用原技能的需求调研与方案确认 → 生成 HTML 落地建议方案 → 按反馈修改 → 脱敏分享与专家初步建议。
 
 客户首次云端任务前 [一次确认环境与授权](00-environment/setup-prompt.md)，保存本地 workshop-context/environment.md；数据、Runtime、日常 GE 门户分别核验，通用指令不写死维护者项目。授权内连续执行，PPT 方案保留一次确认，登录和真实权限阻断由客户/管理员处理。
 
@@ -19,7 +19,7 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 
 [**完整实战 Prompt 手册**](prompts/ANTIGRAVITY-PROMPTS.md) · [状态与维护说明](prompts/README.md)
 
-统一跟练的研发、安装及部署 Prompt 均在 Antigravity 中输入；WP05 发布后在 GE 中体验自建经营分析 Agent，下午场使用 WP07 在 Anti 咨询并生成 HTML。模块研发资料与学员指令分开管理；草案及待研发项清晰标注，真实平台通过后再冻结发布。
+统一跟练的研发、安装及部署 Prompt 均在 Antigravity 中输入；WP05 发布后在 GE 中体验自建经营分析 Agent，下午场使用 WP06 在 Anti 咨询并生成 HTML。模块研发资料与学员指令分开管理；草案及待研发项清晰标注，真实平台通过后再冻结发布。
 
 ## 目录索引
 
@@ -30,7 +30,7 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 - [BigQuery 入仓与查询（WP02）](04-bigquery/README.md) — 数据导入 Prompt/脚本、表结构、记录数校验及 BQ 查询连接。
 - [ME 电商经营分析 Skill](05-data-analysis/README.md) — V0.2.3 教学 Skill、安装指令、单源/双源分析规则及指标口径。
 - [数据分析 Agent](06-agent-builder/README.md) — 选择 BQ、Shopify MCP 或双源创建并注册 GE Agent；只配置与验证启用来源。
-- [Anti AI 场景咨询与 HTML 方案](08-ai-consulting/README.md) — WP07：安装复制改造版 Skill，沿用咨询流程，最终交付 HTML；无需下午场 GE 部署。
+- [Anti AI 场景咨询与 HTML 方案](08-ai-consulting/README.md) — WP06：安装复制改造版 Skill，沿用咨询流程，最终交付 HTML；无需下午场 GE 部署。
 - [测试与验收](08-testing/README.md) — 测试用例、预期结果、环境/版本、结果记录、备用方案。标准答案发布前审查。
 - [学员与讲师指引](09-workshop-guide/README.md) — 按任务顺序组织操作；具体时刻和时长待确认；分享脱敏、专家初步反馈。
 
@@ -49,6 +49,6 @@ ME Enterprise AI Workshop Toolkit — Skills, MCP, BigQuery, AI Agents and hands
 
 ## 客户现场轻量执行
 
-Anti 自动创建或复用工程、安装项目依赖、配置工具并修复兼容性；无需维护者工程模板或交接文档。Prompt 与 Skill 保留客户环境、按需数据路由及结果口径。WP05 现场仅做 Runtime 简单对话和一个所选来源支持的 GE 问题；不要求联合问题或未启用来源，不重复完整研发验收。WP07 现场只安装咨询 Skill，之后在 Anti 内咨询并生成 HTML；安装阶段不启动客户咨询或运行旧应用构建。新 HTML 版本的 Anti 端到端仍待实测。必要登录由客户手动完成，真实权限/许可证/凭证阻断集中报告；代码与项目依赖问题由 Anti 在授权内自动解决。新版未完成实际客户联调，详见[12月4日修订日志](08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
+Anti 自动创建或复用工程、安装项目依赖、配置工具并修复兼容性；无需维护者工程模板或交接文档。Prompt 与 Skill 保留客户环境、按需数据路由及结果口径。WP05 现场仅做 Runtime 简单对话和一个所选来源支持的 GE 问题；不要求联合问题或未启用来源，不重复完整研发验收。WP06 现场只安装咨询 Skill，之后在 Anti 内咨询并生成 HTML；安装阶段不启动客户咨询或运行旧应用构建。新 HTML 版本的 Anti 端到端仍待实测。必要登录由客户手动完成，真实权限/许可证/凭证阻断集中报告；代码与项目依赖问题由 Anti 在授权内自动解决。新版未完成实际客户联调，详见[12月4日修订日志](08-testing/2026-12-04-lightweight-prompts-and-analysis.md)。
 
 最新[同事测试反馈与自主部署修订](08-testing/2026-12-04-autonomous-agent-deployment.md)已撤销模板前置限制；旧版文档中的模板要求以此次更正为准。

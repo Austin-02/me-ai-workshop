@@ -1,6 +1,6 @@
 # Anti 安装与使用提示词
 
-## WP07-01 安装 HTML 方案技能到 Anti
+## WP06-01 安装 HTML 方案技能到 Anti
 
 请在当前 Antigravity 工作空间安装或更新 aidea-ai-consulting v0.1.0：
 https://github.com/Austin-02/me-ai-workshop/tree/b68657cd083b29e3b760acffb1d4a81358d3209b/08-ai-consulting/aidea-ai-consulting
@@ -13,7 +13,7 @@ https://github.com/Austin-02/me-ai-workshop/tree/b68657cd083b29e3b760acffb1d4a81
 
 完成后只报告实际安装路径、来源 commit、当前窗口是否已加载，以及必要的重新加载操作。仅文件已复制时不要说当前窗口已加载成功。
 
-## WP07-02 开始咨询并交付 HTML
+## WP06-02 开始咨询并交付 HTML
 
 请使用已安装的 aidea-ai-consulting，与我讨论适合我们业务的 AI 落地场景。复用我已经提供的背景、资料与确认结果，沿用技能的咨询和方案设计流程；必要时按信息缺口追问，允许比较、组合或修改方向。
 

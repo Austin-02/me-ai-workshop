@@ -1,8 +1,8 @@
 # Antigravity 实战完整 Prompt 手册
 
-版本 V0.9 · 2026-12-14 · WP02 导入 BQ，WP03 Shopify MCP 为可选；分析 Agent 按所选 BQ、Shopify MCP 或双源配置。下午场使用 WP07，旧 GE 场景提示词已归档。原版咨询流程据用户反馈已测试，HTML 改造版的 Anti 端到端待实测。
+版本 V0.9.1 · 2026-12-14 · 当前工作包顺排为 WP01–WP06：WP02 导入 BQ，WP03 Shopify MCP 为可选，WP06 为 Anti 咨询与 HTML 方案。分析 Agent 按所选 BQ、Shopify MCP 或双源配置；旧 GE 场景提示词已归档。原版咨询流程据用户反馈已测试，HTML 改造版的 Anti 端到端待实测。
 
-同一客户使用同一工作空间，各任务可新建会话。按 WP01 → WP02 → WP04 → WP05 跟练；需要 Shopify 数据时在 WP04 前选做 WP03，下午场直接使用 WP07。WP00 可在首次云端任务中完成；WP07 本地咨询与 HTML 输出不要求云环境。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
+同一客户使用同一工作空间，各任务可新建会话。按 WP01 → WP02 → WP04 → WP05 跟练；需要 Shopify 数据时在 WP04 前选做 WP03，下午场直接使用 WP06。WP00 可在首次云端任务中完成；WP06 本地咨询与 HTML 输出不要求云环境。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
 
 ## WP00｜客户环境与一次性授权
 
@@ -119,9 +119,9 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/05-data-analysis/me-ecomme
 
 按结果组织经营概况、关键发现与行动建议，注明数据来源、模拟数据属性、期间、币种和必要口径，不额外查数或编造指标。先给逐页方案，确认一次后生成并 QA；缺少分析内容时提示我提供。
 
-## WP07｜Anti AI 场景咨询与 HTML 方案
+## WP06｜Anti AI 场景咨询与 HTML 方案
 
-### WP07-01 安装 HTML 方案技能到 Anti
+### WP06-01 安装 HTML 方案技能到 Anti
 
 请在当前 Antigravity 工作空间安装或更新 aidea-ai-consulting v0.1.0：
 https://github.com/Austin-02/me-ai-workshop/tree/b68657cd083b29e3b760acffb1d4a81358d3209b/08-ai-consulting/aidea-ai-consulting
@@ -134,7 +134,7 @@ https://github.com/Austin-02/me-ai-workshop/tree/b68657cd083b29e3b760acffb1d4a81
 
 完成后只报告实际安装路径、来源 commit、当前窗口是否已加载，以及必要的重新加载操作。仅文件已复制时不要说当前窗口已加载成功。
 
-### WP07-02 开始咨询并交付 HTML
+### WP06-02 开始咨询并交付 HTML
 
 请使用已安装的 aidea-ai-consulting，与我讨论适合我们业务的 AI 落地场景。复用我已经提供的背景、资料与确认结果，沿用技能的咨询和方案设计流程；必要时按信息缺口追问，允许比较、组合或修改方向。
 
