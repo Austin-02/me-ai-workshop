@@ -1,6 +1,6 @@
 # WP04｜ME 电商经营分析 Skill
 
-Skill ID：me-ecommerce-analysis · v0.2.2 · 规则修订完成，Anti/GE 新版客户体验待实测。
+Skill ID：me-ecommerce-analysis · v0.2.3 · 单源可用与可选 MCP 规则已修订，Anti/GE 新版客户体验待实测。
 
 - [Skill 源码](me-ecommerce-analysis/SKILL.md)
 - [安装并使用 Prompt](install-prompt.md)
@@ -8,7 +8,7 @@ Skill ID：me-ecommerce-analysis · v0.2.2 · 规则修订完成，Anti/GE 新�
 - [联合分析](me-ecommerce-analysis/references/combined-analysis.md)
 - [数据字典](me-ecommerce-analysis/references/data_dictionary.md)
 
-仅分析用户所问内容。历史走 BQ，当前商品/价格/库存走 Shopify MCP，联合问题调用两边，明确仅 BQ 则不检查 MCP，仅 Shopify 不依赖 BQ。Anti 先读 environment.md 与环境一致的导入记录；云端使用已绑定配置与授权身份。
+仅分析用户所问内容，沿用已选 BQ-only、Shopify-only 或双源模式。Shopify MCP 可选；BQ-only 不安装或检查 MCP，Shopify-only 不要求 BQ 导入或权限。只有双源已选且本题需要时才调用两边。Anti 仅在使用 BQ 时读取环境一致的导入记录；云端仅加载已启用来源的配置与授权身份。缺少本题必需字段时如实说明，不把 BQ 快照当作 Shopify 当前数据。
 
 客户侧不默认跑全套回归，不为审计新增查询。使用同一过滤窗口和已有返回数据，核对商品/变体销量与金额、去重订单数；全历史不冒充单月，折扣不当退款，库存覆盖估算注明假设。连接、映射或结果有冲突时只对相关部分定向核查，保留可回答的单源结果。
 

@@ -1,4 +1,4 @@
-# WP03-01 数据导入指令
+# WP02-01 数据导入指令
 
 请将以下目录的五张 Shopify 模拟经营 CSV 导入 BigQuery：
 https://github.com/Austin-02/me-ai-workshop/tree/main/03-demo-data

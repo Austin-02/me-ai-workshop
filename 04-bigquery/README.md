@@ -1,6 +1,6 @@
 # BigQuery 入仓与查询
 
-对应 WP03。
+对应 WP02。
 
 ## 当前测试结果
 
@@ -27,13 +27,13 @@
 ## 会话交接与登录
 
 - 同一企业在同一工作空间完成各任务，可逐任务新建会话。
-- WP03 保存 workshop-context/bigquery-import-result.md；WP04/05 先读环境记录并核对该文件，不依赖聊天历史或默认项目。
+- WP02 保存 workshop-context/bigquery-import-result.md；WP04/05 仅在使用 BQ 时核对该文件，不依赖聊天历史或默认项目。选择 Shopify-only 不要求该交接。
 - 文件包含状态、账号与连接方式（不含凭证）、Project、Dataset、区域、五张完整表名、实际行数、Load/Query Job ID、校验结果和异常。
 - 失败文件不能当成成功交接；成功更新时保留历史并明确当前状态。
 - GCP 认证失效时发起浏览器登录，用户手动授权后验证连接再继续；权限不足与未登录分别处理，不自动扩大权限或切换项目。
 
 ## 指令与复测
 
-[WP03-01 数据导入指令](../prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-数据导入指令)已更新登录和交接流程；修订版完整客户体验待复测。已有成功导入数据，不为状态更新重新加载。
+[WP02-01 数据导入指令](../prompts/ANTIGRAVITY-PROMPTS.md#wp02-01-数据导入指令)已更新登录和交接流程；修订版完整客户体验待复测。已有成功导入数据，不为状态更新重新加载。
 
 数据和口径：[README](../03-demo-data/README.md)、[数据字典](../03-demo-data/data_dictionary.md)。

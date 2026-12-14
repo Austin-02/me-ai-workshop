@@ -1,6 +1,6 @@
 # ME Shopify 远程 MCP
 
-对应 WP02，后续供 WP04/05 结合 BigQuery 历史数据及 Shopify 当前数据。
+对应可选 WP03，仅在需要 Shopify 数据时接入。可跳过本模块，直接用 BQ 完成 WP04/05；选择 Shopify-only 时不要求导入 BQ。
 
 ## 已验证的连接
 
@@ -18,11 +18,11 @@
 | Anti | 2026-12-03 用户确认通过该地址及访问密钥连接成功；具体配置/重载过程、各项查询结果及耗时未逐项提供 |
 | GE | 云端接入及联合分析未验证 |
 
-完整指令：[install-prompt.md](install-prompt.md)。统一学员入口：[WP02](../prompts/ANTIGRAVITY-PROMPTS.md#wp02连接-me-shopify-远程-mcp-并查询商品)。
+完整指令：[install-prompt.md](install-prompt.md)。统一学员入口：[WP03（可选）](../prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-远程连接与首次查询)。
 
 ## 学员操作与密钥填写位置
 
-完整连接 Prompt 和唯一密钥字段位于 [统一手册 WP02-01](../prompts/ANTIGRAVITY-PROMPTS.md#wp02-01-远程连接与首次查询)。维护者仅填写该节“服务访问密钥”一行，其他模块引用此处，不再重复维护。当前提交只提供标记，未写入有效密钥。
+完整连接 Prompt 和唯一密钥字段位于 [统一手册 WP03-01](../prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-远程连接与首次查询)。维护者仅填写该节“服务访问密钥”一行，其他模块引用此处，不再重复维护。当前提交只提供标记，未写入有效密钥。
 
 填写后，客户复制本节完整指令到 Anti，由 Anti 自动配置连接并查询；无需创建 Shopify App、安装本地服务、填空或编辑 JSON。平台权限确认或刷新仍可能需要操作。未填写前仍为模板，不能宣称客户首次接入所需信息完整。
 

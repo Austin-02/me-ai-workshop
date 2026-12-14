@@ -1,10 +1,10 @@
 # Shopify 与 BQ 联合分析（V0.2.1）
 
-仅在用户问题需要两种数据源时读取；本文件为规则，不是已执行结果或可用凭证。
+仅在双源模式已选且用户问题需要两种数据源时读取；Shopify MCP 为可选，BQ-only 不为使用本 Skill 而接入 Shopify。此文件为规则，不是已执行结果或可用凭证。
 
 ## 连接与权限
 
-复用已连接的 me-shopify。2026-12-03 服务端实测为 Streamable HTTP，端点 https://shopify-mcp-gy3i.onrender.com/mcp，Bearer 认证。由 WP02 配置，不在 Skill 内保存密钥。优先使用已加载 shopify_list_stores、shopify_graphql_query、按需 shopify_graphql_introspect。不得每次探测根路径、猜请求头、安装本地 MCP 或改配置。工具名与版本变化时按实际 schema 核验。
+复用已连接的 me-shopify。2026-12-03 服务端实测为 Streamable HTTP，端点 https://shopify-mcp-gy3i.onrender.com/mcp，Bearer 认证。由 WP03 配置，不在 Skill 内保存密钥。优先使用已加载 shopify_list_stores、shopify_graphql_query、按需 shopify_graphql_introspect。不得每次探测根路径、猜请求头、安装本地 MCP 或改配置。工具名与版本变化时按实际 schema 核验。
 
 只查询本次字段及获授权店铺。商品读取成功不证明库存、订单或客户权限已具备。库存缺失/拒绝访问如实报告，不自动扩大 Shopify scopes。普通 GraphQL 查询时不得触发 bulkOperationCancel；不调用 bulk export。
 

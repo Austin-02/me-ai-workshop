@@ -1,6 +1,6 @@
 # Antigravity 实战 Prompt 中心
 
-[打开完整 Prompt 手册 V0.8.1](ANTIGRAVITY-PROMPTS.md)
+[打开完整 Prompt 手册 V0.9](ANTIGRAVITY-PROMPTS.md)
 
 客户在 Anti 复制对应任务即可。使用同一工作空间，各任务可开新会话；环境在首次需要时确认一次，后续复用。Anti 自主实现与排错，不要求工程模板，不逐项确认技术方案。
 
@@ -8,10 +8,10 @@
 |---|---|
 | WP00（可提前执行） | 确认客户云项目、GE 门户和使用范围 |
 | WP01 | 安装 PPT Skill，确认方案后生成 PPT |
-| WP02 | 连接 Shopify MCP 并查询 |
-| WP03 | 导入 BQ 教学数据并校验 |
+| WP02 | 导入 BQ 教学数据并校验 |
+| WP03（可选） | 接入 Shopify MCP 并查询；跳过不影响 BQ 分析与 Agent 创建 |
 | WP04 | 安装分析 Skill，按问题选择 BQ/MCP |
-| WP05 | 自动创建 Agent、部署到 Runtime、发布 GE 并验证可用 |
+| WP05 | 选择 BQ、Shopify MCP 或双源创建 Agent，部署到 Runtime 并发布 GE；单源可用 |
 | WP07（下午场） | [安装 aidea-ai-consulting 到 Anti](../08-ai-consulting/install-prompt.md)，直接咨询并交付 HTML 方案 |
 
 客户侧仅保留必要登录、授权、数据保护和结果检查。详细指标规则留在 Skill；技术参考与扩展验收不是现场执行门槛。工程、依赖和兼容性由 Anti 解决，失败时按实际问题排查。

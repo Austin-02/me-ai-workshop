@@ -2,30 +2,32 @@
 name: me-ecommerce-analysis
 description: Analyze DTC ecommerce sales, customers, discounts and inventory from authorized BigQuery history, current Shopify MCP data, or both according to the user's question. Use for operating reports, trends, product rankings, repeat purchases, current prices and stock, and combined historical/current analysis in Chinese or English.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # ME 电商经营分析 Skill
 
-版本 0.2.2。按用户需求完成可复核的只读经营分析，默认用用户语言直接交付结论。规则更新不代表 Anti 或 GE 实测通过。
+版本 0.2.3。按用户需求完成可复核的只读经营分析，默认用用户语言直接交付结论。支持 BQ-only、Shopify-only 或按需双源；Shopify MCP 接入为可选。规则更新不代表 Anti 或 GE 实测通过。
 
 ## 1. 选择数据源
 
 | 用户问题 | 执行方式 |
 |---|---|
-| 历史销售、订单、复购、折扣、历史库存 | 查询 BQ |
-| 当前商品、变体、目录价格、当前库存 | 调用已连接的 Shopify MCP |
-| 历史表现结合当前状态 | 查询 BQ 和 Shopify，并验证关联 |
+| 历史销售、订单、复购、折扣、历史库存 | 选择 BQ 时查询；只有 Shopify 时仅在获授权接口确实支持相关字段和期间的范围内回答，否则说明历史数据未接入 |
+| 当前商品、变体、目录价格、当前库存 | 选择 Shopify 时调用已连接的 MCP；只有 BQ 快照时只能回答历史快照，不当作当前数据 |
+| 历史表现结合当前状态 | 仅选择双源且两边已授权时查询并验证关联；否则保留可回答的单源结果，标明缺失部分 |
 | 明确“仅使用 BQ”或“暂不调用 Shopify” | 只使用 BQ，不因 Shopify 未连接阻塞 |
 | 明确仅使用 Shopify | 不为此要求导入 BQ |
 
-只检查本次需要的数据源。不要每次自动安装或重连 MCP；服务配置由 WP02/部署流程负责。必要数据源不可用时说明缺失范围，能够独立回答的部分继续，联合部分标为未完成；不能用历史快照冒充当前数据。只有实质影响结论的歧义才询问。
+只检查本次需要的数据源。不要每次自动安装或重连 MCP；服务配置由 WP03/部署流程负责。必要数据源不可用时说明缺失范围，能够独立回答的部分继续，联合部分标为未完成；不能用历史快照冒充当前数据。只有实质影响结论的歧义才询问。
+
+优先沿用用户明确选择的模式，不因单次问题提到另一类信息就自动启用未授权来源。未指定模式时，优先使用已就绪 BQ；只有已授权 Shopify 可用时可用 Shopify。至少一个已授权且支持本题的数据源即可完成相应分析或部署。未启用源不作为安装、启动、查询或验收前置，不索取其凭据，不为凑齐双源自动安装或检查。
 
 ## 2. 复用上下文与人工登录
 
-Anti 中先读取 workshop-context/environment.md，再核对 bigquery-import-result.md 的成功目标与当前环境一致。部署到云端时使用已绑定的环境配置，不要求读取客户本地文件。BQ 交接需提供实际导入且校验通过的项目、数据集、区域、五张完整表名和连接方式。失败/未知状态不得当成功；缺失时请用户确认具体数据目标，不跨企业扫描，不猜默认项目，不自动导入。后续只核验本题所需目标、字段及范围；已确认且未变化的信息不重复扫描。
+Anti 中复用 workshop-context/environment.md 或当前已确认的来源。仅选择 BQ 时核对 bigquery-import-result.md 的成功目标与当前环境一致；BQ 教学分析需要实际导入且校验通过的项目、数据集、区域、五张完整表名和连接方式。仅选择 Shopify 时核对获授权店铺、可用工具与字段，不读取或要求 BQ 导入交接。部署到云端时使用已绑定的环境配置，不要求读取客户本地文件。失败/未知状态不得当成功；本题所需目标缺失时才确认，不跨企业扫描、不猜默认项目、不自动导入。已确认且未变化的信息不重复扫描。
 
-复用当前有效认证，不主动重复登录。若未登录、会话失效或出现 invalid_grant / invalid_rapt / Reauthentication required，立即发起浏览器登录，等待我手动选择账号、完成验证和授权；成功后验证连接并自动继续，不再询问是否继续。按实际工具区分 CLI 与 ADC；两者都需要时可用 gcloud auth login --update-adc --force。浏览器不能自动打开时给出登录链接。不收集密码、验证码、Token，不搜索其他凭证或终端历史；权限不足与认证失效分开报告，不通过反复登录解决权限问题。
+只对本题所选来源处理认证，复用当前有效认证，不主动重复登录。BQ 查询或云端部署所需 Google 认证失效、出现 invalid_grant / invalid_rapt / Reauthentication required 时，发起浏览器登录，等待我手动选择账号、完成验证和授权；成功后验证连接并继续。Shopify-only 本地分析不因 BQ 未登录触发 Google 登录；MCP 服务认证失败按其实际凭据处理。按实际工具区分 CLI 与 ADC；两者都需要时可用 gcloud auth login --update-adc --force。浏览器不能自动打开时给出登录链接。不收集密码、验证码、Token，不搜索其他凭证或终端历史；权限不足与认证失效分开报告，不通过反复登录解决权限问题。
 
 云端 Agent 使用已绑定数据集与获授权运行身份，无本地浏览器时报告身份配置阻塞，不对 GE 学员反复发起本机登录。
 
@@ -47,7 +49,7 @@ Anti 中先读取 workshop-context/environment.md，再核对 bigquery-import-re
 - 日期范围先确定为 start_date（含）与 end_date（不含），所有相关汇总/明细复用同一过滤结果，结果带期间。全历史和单月结果分开，不把全年数字填入月度表。商品订单数使用 COUNT(DISTINCT order_id)，不得用销量或明细行数代替；分变体订单数可能重叠，不相加当商品订单数。
 - 利用当前返回结果在本地核对：同商品、同期间且覆盖全部变体时，销量/净额明细之和必须等于商品汇总；部分匹配时分别标全量与已匹配小计。重复在变体行展示的商品合计只取一次。冲突时暂停受影响结论，定向复查，不要求客户人工算数。
 - discount_amount 为折扣，不是退款；教学表无退款字段时不输出退款金额，不把净销售额称作已核验实收现金。
-- 订单数按 orders 粒度；净销售额 SUM(orders.net_sales)；销量 SUM(order_items.quantity)；客单价净销售额/订单数；折扣率 SUM(discount_amount)/SUM(gross_sales)；金额按 USD NUMERIC。
+- BQ 教学口径：订单数按 orders 粒度；净销售额 SUM(orders.net_sales)；销量 SUM(order_items.quantity)；客单价净销售额/订单数；折扣率 SUM(discount_amount)/SUM(gross_sales)；金额按 USD NUMERIC。Shopify-only 按实际返回的字段、币种与口径，不套用教学表的默认值。
 - 商品贡献用 SUM(order_items.line_net)，不能一对多 join 后累加订单头金额；款式按 product_id、变体按教学 variant_id；SKU 为空或重复，不单独作为关联键。
 - 全期买家复购率与月回购订单占比区分；库存先按月/变体聚合，不能跨月累加月末库存；月末零库存不等于整月缺货。
 - BQ 为 2025-11 至 2026-10 模拟交易及库存、目录快照。“最近一个月”以数据最大日期确定最近完整月；当前 Shopify 查询使用实际查询时间，分别注明日期、币种及库存口径。
@@ -57,7 +59,7 @@ Anti 中先读取 workshop-context/environment.md，再核对 bigquery-import-re
 
 ## 5. 分析及输出
 
-覆盖经营概览、月趋势、商品贡献、客户/复购、折扣、历史库存及当前商品/价格/库存。默认简单问题直接回答；综合报告给结论汇总表、跨源匹配与差异、1–3 个有依据的洞察和优先动作。事实、假设与需补数据分开。
+按所选来源和实际字段覆盖本题可回答的内容。BQ 可做经营概览、月趋势、商品贡献、客户/复购、折扣和历史库存；Shopify 可做获授权的当前商品/价格/库存查询，不凭商品权限推断可读订单或客户。默认简单问题直接回答；综合报告给结论汇总表、1–3 个有依据的洞察和优先动作。跨源匹配与差异仅在实际使用双源时提供；事实、假设与需补数据分开。
 
 正文只给直接结论、小表及必要限制；不打印原始 JSON、schema 或调试日志。已有来源、期间、SQL/Job ID、MCP 工具与时间及必要匹配信息写入本地交接或简短来源说明，不为长篇附录重复查数。新问题变化条件或需要实时值时重新查询。
 
@@ -67,4 +69,4 @@ PPT 交付由 aidea-ppt-me 完成，先给其已核验数据及来源；遵循�
 
 ## 6. GE Agent 复用
 
-封装本 Skill 及完整 references，显式绑定授权 BQ 数据集和云端可访问的 Shopify 服务/工具。秘密配置与指令分离，运行时不依赖 Anti 本机目录、用户 ADC、refresh_token 或 GitHub 在线读取。WP05 可由 Anti 自动创建工程、配置 MCP 客户端及依赖并修复兼容性，不依赖维护者模板或工程交接；客户侧仅做部署 Prompt 的最小通路检查，不为缺少模板阻塞。扩展完整路由/协议/隔离回归按研发需要另行执行。当前问题的回答按实际已用来源记录，Anti 成功不代表 GE 成功。若仅批准 BQ 部署，只验证 BQ，不标记双数据源通过。
+封装本 Skill 及完整 references，沿用已确认的 BQ-only、Shopify-only 或双源模式：BQ-only 仅绑定授权数据集与查询身份；Shopify-only 仅绑定云端可访问的已授权 MCP 服务/工具；只有双源模式才同时绑定。未选择的来源及凭据在启动时不加载、不校验，也不阻塞部署或会话。秘密配置与指令分离，运行时不依赖 Anti 本机目录、用户 ADC、refresh_token 或 GitHub 在线读取。WP05 由 Anti 自动创建/复用工程、配置所需客户端及依赖并修复兼容性，不依赖维护者模板。客户侧只做所选模式的最小通路检查；不为补齐来源而追加查询。只验证实际启用源，其他记为未启用；Anti 成功不代表 GE 成功，单源通过不标记双源通过。

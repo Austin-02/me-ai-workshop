@@ -1,6 +1,8 @@
-# WP02-01 ME Shopify 远程 MCP 连接 Prompt
+# WP03-01 ME Shopify 远程 MCP 连接 Prompt（可选）
 
-**完整 Prompt 和唯一密钥填写位置已统一到 [实战手册 WP02-01](../prompts/ANTIGRAVITY-PROMPTS.md#wp02-01-远程连接与首次查询)。**
+仅需要 Shopify 数据时执行；跳过不影响 BQ 分析与 Agent 创建。
+
+**完整 Prompt 和唯一密钥填写位置已统一到 [实战手册 WP03-01](../prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-远程连接与首次查询)。**
 
 维护者只需在该节的“服务访问密钥”一行填入实际值，再提交自己的修改。本文件不重复保存密钥或另一份连接 Prompt，避免需要替换多处。
 

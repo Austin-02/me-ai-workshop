@@ -1,14 +1,20 @@
 # WP05-01 创建并发布企业经营分析 Agent
 
-请将 me-ecommerce-analysis v0.2.2 及完整 references 封装为「ME 电商经营分析助手」，自动部署到 Agent Runtime 并发布到 Gemini Enterprise：
+请将 me-ecommerce-analysis v0.2.3 及完整 references 封装为「ME 电商经营分析助手」，自动部署到 Agent Runtime 并发布到 Gemini Enterprise：
 https://github.com/Austin-02/me-ai-workshop/tree/main/05-data-analysis/me-ecommerce-analysis
 
-读取 workshop-context/environment.md 及导入/分析交接，复用客户已确认的项目、数据、GE 门户和使用范围；缺少目标时一次确认。需要登录时打开浏览器由我手动完成，成功后继续。
+读取 workshop-context/environment.md 及已有分析交接，复用客户已确认的项目、GE 门户、使用范围和数据源模式（BQ、Shopify MCP 或双源）。仅在选择 BQ 时读取并核对导入交接；Shopify-only 不要求 BQ 导入文件。未指定模式时优先用已就绪的 BQ，只有已授权 Shopify 可用时可用 Shopify；目标仍不明时再一次确认。需要登录时打开浏览器由我手动完成，成功后继续。
 
 本指令授权你创建或复用工程、编写代码、安装依赖、处理兼容性、部署及注册。工程方式由你选择，无需我提供模板、锁文件或工程交接，也不用逐项确认技术方案。正常代码、依赖和部署问题查日志后自动修复；仅缺少权限、许可证、凭证或涉及超出授权/覆盖他人资源时请求必要操作。
 
-配置云端只读 BQ 与 Shopify MCP 实际工具和受控凭证：历史查 BQ，当前查 Shopify，联合需求查两边；明确仅 BQ 时不调用 Shopify，仅 Shopify 时不访问 BQ。按 Skill 保持指标口径和关联正确，不把本地连接当作云端已连接。
+按所选模式只配置必要的云端只读工具与受控凭证，至少一个已授权数据源即可创建 Agent：
 
-部署后先确认 Runtime 能回复一句简单对话，再从客户日常 GE 门户问一个指定商品和期间的联合问题，确认用户可见、可对话且 BQ/MCP 可用。无法操作网页时给出直达链接，让我完成这一步。失败自动定位修复并重测相关步骤，不重复跑整套测试。
+- BQ-only：绑定授权 BQ 数据集及查询身份；不要求 Shopify MCP、店铺或其密钥，也不探测 Shopify。
+- Shopify-only：绑定授权店铺、MCP 工具及其认证；不要求 BQ 数据集、导入记录或 BQ 权限。仅回答实际工具与权限支持的问题。
+- 双源：仅在我选择且两边均获授权时接入两边，问题确需关联时才查询并核验映射。
 
-保存实际资源、版本、入口和本次检查结果到 workshop-context/agent-deployment-result.md，复用已有调用信息。最终只交付 GE 链接、实际通过内容及剩余事项；未执行的测试不写通过。
+未选择的数据源不作为启动、部署或验收前置，也不自动补装。历史分析走 BQ；当前商品/价格/库存按获授权 Shopify 字段；缺少本题必需字段时说明限制，不伪造另一来源。按 Skill 保持口径正确，不把本地连接当作云端已连接。
+
+部署后先确认 Runtime 能回复一句简单对话，再从客户日常 GE 门户问一个所选模式支持的只读问题：BQ-only 用指定期间的经营问题，Shopify-only 用当前商品/价格问题；仅选择双源时才用指定商品和期间的联合问题。确认用户可见、可对话且本次选用的数据源调用成功。未启用源记为未启用，不当作失败，也不为验收强制补接。无法操作网页时给出直达链接，让我完成这一步。失败仅修复并重测相关步骤，不重复跑整套测试。
+
+保存实际资源、版本、入口、数据源模式、已启用与未启用的来源和本次检查结果到 workshop-context/agent-deployment-result.md，复用已有调用信息。最终只交付 GE 链接、实际通过内容及剩余事项；未执行的测试不写通过。
