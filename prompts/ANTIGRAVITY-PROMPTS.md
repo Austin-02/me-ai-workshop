@@ -1,8 +1,8 @@
 # Antigravity 实战完整 Prompt 手册
 
-版本 V0.8 · 2026-12-14 · 新增 WP07：直接在 Anti 安装场景咨询 Skill，最终生成 HTML。下午场使用 WP07；WP06 GE 路径保留为历史可选材料。原版咨询流程据用户反馈已测试，HTML 改造版的 Anti 端到端待实测。
+版本 V0.8.1 · 2026-12-14 · 下午场在 Anti 安装 WP07 咨询 Skill，最终生成 HTML；旧 GE 场景安装提示词已移出本手册。原版咨询流程据用户反馈已测试，HTML 改造版的 Anti 端到端待实测。
 
-同一客户使用同一工作空间，各任务可新建会话。按任务选用 WP01–WP05；下午场直接使用 WP07。WP06 为历史 GE 可选路径。WP00 可在首次云端任务中完成；WP07 本地咨询与 HTML 输出不要求云环境。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
+同一客户使用同一工作空间，各任务可新建会话。按任务选用 WP01–WP05；下午场直接使用 WP07。WP00 可在首次云端任务中完成；WP07 本地咨询与 HTML 输出不要求云环境。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
 
 ## WP00｜客户环境与一次性授权
 
@@ -110,25 +110,6 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/05-data-analysis/me-ecomme
 请调用 aidea-ppt-me，将我提供的 GE 已核验分析结果制作成5–8页可编辑 PPTX（ME2026 / report），面向企业管理层。
 
 按结果组织经营概况、关键发现与行动建议，注明数据来源、模拟数据属性、期间、币种和必要口径，不额外查数或编造指标。先给逐页方案，确认一次后生成并 QA；缺少分析内容时提示我提供。
-
-## WP06｜安装 AI化营销场景识别互动版到 GE（组织可见）
-
-历史可选路径。当前下午场使用下方 WP07，在 Anti 中咨询并交付 HTML，无需执行本节部署。
-
-### WP06-01 安装互动版并注册为组织可见
-
-请把「AI化营销场景识别 · 互动版」部署到我自己的 GCP 项目，注册到我的 Gemini Enterprise，并设为组织内可见：
-https://github.com/Austin-02/me-ai-workshop/tree/main/07-enterprise-agent/aidea-scenario-interactive
-
-先读当前工作空间 workshop-context/environment.md。没有记录时，一次确认本次部署 GCP 项目、区域、日常 GE 门户/Engine 和使用范围，自动识别技术 ID 并保存；之后直接复用。需要登录时打开浏览器由我手动完成，成功后继续。
-
-本指令授权你按该目录的 deploy 说明，在我确认的客户项目里部署两个私有 Cloud Run：aidea-scenario-agent 和 aidea-ppt-renderer。给这个客户 GE 运行时的 Discovery Engine 服务账号授予调用 Agent 服务所需的 run.invoker。用本次部署得到的客户 Cloud Run URL 生成 Agent Card，在我的 GE 应用注册自定义 A2A 智能体，并把 sharingConfig.scope 设为 ALL_USERS。Agent Card 使用这次部署的地址；教学环境 data-test-me 上的 Cloud Run（含 revision aidea-scenario-agent-00019-qdx）只作版本对照，不要写成我的后端。
-
-不要设置 MODEL，也不要写成某一个固定的 Gemini 型号。没有设置 MODEL 时，服务只使用这个客户项目自己列出来的 Gemini；某个已列出的型号返回找不到或没有权限时，会再试本项目列表里的下一个。这个项目列不出型号，或列表里没有可用的 Gemini 时，服务会停下并说明需要在本项目开通 Vertex Gemini。只有我明确指定了型号时，才把 MODEL 设成那个值，服务会沿用它。不要把 Cloud Run 换到别的 GCP 项目，也不要跨项目改 IAM 或借用别的项目的 Vertex。不要为了确认型号去调用模型。
-
-部署和注册完成后即停止。不要运行 pytest 或 agent/tests 里的单元测试，不要做对话冒烟，不要检查自由文本能否进入 Top 3 或说明为什么，不要检查卡片或 PPT，也不要反复验证。
-
-把实际项目、区域、服务 URL、Agent Card 所用 URL、GE 应用、Agent ID 和分享范围写到 workshop-context/scenario-agent-deployment-result.md。最终只交付 GE 打开链接、已配置内容和剩余事项。没有做过的检查不要写成通过。
 
 ## WP07｜Anti AI 场景咨询与 HTML 方案
 

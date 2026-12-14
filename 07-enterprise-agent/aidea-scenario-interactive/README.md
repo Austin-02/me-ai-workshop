@@ -1,8 +1,8 @@
 # AI化营销场景识别 · 互动版
 
-对应 [WP06](../../prompts/ANTIGRAVITY-PROMPTS.md)。客户复制一条指令后，由 Antigravity 把这套互动智能体部署到**客户自己的 GCP 项目**，注册到**客户自己的 Gemini Enterprise**，并设为组织内可见（`sharingConfig.scope=ALL_USERS`）。
+本模块已退出当前 workshop，对应 [已归档 WP06](../../prompts/archive/WP06-GE-SCENARIO-INSTALL.md)。以下保留历史实现说明。客户复制一条指令后，由 Antigravity 把这套互动智能体部署到**客户自己的 GCP 项目**，注册到**客户自己的 Gemini Enterprise**，并设为组织内可见（`sharingConfig.scope=ALL_USERS`）。
 
-现场指令：[WP06-01](../install-prompt.md)。部署步骤：[deploy/README.md](deploy/README.md)。
+历史指令：[WP06-01](../../prompts/archive/WP06-GE-SCENARIO-INSTALL.md)。部署步骤：[deploy/README.md](deploy/README.md)。
 
 ## 版本
 
