@@ -3,15 +3,15 @@
 ## WP07-01 安装 HTML 方案技能到 Anti
 
 请在当前 Antigravity 工作空间安装或更新 aidea-ai-consulting v0.1.0：
-https://github.com/Austin-02/me-ai-workshop/tree/aidea-ai-consulting-v0.1.0/08-ai-consulting/aidea-ai-consulting
+https://github.com/Austin-02/me-ai-workshop/tree/b68657cd083b29e3b760acffb1d4a81358d3209b/08-ai-consulting/aidea-ai-consulting
 
-使用固定 tag aidea-ai-consulting-v0.1.0，只获取该目录的完整 Skill 文件，包括 SKILL.md、references、scripts、assets、agents、SOURCE.md 和 LICENSE；不要安装仓库中的其他模块。仓库需要 GitHub 登录时复用已有认证，必要时让我手动登录，不索要或回显令牌。
+使用固定 commit b68657cd083b29e3b760acffb1d4a81358d3209b，只获取该目录的完整 Skill 文件，包括 SKILL.md、references、scripts、assets、agents、SOURCE.md 和 LICENSE；不要安装仓库中的其他模块。仓库需要 GitHub 登录时复用已有认证，必要时让我手动登录，不索要或回显令牌。
 
 自动定位当前 Anti 实际加载的 Skill 目录，优先安装到当前工作空间的 .agents/skills/aidea-ai-consulting。保留已有自定义内容与备份，相同版本已完整安装则复用。与原 aidea-demo-gcp 并存，不覆盖或卸载原技能。
 
 本技能在 Anti 会话里沿用原来的需求调研与方案确认流程，最终生成独立 HTML。只为 scripts/render-report.py 确保可用的 Python 3（仅标准库），读取 SKILL.md 并检查渲染器 --help 可执行即可；不要运行保留的旧应用生成、npm 安装、云预检或部署脚本，不配置 GE、GCP、BigQuery、MCP 或额外模型凭据，也不开始业务咨询或生成客户方案。
 
-完成后只报告实际安装路径、来源 tag、当前窗口是否已加载，以及必要的重新加载操作。仅文件已复制时不要说当前窗口已加载成功。
+完成后只报告实际安装路径、来源 commit、当前窗口是否已加载，以及必要的重新加载操作。仅文件已复制时不要说当前窗口已加载成功。
 
 ## WP07-02 开始咨询并交付 HTML
 

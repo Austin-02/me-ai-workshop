@@ -16,6 +16,6 @@
 
 ## 来源与版本
 
-v0.1.0；分发固定 tag：`aidea-ai-consulting-v0.1.0`。完整复制自 `stephenzzf/skill_aidea-demo-gcp` 的 `adabe2dc5e54b4f2e380f1e20e989235e50f20e6`，保留 MIT 许可及原应用资源；改动见 [SOURCE.md](aidea-ai-consulting/SOURCE.md)。默认路径只使用咨询参考与 HTML 渲染器，不运行保留的应用构建或部署脚本。
+v0.1.0；分发固定 commit：`b68657cd083b29e3b760acffb1d4a81358d3209b`。完整复制自 `stephenzzf/skill_aidea-demo-gcp` 的 `adabe2dc5e54b4f2e380f1e20e989235e50f20e6`，保留 MIT 许可及原应用资源；改动见 [SOURCE.md](aidea-ai-consulting/SOURCE.md)。默认路径只使用咨询参考与 HTML 渲染器，不运行保留的应用构建或部署脚本。
 
 用户反馈原版咨询流程测试无问题。本改造版的本地检查见 [验证记录](VALIDATION.md)，可查看[合成示例 HTML](examples/ai-implementation-plan.html)及[示例方案数据](examples/plan.json)；源码与渲染检查不等于 Anti 端到端通过。仓库可见性及 workshop 分发仍遵守仓库现有发布约定。
