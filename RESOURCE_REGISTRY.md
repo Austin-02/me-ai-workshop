@@ -25,4 +25,4 @@
 
 | 模块 | 来源 URL / 版本 | 许可 | 历史安装方式 | 负责人 | 历史状态 |
 |---|---|---|---|---|---|
-| GE 互动场景 Agent | [aidea-scenario-interactive](07-enterprise-agent/aidea-scenario-interactive/README.md) · 源快照 2026-12-08 · 行为对照教学 revision `aidea-scenario-agent-00019-qdx`（版本参照；客户各自部署 Cloud Run） | 内部教学；PPT 素材授权待确认（见 [VENDOR_NOTICE](07-enterprise-agent/aidea-scenario-interactive/ppt_service/VENDOR_NOTICE.md)） | [历史 WP06-01](prompts/archive/WP06-GE-SCENARIO-INSTALL.md) · 客户自有项目部署 Cloud Run 后注册 GE，`sharingConfig.scope=ALL_USERS` | 待分配 | 客户端到端未验证；教学环境仅作版本参照 |
+| GE 互动场景 Agent | [aidea-scenario-interactive](07-enterprise-agent/aidea-scenario-interactive/README.md) · 源快照 2026-12-08 · 行为对照教学 revision `aidea-scenario-agent-00019-qdx`（版本参照；客户各自部署 Cloud Run） | 内部教学；PPT 素材授权待确认（见 [VENDOR_NOTICE](07-enterprise-agent/aidea-scenario-interactive/ppt_service/VENDOR_NOTICE.md)） | [历史 WP06v1-01](prompts/archive/wp06v1.md) · 客户自有项目部署 Cloud Run 后注册 GE，`sharingConfig.scope=ALL_USERS` | 待分配 | 客户端到端未验证；教学环境仅作版本参照 |

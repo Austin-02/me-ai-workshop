@@ -32,4 +32,4 @@
 
 ## 历史资料
 
-[旧版 WP06：AI 场景 Agent 安装到 GE](archive/WP06-GE-SCENARIO-INSTALL.md) 已归档，其编号仅供历史查阅；当前 WP06 为上方 Anti 咨询与 HTML 方案。
+[WP06v1：AI 场景 Agent 安装到 GE](archive/wp06v1.md) 已归档，其编号仅供历史查阅；当前 WP06 为上方 Anti 咨询与 HTML 方案。
