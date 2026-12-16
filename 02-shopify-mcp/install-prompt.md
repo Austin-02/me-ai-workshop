@@ -1,5 +1,5 @@
-# WP03-01 连接与查询（可选）
+# WP03-01 商品查询（可选）
 
-> 从 https://github.com/Austin-02/me-ai-workshop/tree/main/02-shopify-mcp/anti-install 安装 me-shopify，按该目录说明执行 WP03-01 商品查询。
+> 从 https://github.com/Austin-02/me-ai-workshop/tree/main/02-shopify-mcp/anti-install 安装 me-shopify，直接查询 5 件商品的价格和币种，展开第一件的全部变体与选项。
 
-讲师在系统弹窗解锁。详细步骤见 [安装与移除说明](anti-install/README.md)。不要在对话里输入或保存解锁码。
+[安装与查询说明](anti-install/README.md)

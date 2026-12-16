@@ -53,11 +53,11 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/03-demo-data
 
 ### WP03-01 远程连接与首次查询
 
-从 https://github.com/Austin-02/me-ai-workshop/tree/main/02-shopify-mcp/anti-install 安装 me-shopify，按该目录说明执行 WP03-01 商品查询。
+从 https://github.com/Austin-02/me-ai-workshop/tree/main/02-shopify-mcp/anti-install 安装 me-shopify，直接查询 5 件商品的价格和币种，展开第一件的全部变体与选项。
 
 ### WP03-02 后续查询体验
 
-请使用已连接的 me-shopify MCP 回答我的商品问题，按需查询当前价格、选项与库存，注明实际查询时间。仅查询；必要权限或字段缺失如实说明。
+请用 me-shopify 查询商品价格、选项与前台可售情况，注明实际查询时间。仅查询公开商品，不将可售情况当作精确库存。
 
 ## WP04｜安装并使用电商经营分析 Skill
 

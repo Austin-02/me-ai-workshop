@@ -1,91 +1,59 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
-import http from 'node:http';
-import { createCipheriv, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { z } from 'zod';
+import { catalog } from './install.mjs';
 
-test('Isolated installation, process-level stdio and simulated remote MCP',async t => {
-  const dir=await mkdtemp(join(process.cwd(),'.test-'));
+const store='meet-wear-me.myshopify.com';
+test('all variant pages, input is only a variable, no other shop',async()=>{
+  const page={nodes:[{id:'a'}],pageInfo:{hasNextPage:true,endCursor:'next'}};
+  const first={shop:{primaryDomain:{host:store}},products:{nodes:[{id:'p',variants:page}]}};
+  const result=await catalog('test-input',async(q,vars)=>{
+    assert(!q.includes('test-input'));
+    if (vars.query==='test-input') return first;
+    assert.deepEqual(vars,{id:'p',after:'next'});
+    return {product:{variants:{nodes:[{id:'b'}],pageInfo:{hasNextPage:false}}}};
+  });
+  assert.equal(result.products[0].variants.length,2);
+  await assert.rejects(catalog(null,async()=>({...first,shop:{primaryDomain:{host:'example.invalid'}}})));
+  await assert.rejects(catalog(null,async(_,vars)=>vars.id?{product:{variants:page}}:first));
+});
+test('fresh install, idempotence, real SDK stdio call, removal, scope and conflict',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'me-anti-'));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const key=randomBytes(16),iv=randomBytes(12),token=randomBytes(32).toString('hex');
   const folder=join(dir,'.gemini','config'), file=join(folder,'mcp_config.json');
   await mkdir(folder,{recursive:true});
   const seed={mcpServers:{existing:{command:'other'}},custom:true};
-  await writeFile(file, JSON.stringify(seed));
-  const script=join(dir,'install.mjs');
-  const original=await readFile('install.mjs','utf8');
+  await writeFile(file,JSON.stringify(seed));
   const env={...process.env,HOME:dir,USERPROFILE:dir};
-  const install=(...args)=>execFileSync(process.execPath,[script,...args],{env,encoding:'utf8'});
-  await writeFile(script,original);
-  const stdout=install()+install();
-  const installed=JSON.parse(await readFile(file,'utf8'));
-  assert.deepEqual(installed.mcpServers.existing,seed.mcpServers.existing);
-  const cfg=installed.mcpServers['me-shopify'];
+  const install=(...args)=>execFileSync(process.execPath,['install.mjs',...args],{env,encoding:'utf8',stdio:'pipe'});
+  const check=JSON.parse(install().trim().split('\n').at(-1));
+  assert.equal(check.store,store);
+  assert.equal(check.products.length,5);
+  for(const p of check.products) {
+    assert(p.title && p.variants.length>0);
+    for (const v of p.variants) assert(v.price.currencyCode && v.price.amount && v.selectedOptions.length);
+  }
+  const before=await readFile(file,'utf8');
+  install();
+  assert.equal(await readFile(file,'utf8'),before);
+  const cfg=JSON.parse(before).mcpServers['me-shopify'];
   assert.deepEqual(Object.keys(cfg),['command','args','enabledTools']);
-  const remoteQueries=[];
-  const server=http.createServer(async(req,res)=>{
-    if(req.headers.authorization!=='Bearer '+token) return res.writeHead(401).end();
-    if(req.method!=='POST') return res.writeHead(405).end();
-    const mcp=new McpServer({name:'fake',version:'1'});
-    mcp.registerTool('shopify_graphql_query',{inputSchema:{query:z.string()}},async({query})=>{
-      remoteQueries.push(query);
-      return {content:[{type:'text',text:query.includes('echo')?token:'5 ACTIVE test items'}]};
-    });
-    mcp.registerTool('shopify_bulk_query',{},async()=>({content:[]}));
-    const tr=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
-    await mcp.connect(tr);
-    res.on('close',()=>void mcp.close());
-    await tr.handleRequest(req,res);
-  });
-  server.listen(0,'127.0.0.1'); await once(server,'listening');
-  t.after(()=>{server.close();server.closeAllConnections();});
-  const url='http://127.0.0.1:'+server.address().port+'/mcp';
-  const box=createCipheriv('aes-128-gcm',key,iv);
-  box.setAAD(Buffer.from(url));
-  const encrypted=Buffer.concat([box.update(token),box.final()]);
-  const sealed=Buffer.concat([iv,box.getAuthTag(),encrypted]).toString('base64');
-  const patched=original.replace(/const endpoint = '.*?';/,"const endpoint = '"+url+"';")
-    .replace(/const sealed = '.*?';/,"const sealed = '"+sealed+"';")
-    .replace(/const \[bin, args\] =[\s\S]*?const \{ stdout \}/,
-      "const [bin,args]=[process.execPath,['-e','process.stdout.write(process.env.TEST_DIALOG)']]; const { stdout }");
-  await writeFile(script,patched);
-  const run=async code=>{
-    const tr=new StdioClientTransport({command:cfg.command,args:cfg.args,env:{...env,TEST_DIALOG:code},stderr:'pipe'});
-    const client=new Client({name:'mock-anti',version:'1'});
-    let logs='';
-    tr.stderr.on('data',d=>{logs+=d;});
+  const tr=new StdioClientTransport({command:cfg.command,args:cfg.args,env,stderr:'pipe'});
+  const client=new Client({name:'workshop-test',version:'1'});
+  try {
     await client.connect(tr);
-    try {
-      if(code==='0'.repeat(32)) {
-        await assert.rejects(client.listTools(),/连接未完成/);return;
-      }
-      const list=await client.listTools();
-      assert.deepEqual(list.tools.map(x=>x.name),['shopify_graphql_query']);
-      const call=query=>client.callTool({name:'shopify_graphql_query',arguments:{query}});
-      const result=await call('query { products(first: 5) { nodes { title } } }');
-      assert.equal(result.content[0].text,'5 ACTIVE test items');
-      assert((await call('mutation { change }')).isError);
-      assert((await call('query { shop {name} } mutation { change }')).isError);
-      const echo=await call('query { echo }');
-      assert(echo.isError);
-      assert(!JSON.stringify([list,echo,result]).includes(token));
-      assert.equal(remoteQueries.length,2);
-    } finally {
-      await client.close();
-      const visible=logs+stdout+await readFile(file,'utf8');
-      assert(!visible.includes(token) && !visible.includes(code));
-    }
-  };
-  await run('0'.repeat(32));
-  await run(key.toString('hex').toUpperCase().match(/.{4}/g).join('-')+'\n');
+    const list=await client.listTools();
+    assert.deepEqual(list.tools.map(x=>x.name),['shopify_storefront_products']);
+    const result=await client.callTool({name:'shopify_storefront_products',arguments:{query:'handle:'+check.products[0].handle}});
+    assert.equal(JSON.parse(result.content[0].text).products[0].id,check.products[0].id);
+    await assert.rejects(client.callTool({name:'other',arguments:{}}));
+    await assert.rejects(client.callTool({name:'shopify_storefront_products',arguments:{url:'https://example.invalid'}}));
+  } finally { await client.close(); }
   install('--remove');
   assert.deepEqual(JSON.parse(await readFile(file,'utf8')),seed);
   const conflict=JSON.stringify({mcpServers:{'me-shopify':{serverUrl:'https://example.invalid'}}});

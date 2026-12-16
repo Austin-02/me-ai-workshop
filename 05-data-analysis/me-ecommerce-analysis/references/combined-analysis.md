@@ -4,7 +4,7 @@
 
 ## 连接与权限
 
-复用已连接的 me-shopify。2026-12-03 服务端实测为 Streamable HTTP，端点 https://shopify-mcp-gy3i.onrender.com/mcp，Bearer 认证。由 WP03 配置，不在 Skill 内保存密钥。优先使用已加载 shopify_list_stores、shopify_graphql_query、按需 shopify_graphql_introspect。不得每次探测根路径、猜请求头、安装本地 MCP 或改配置。工具名与版本变化时按实际 schema 核验。
+复用已连接的 me-shopify。WP03 公开商品版调用 shopify_storefront_products，用 query 按商品名或 handle 搜索，使用工具返回的价格、币种、选项和可售情况。公开商品不等同于后台 ACTIVE 状态，availableForSale 不能换算成精确库存。若客户已另行授权其他版本，按实际工具和权限查询。不自动切换连接、索取密钥或修改配置。
 
 只查询本次字段及获授权店铺。商品读取成功不证明库存、订单或客户权限已具备。库存缺失/拒绝访问如实报告，不自动扩大 Shopify scopes。普通 GraphQL 查询时不得触发 bulkOperationCancel；不调用 bulk export。
 
