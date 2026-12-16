@@ -53,23 +53,16 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/03-demo-data
 
 ### WP03-01 远程连接与首次查询
 
-请在当前 Antigravity 中连接 ME Shopify 远程 MCP，完成只读商品查询。
+请直接用已授权的 me-shopify 只读查询 meet-wear-me.myshopify.com 的 5 件 ACTIVE 商品，列出名称、变体价格和币种，任选 1 件展示全部变体及选项。返回查询结果和连接状态，不索取或显示密钥。
 
-- 服务名：me-shopify
-- MCP 端点：https://shopify-mcp-gy3i.onrender.com/mcp
-- 协议：Streamable HTTP
-- 目标店铺：meet-wear-me.myshopify.com
-- 仅启用 shopify_list_stores、shopify_graphql_query、shopify_graphql_introspect。
+<details>
+<summary>首次使用且尚未配置连接时，展开复制此段</summary>
 
-Shopify App 凭证由服务端保管。不要在学员电脑上查找、索取或保存 Shopify App Key、Client Secret 或 Admin API 访问令牌。
+请自动配置 me-shopify。仅连接 `https://shopify-mcp-gy3i.onrender.com/mcp`（Streamable HTTP）。用本机脚本从环境变量 `ME_SHOPIFY_MCP_TOKEN` 读取独立的 MCP 临时令牌，设置 Authorization 请求头（Bearer 认证），合并到用户级配置并重载，保留其他服务。仅启用 shopify_list_stores、shopify_graphql_query、shopify_graphql_introspect。不使用 Shopify App 密钥，不索取或回显凭证。缺少授权或端点冲突时停止并说明原因。
 
-优先复用讲师已授权的 Workshop 同名连接，确认端点和工具范围一致后直接查询，不重复配置。发现同名服务指向其他地址时暂停并提示我，不向其他地址发送凭证。
+请直接用已授权的 me-shopify 只读查询 meet-wear-me.myshopify.com 的 5 件 ACTIVE 商品，列出名称、变体价格和币种，任选 1 件展示全部变体及选项。返回查询结果和连接状态，不索取或显示密钥。
 
-首次配置时，在本机生成并运行脚本，直接从进程环境变量 `ME_SHOPIFY_MCP_TOKEN` 读取独立的 Workshop MCP 临时只读令牌。该变量只用于 MCP 认证，不得填入 Shopify App 凭证。只在脚本内部拼接 Bearer 前缀，写入 headers.Authorization，按上述端点设置 serverUrl 和 enabledTools。先备份再合并到 Anti 实际加载的用户级 MCP 配置，保留其他服务，配置和备份仅限本人访问，放在工作空间和仓库之外。无需另建 Shopify App 或本地服务。
-
-不要在对话中索取或显示密钥，不打印环境变量、请求头或配置内容，不把凭证写进命令行、日志或交接文件。缺少凭证或认证失败时，只提示联系讲师开通 Workshop MCP 访问权限，授权后继续。不要用占位符代替凭证。
-
-必要时重新加载，需手动刷新时提醒我。通过 Anti 工具核对目标店铺，再查询 5 件 ACTIVE 商品的名称、变体价格与币种，并选 1 件读取全部变体及其选项。仅查询，不修改店铺或批量导出。自动处理其他连接问题，权限不足或配置冲突时说明原因。最后给出实际查询结果和连接状态。
+</details>
 
 ### WP03-02 后续查询体验
 
