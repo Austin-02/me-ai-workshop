@@ -1,5 +1,9 @@
-# WP03-01 商品查询（可选）
+# WP03-01 远程连接与首次库存查询
 
-> 从 https://github.com/Austin-02/me-ai-workshop/tree/main/02-shopify-mcp/anti-install 安装 me-shopify，直接查询 5 件商品的价格和币种，展开第一件的全部变体与选项。
+首次安装请复制讲师单独提供的完整 WP03-01 指令到 Anti。保留链接末尾的授权片段，不需要另外输入密钥。此公开页面不包含授权片段。
 
-[安装与查询说明](anti-install/README.md)
+已连接时可直接复制以下指令。
+
+> 用 me-shopify 查询 5 件 ACTIVE 商品，列出变体价格、币种及各变体的可售库存件数，展开第一件的全部变体与选项，注明查询时间。
+
+[安装和移除说明](anti-install/README.md)

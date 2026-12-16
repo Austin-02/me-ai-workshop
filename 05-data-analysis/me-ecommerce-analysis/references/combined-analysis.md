@@ -4,7 +4,7 @@
 
 ## 连接与权限
 
-复用已连接的 me-shopify。WP03 公开商品版调用 shopify_storefront_products，用 query 按商品名或 handle 搜索，使用工具返回的价格、币种、选项和可售情况。公开商品不等同于后台 ACTIVE 状态，availableForSale 不能换算成精确库存。若客户已另行授权其他版本，按实际工具和权限查询。不自动切换连接、索取密钥或修改配置。
+复用已连接的 me-shopify，通过 shopify_list_stores 核对目标店铺，用 shopify_graphql_query 只读查询，必要时调用 shopify_graphql_introspect。库存按变体读取 inventoryQuantity 和 inventoryItem.tracked，仅在有跟踪和数值时报告可售总件数。区分零库存、负库存、未跟踪和缺失。分仓库存须有相应权限与实际数据，不用可售状态替代数量。不自动切换连接、索取密钥或修改配置。
 
 只查询本次字段及获授权店铺。商品读取成功不证明库存、订单或客户权限已具备。库存缺失/拒绝访问如实报告，不自动扩大 Shopify scopes。普通 GraphQL 查询时不得触发 bulkOperationCancel；不调用 bulk export。
 

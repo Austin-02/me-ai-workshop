@@ -1,15 +1,15 @@
-# ME Shopify 商品 MCP
+# ME Shopify 远程 MCP
 
-选做 WP03 时，复制 [安装指令](install-prompt.md) 给桌面版 Antigravity 即可。安装和首次查询都不需要 Shopify 凭证或讲师解锁。跳过本模块不影响 BQ-only 分析。
+WP03-01 使用原 Render MCP 与授权店铺 meet-wear-me.myshopify.com。学员复制讲师提供的一句话即可安装并查询，无需单独输入解锁码。完整授权链接仅在课内分发，不能上传至公开仓库。
 
-## 查询范围
+- [安装说明](anti-install/README.md)
+- [学员操作](install-prompt.md)
+- [历史远程连接测试](../08-testing/2026-12-03-remote-shopify-mcp.md)
 
-本地 me-shopify 以 stdio 连接 Anti，只开放 `shopify_storefront_products`。通过 [Shopify Storefront API](https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api) 读取 meet-wear-me.myshopify.com 的实时公开商品、价格、币种、变体、选项与可售情况。没有后台 ACTIVE 状态、精确库存、订单或客户数据。
+本地桥接程序以 Streamable HTTP 连接原服务，只开放 shopify_list_stores、shopify_graphql_query、shopify_graphql_introspect。客户端按 GraphQL 语法限制为只读 query。实际访问范围由上游凭证决定。
 
-## 运行记录
+## 库存口径
 
-2026-12-16 在隔离用户目录中测试了安装、重复安装、卸载、同名配置保护和 MCP 客户端查询。目标店铺返回 5 件商品，每件 5 个变体，币种 USD。学员设备的安装权限、网络和 Anti 界面刷新需按实际环境判断。
+使用 [ProductVariant.inventoryQuantity](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant#field-ProductVariant.fields.inventoryQuantity) 返回变体可售总件数，同时核实 inventoryItem.tracked。不得用前台可售状态、未跟踪记录或 BQ 快照填补缺失值。
 
-[本地安装与移除说明](anti-install/README.md) · [实战手册 WP03](../prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-远程连接与首次查询)
-
-[旧版远程测试记录](../08-testing/2026-12-03-remote-shopify-mcp.md) 与远程配置示例仅说明旧方案，当前学员版不连接 Render，也不使用原密钥。更换安装版本不会撤销旧服务的授权。
+2026-12-16 实测，5 件 ACTIVE 商品的 25 个变体均已跟踪库存并返回数值。读取各地点的 [InventoryLevel](https://shopify.dev/docs/api/admin-graphql/latest/objects/InventoryLevel) 需要 read_inventory，本次权限不足。可售总量不能解释为某仓的库存或实物在手量。
