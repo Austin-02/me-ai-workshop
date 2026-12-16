@@ -1,6 +1,6 @@
 # Antigravity 实战完整 Prompt 手册
 
-版本 V0.9.1 · 2026-12-14 · 当前工作包顺排为 WP01–WP06：WP02 导入 BQ，WP03 Shopify MCP 为可选，WP06 为 Anti 咨询与 HTML 方案。分析 Agent 按所选 BQ、Shopify MCP 或双源配置；旧 GE 场景提示词已归档。原版咨询流程据用户反馈已测试，HTML 改造版的 Anti 端到端待实测。
+版本 V0.9.2 · 2026-12-16 · 当前工作包顺排为 WP01–WP06：WP02 导入 BQ，WP03 Shopify MCP 为可选，WP06 为 Anti 咨询与 HTML 方案。分析 Agent 按所选 BQ、Shopify MCP 或双源配置；旧 GE 场景提示词已归档。原版咨询流程据用户反馈已测试，HTML 改造版的 Anti 端到端待实测。
 
 同一客户使用同一工作空间，各任务可新建会话。按 WP01 → WP02 → WP04 → WP05 跟练；需要 Shopify 数据时在 WP04 前选做 WP03，下午场直接使用 WP06。WP00 可在首次云端任务中完成；WP06 本地咨询与 HTML 输出不要求云环境。复制对应指令即可。Anti 自动完成实现和排错，必要登录由客户手动完成；环境确认后复用，不重复审批执行计划。详细分析规则由 Skill 承担，不把历史报错逐项变成客户前置条件。
 
@@ -53,21 +53,21 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/03-demo-data
 
 ### WP03-01 远程连接与首次查询
 
-请自动为当前 Antigravity 配置 ME Shopify 远程 MCP，并完成只读商品查询。
+请在当前 Antigravity 中连接 ME Shopify 远程 MCP，完成只读商品查询。
 
-连接信息：
 - 服务名：me-shopify
 - MCP 端点：https://shopify-mcp-gy3i.onrender.com/mcp
 - 协议：Streamable HTTP
-- 服务访问密钥：NdfTQh_PSY02r4uRFBYuNa4bAqFKc5rvHF4f9FS2Mgw
-- 认证方式：将上一行密钥加上 Bearer 前缀，作为 Authorization 请求头
 - 目标店铺：meet-wear-me.myshopify.com
+- 仅启用 shopify_list_stores、shopify_graphql_query、shopify_graphql_introspect。
 
-备份后合并到 Anti 实际加载的 MCP 配置，保留其他服务器。使用 serverUrl 与 Authorization: Bearer 请求头，enabledTools 限定为 shopify_list_stores、shopify_graphql_query、shopify_graphql_introspect；复用可用连接，无需另建 Shopify App 或本地服务。
+优先复用已授权的同名连接，确认端点和工具范围一致后直接查询，不重复配置。发现同名服务指向其他地址时暂停并提示我，不向其他地址发送凭证。
 
-重新加载后，通过 Anti 工具核对店铺，查询5件 ACTIVE 商品的名称、变体价格与币种，并选1件读取全部变体及其选项。仅查询，不修改店铺或批量导出。不要回显密钥或提交本机配置；密钥仍是占位内容时提示补齐。
+首次配置时，在本机生成并运行脚本，直接从进程环境变量 `ME_SHOPIFY_MCP_TOKEN` 读取讲师预置的本场凭证。只在脚本内部拼接 Bearer 前缀，写入 headers.Authorization，按上述端点设置 serverUrl 和 enabledTools。先备份再合并到 Anti 实际加载的用户级 MCP 配置，保留其他服务，配置和备份仅限本人访问，放在工作空间和仓库之外。无需另建 Shopify App 或本地服务。
 
-配置和连接问题自动处理，只有需要点击刷新、缺少凭证/权限或配置冲突时提示我。最后给出实际查询结果和连接状态。
+不要在对话中索取或显示密钥，不打印环境变量、请求头或配置内容，不把凭证写进命令行、日志或交接文件。缺少凭证或认证失败时，只提示联系讲师在本机完成授权，授权后继续。不要用占位符代替凭证。
+
+必要时重新加载，需手动刷新时提醒我。通过 Anti 工具核对目标店铺，再查询 5 件 ACTIVE 商品的名称、变体价格与币种，并选 1 件读取全部变体及其选项。仅查询，不修改店铺或批量导出。自动处理其他连接问题，权限不足或配置冲突时说明原因。最后给出实际查询结果和连接状态。
 
 ### WP03-02 后续查询体验
 
