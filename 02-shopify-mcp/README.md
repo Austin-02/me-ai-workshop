@@ -22,10 +22,12 @@
 
 ## 课前授权与学员操作
 
-学员直接复制 [WP03-01](../prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-远程连接与首次查询)，无需填入密钥或编辑 JSON。已授权且端点与工具范围一致的连接可直接复用。
+**讲师课前检查**：确认 MCP 服务用 Shopify App 凭证在服务端访问店铺，并用独立的令牌验证学员身份。如果当前 MCP 直接用 Shopify App 密钥校验 Bearer 请求，先在服务端分离两种凭证。仅修改 Prompt 不能完成这一步。禁止将 Shopify App 凭证填入学员的 `ME_SHOPIFY_MCP_TOKEN`、MCP 配置或备份。
 
-1. 讲师确认凭证有效且未泄露。如有泄露，立即撤销旧凭证并更新相关连接。不要把新凭证写进手册、示例、聊天或 Git。
-2. 在受控教学机上，课前配置好 `me-shopify`，或让启动 Anti 的进程获得 `ME_SHOPIFY_MCP_TOKEN`（只放本场令牌，不含 Bearer 前缀）。新开终端设置变量不会更新已运行的 Anti。首次配置由本机脚本读取变量并生成认证头，不依赖 Anti 在 JSON 中展开变量。
+完成授权后，学员直接复制 [WP03-01](../prompts/ANTIGRAVITY-PROMPTS.md#wp03-01-远程连接与首次查询)，无需填入密钥或编辑 JSON。已授权且端点与工具范围一致的连接可直接复用。
+
+1. 讲师确认凭证有效且未泄露。若 Shopify App 的 Client Secret 泄露，立即按 [Shopify 官方轮换流程](https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials) 更新服务端并撤销旧密钥。同步停用接受旧值的 MCP 授权，清理使用旧值的客户端配置与备份。不要把新凭证写进手册、示例、聊天或 Git。
+2. 在受控教学机上，课前配置好 `me-shopify`，或让启动 Anti 的进程获得 `ME_SHOPIFY_MCP_TOKEN`（只放独立的 Workshop MCP 临时只读令牌，不含 Bearer 前缀）。新开终端设置变量不会更新已运行的 Anti。首次配置由本机脚本读取变量并生成认证头，不依赖 Anti 在 JSON 中展开变量。
 3. 用 Anti 确认能列出目标店铺并读取商品。若需要刷新或授权，由讲师协助完成。课后撤销本场凭证，清理临时环境变量、配置中的本场条目和相关备份，保留其他服务。
 
 **客户自带电脑**的使用者能读取自己的环境变量及本机配置。不要下发长期共享密钥。仅在服务端可签发独立、限时、只读凭证时向客户设备分发这类凭证。没有此能力时，使用讲师受控环境演示，或跳过 WP03。Shopify 上游凭证始终留在服务端。

@@ -3,7 +3,7 @@
     "me-shopify": {
       "serverUrl": "https://shopify-mcp-gy3i.onrender.com/mcp",
       "headers": {
-        "Authorization": "Bearer <服务访问密钥>"
+        "Authorization": "Bearer <WORKSHOP_MCP_TOKEN>"
       },
       "enabledTools": [
         "shopify_list_stores",
