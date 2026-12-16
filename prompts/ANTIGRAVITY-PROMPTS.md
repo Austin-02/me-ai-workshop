@@ -53,7 +53,9 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/03-demo-data
 
 ### WP03-01 远程连接与首次查询
 
-首次安装请复制讲师单独提供的 WP03-01 专属指令，保留完整链接。安装后自动查询 5 件 ACTIVE 商品的价格、币种、变体和可售库存件数。[查看安装说明](../02-shopify-mcp/anti-install/README.md)
+```text
+请按 https://github.com/Austin-02/me-ai-workshop/tree/43d2c194914481e288404f511a0f2a25ed6ab0ab/02-shopify-mcp/anti-install#wp03-zFawzHLxONnsvINMW4sYeg 的 README 安装 me-shopify（保留 # 后的授权片段，用标准输入自动传入），查询 5 件 ACTIVE 商品的变体价格、币种和可售库存件数，展开第一件全部选项。
+```
 
 ### WP03-02 后续查询体验
 
