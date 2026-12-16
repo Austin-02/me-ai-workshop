@@ -53,16 +53,7 @@ https://github.com/Austin-02/me-ai-workshop/tree/main/03-demo-data
 
 ### WP03-01 远程连接与首次查询
 
-请直接用已授权的 me-shopify 只读查询 meet-wear-me.myshopify.com 的 5 件 ACTIVE 商品，列出名称、变体价格和币种，任选 1 件展示全部变体及选项。返回查询结果和连接状态，不索取或显示密钥。
-
-<details>
-<summary>首次使用且尚未配置连接时，展开复制此段</summary>
-
-请自动配置 me-shopify。仅连接 `https://shopify-mcp-gy3i.onrender.com/mcp`（Streamable HTTP）。用本机脚本从环境变量 `ME_SHOPIFY_MCP_TOKEN` 读取独立的 MCP 临时令牌，设置 Authorization 请求头（Bearer 认证），合并到用户级配置并重载，保留其他服务。仅启用 shopify_list_stores、shopify_graphql_query、shopify_graphql_introspect。不使用 Shopify App 密钥，不索取或回显凭证。缺少授权或端点冲突时停止并说明原因。
-
-请直接用已授权的 me-shopify 只读查询 meet-wear-me.myshopify.com 的 5 件 ACTIVE 商品，列出名称、变体价格和币种，任选 1 件展示全部变体及选项。返回查询结果和连接状态，不索取或显示密钥。
-
-</details>
+从 https://github.com/Austin-02/me-ai-workshop/tree/main/02-shopify-mcp/anti-install 安装 me-shopify，按该目录说明执行 WP03-01 商品查询。
 
 ### WP03-02 后续查询体验
 
